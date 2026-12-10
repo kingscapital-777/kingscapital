@@ -272,7 +272,7 @@ function renderComp(r, c, a, i) {
     line("Deferral strategy growth tax-free", null, ["ben", "ten"], [0, c.exclusion, a.exclusion], 2);
     line("Performance lift vs. no strategy", null, ["ben", "ten"], [0, c.lift, a.lift], 2);
     out.push(`<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`);
-    setText("compTable", `<thead><tr><th>Line item</th><th class="n">No strategy</th><th class="t">Conservative</th><th class="a">Aggressive</th></tr></thead><tbody>${out.join("")}</tbody>`);
+    setText("compTable", `<thead><tr><th>Line item</th><th class="n"><span>No strategy</span></th><th class="t"><span>Conservative</span></th><th class="a"><span>Aggressive</span></th></tr></thead><tbody>${out.join("")}</tbody>`);
 }
 /* ---------- Planning table ---------- */
 function renderPlan(r, c, a, i) {

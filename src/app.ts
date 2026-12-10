@@ -398,7 +398,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
 
   setText(
     "compTable",
-    `<thead><tr><th>Line item</th><th class="n">No strategy</th><th class="t">Conservative</th><th class="a">Aggressive</th></tr></thead><tbody>${out.join("")}</tbody>`,
+    `<thead><tr><th>Line item</th><th class="n"><span>No strategy</span></th><th class="t"><span>Conservative</span></th><th class="a"><span>Aggressive</span></th></tr></thead><tbody>${out.join("")}</tbody>`,
   );
 }
 
