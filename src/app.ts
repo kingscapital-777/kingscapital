@@ -214,28 +214,23 @@ function buildInputs(): void {
     ${s.fields.map(fieldHTML).join("")}`,
   ).join("");
 
+  // Fields keep what is typed. The model updates only when a value is committed,
+  // either with Enter or when focus leaves the field.
   document.querySelectorAll<HTMLInputElement>("#inputs input[data-t]").forEach((el) => {
-    el.addEventListener("input", render);
-    el.addEventListener("blur", () => fmtInput(el));
+    commitOnEnter(el);
+    el.addEventListener("blur", () => {
+      fmtInput(el);
+      render();
+    });
   });
 
-  byId("saleYear").addEventListener("input", render);
+  const saleYear = byId<HTMLInputElement>("saleYear");
+  commitOnEnter(saleYear);
+  saleYear.addEventListener("blur", render);
 
   const proceeds = byId<HTMLInputElement>("proceeds");
   const proceedsVal = byId<HTMLInputElement>("proceedsVal");
-
-  proceeds.addEventListener("input", () => {
-    proceedsVal.value = mil(parseNum(proceeds.value));
-    render();
-  });
-
-  proceedsVal.addEventListener("input", () => {
-    const n = parseNum(proceedsVal.value) * 1e6;
-    if (n >= PROCEEDS_MIN && n <= PROCEEDS_MAX) {
-      proceeds.value = String(n);
-      render();
-    }
-  });
+  commitOnEnter(proceedsVal);
 
   proceedsVal.addEventListener("blur", () => {
     const n = Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value) * 1e6));
@@ -248,6 +243,13 @@ function buildInputs(): void {
   byId("btnAgg").addEventListener("click", () => setScenario(true));
   byId("tlhConsMatch").addEventListener("change", render);
   byId("tlhAggMatch").addEventListener("change", render);
+}
+
+/** Pressing Enter in a field moves focus out of it, which commits the value. */
+function commitOnEnter(el: HTMLInputElement): void {
+  el.addEventListener("keydown", (e: KeyboardEvent) => {
+    if (e.key === "Enter") el.blur();
+  });
 }
 
 function readInputs(): Inputs {

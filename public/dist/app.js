@@ -133,24 +133,21 @@ function buildInputs() {
     byId("detailFields").innerHTML = DETAIL.map((s) => `
     <h2>${s.title}</h2>
     ${s.fields.map(fieldHTML).join("")}`).join("");
+    // Fields keep what is typed. The model updates only when a value is committed,
+    // either with Enter or when focus leaves the field.
     document.querySelectorAll("#inputs input[data-t]").forEach((el) => {
-        el.addEventListener("input", render);
-        el.addEventListener("blur", () => fmtInput(el));
+        commitOnEnter(el);
+        el.addEventListener("blur", () => {
+            fmtInput(el);
+            render();
+        });
     });
-    byId("saleYear").addEventListener("input", render);
+    const saleYear = byId("saleYear");
+    commitOnEnter(saleYear);
+    saleYear.addEventListener("blur", render);
     const proceeds = byId("proceeds");
     const proceedsVal = byId("proceedsVal");
-    proceeds.addEventListener("input", () => {
-        proceedsVal.value = mil(parseNum(proceeds.value));
-        render();
-    });
-    proceedsVal.addEventListener("input", () => {
-        const n = parseNum(proceedsVal.value) * 1e6;
-        if (n >= PROCEEDS_MIN && n <= PROCEEDS_MAX) {
-            proceeds.value = String(n);
-            render();
-        }
-    });
+    commitOnEnter(proceedsVal);
     proceedsVal.addEventListener("blur", () => {
         const n = Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value) * 1e6));
         proceeds.value = String(n);
@@ -161,6 +158,13 @@ function buildInputs() {
     byId("btnAgg").addEventListener("click", () => setScenario(true));
     byId("tlhConsMatch").addEventListener("change", render);
     byId("tlhAggMatch").addEventListener("change", render);
+}
+/** Pressing Enter in a field moves focus out of it, which commits the value. */
+function commitOnEnter(el) {
+    el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter")
+            el.blur();
+    });
 }
 function readInputs() {
     const v = (k) => parseNum(byId(k).value);
