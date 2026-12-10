@@ -307,7 +307,7 @@ Chart.register({
             const total = chart.data.datasets.reduce((s, ds) => s + (ds.data[idx] ?? 0), 0);
             ctx.save();
             ctx.fillStyle = "#1c364f";
-            ctx.font = "700 14px Inter, system-ui, sans-serif";
+            ctx.font = "700 14px Archivo, system-ui, sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "bottom";
             ctx.fillText("Total " + mil(total), top.x, top.y - 6);
@@ -321,7 +321,7 @@ Chart.register({
                     return;
                 ctx.save();
                 ctx.fillStyle = "#fff";
-                ctx.font = "600 13px Inter, system-ui, sans-serif";
+                ctx.font = "600 13px Archivo, system-ui, sans-serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillText(mil(v), bar.x, Math.min(bar.y, bar.base) + h / 2);
