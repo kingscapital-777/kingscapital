@@ -80,8 +80,8 @@ const DETAIL: Section[] = [
     { k: "niit", t: "pct", l: "NIIT rate" },
   ]},
   { title: "Deferral Strategy", fields: [
-    { k: "ozCons", t: "pct", l: "Conservative: % of LNW invested" },
-    { k: "ozAgg", t: "pct", l: "Aggressive: % of LNW invested" },
+    { k: "ozCons", t: "pct", l: "Conservative: % of net proceeds to be invested" },
+    { k: "ozAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested" },
     { k: "stepUp", t: "pct", l: "5-year basis step-up" },
     { k: "ozGrowth", t: "pct", l: "Annual growth (net of fees)" },
     { k: "dist2027", t: "pct", l: "Tax-free income rate, year 1" },
