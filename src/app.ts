@@ -124,7 +124,7 @@ const DEFAULTS: Record<string, number> = {
 };
 
 const PROCEEDS_MIN = 1_000_000;
-const PROCEEDS_MAX = 30_000_000;
+const PROCEEDS_MAX = 999_999_999;
 const COMP_IDS = ["sale", "costs", "net", "oz", "tlh", "pp", "ben", "near", "five", "ten"];
 
 let aggSelected = false;
