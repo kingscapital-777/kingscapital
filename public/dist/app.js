@@ -433,15 +433,15 @@ function render() {
     }
     const S = aggSelected ? a : c;
     // KPIs
-    setText("kTaxStrat", mil(S.taxInit));
+    setText("kTaxStrat", usd(S.taxInit));
     setText("kTaxStratLabel", "Projected tax bill <u>with</u> strategy");
     setText("kTaxStratS", "&nbsp;");
-    setText("kTax", mil(r.preTax));
+    setText("kTax", usd(r.preTax));
     setText("kDefLabel", "Projected near-term tax savings");
-    setText("kDef", mil(S.deferred));
+    setText("kDef", usd(S.deferred));
     setText("kDefs", "&nbsp;");
     setText("kBenLabel", "Projected Total 10-year benefit");
-    setText("kBen", mil(S.benefit));
+    setText("kBen", usd(S.benefit));
     setText("kBens", "&nbsp;");
     // Warnings
     const w = [];
