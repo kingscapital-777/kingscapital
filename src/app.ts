@@ -218,6 +218,7 @@ function buildInputs(): void {
   // either with Enter or when focus leaves the field.
   document.querySelectorAll<HTMLInputElement>("#inputs input[data-t]").forEach((el) => {
     commitOnEnter(el);
+    el.addEventListener("focus", () => el.select());
     el.addEventListener("blur", () => {
       fmtInput(el);
       render();
@@ -226,11 +227,13 @@ function buildInputs(): void {
 
   const saleYear = byId<HTMLInputElement>("saleYear");
   commitOnEnter(saleYear);
+  saleYear.addEventListener("focus", () => saleYear.select());
   saleYear.addEventListener("blur", render);
 
   const proceeds = byId<HTMLInputElement>("proceeds");
   const proceedsVal = byId<HTMLInputElement>("proceedsVal");
   commitOnEnter(proceedsVal);
+  proceedsVal.addEventListener("focus", () => proceedsVal.select());
 
   proceedsVal.addEventListener("blur", () => {
     const n = Math.round(Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value))));

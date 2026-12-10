@@ -137,6 +137,7 @@ function buildInputs() {
     // either with Enter or when focus leaves the field.
     document.querySelectorAll("#inputs input[data-t]").forEach((el) => {
         commitOnEnter(el);
+        el.addEventListener("focus", () => el.select());
         el.addEventListener("blur", () => {
             fmtInput(el);
             render();
@@ -144,10 +145,12 @@ function buildInputs() {
     });
     const saleYear = byId("saleYear");
     commitOnEnter(saleYear);
+    saleYear.addEventListener("focus", () => saleYear.select());
     saleYear.addEventListener("blur", render);
     const proceeds = byId("proceeds");
     const proceedsVal = byId("proceedsVal");
     commitOnEnter(proceedsVal);
+    proceedsVal.addEventListener("focus", () => proceedsVal.select());
     proceedsVal.addEventListener("blur", () => {
         const n = Math.round(Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value))));
         proceeds.value = String(n);
