@@ -163,8 +163,6 @@ tr.ln td{color:#000}
 .comp-ctl{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
 .ctl{font:inherit;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #d9c9a6;background:#fff;color:#8a6d3b;cursor:pointer;font-weight:600}
 .ctl:hover{background:#faf5ea}
-#compTable .ctl{text-transform:none;letter-spacing:0;font-size:12px;padding:6px 10px;white-space:nowrap}
-#compTable tr.ctl-row th{background:transparent;box-shadow:none;color:inherit}
 section.grid2 > .panel:first-child .legend{font-size:14px}
 #compTable{table-layout:fixed;width:100%}
 #compTable th:first-child,#compTable td:first-child{width:46%}
@@ -198,7 +196,6 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
   #compTable th:not(:first-child){font-size:9px;padding:6px 3px;white-space:normal;letter-spacing:.02em}
   #compTable th:first-child,#compTable td:first-child{width:40%}
   #compTable th:not(:first-child),#compTable td:not(:first-child){width:20%}
-  #compTable .ctl{font-size:10px;padding:4px 5px}
   h3{font-size:14px}
   #core h2{font-size:14px}
   .foot{font-size:11px}
@@ -237,6 +234,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 
     <section class="panel">
       <h3>Strategy Comparison</h3>
+      <div class="comp-ctl"><button type="button" class="ctl" onclick="setAllComp(true)">Expand all</button><button type="button" class="ctl" onclick="setAllComp(false)">Collapse all</button></div>
       <div class="scroll"><table id="compTable"></table></div>
     </section>
 
