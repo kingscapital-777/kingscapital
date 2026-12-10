@@ -16,11 +16,12 @@ export function calc(i) {
     const std = [];
     for (let y = 0; y < YEARS; y++)
         std[y] = std0 * Math.pow(1 + i.privGrowth, y);
-    // Net proceeds to be invested: post-sale liquid net worth less existing
-    // portfolio and the no-strategy tax (avoids circularity with each scenario's tax).
-    const netInvest = postLNW - existing - preTax;
+    // Sale proceeds minus fees, spending money and the no-strategy tax. Each
+    // scenario's own tax set-aside is itself a function of the amount invested,
+    // so solve the resulting linear equation in closed form.
+    const netInvest = i.proceeds - fees - i.spend - preTax;
     const scen = (pct, tlhOverride) => {
-        const oz0 = netInvest * pct;
+        const oz0 = (pct * netInvest) / (1 - pct * sum);
         const tlh0 = tlhOverride == null ? oz0 * 0.9 : tlhOverride;
         const priv0 = postLNW - oz0 - tlh0 - existing;
         const taxInit = (i.proceeds - i.basis - fees - oz0) * sum;
