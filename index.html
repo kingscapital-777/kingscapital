@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Sale Strategy Model: OZ Fund + Tax-Loss Harvesting</title>
+<meta name="claude:search" content="Interactive calculator for comparing a post-sale tax strategy against no strategy over ten years from a chosen sale year. Enter sale proceeds, cost basis, year of sale, tax rates, Opportunity Zone fund and tax-loss harvesting assumptions to see tax deferral, tax-free income, portfolio growth and total benefit, with charts and a year-by-year table. Also called an OZ and tax-loss harvesting scenario model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<style>
+:root{
+  /* Core */
+  --core:#1c364f; --core-d:#132638; --core-m:#2f5275; --core-l:#6f8fae; --core-xl:#e7eef5; --core-xxl:#f3f7fa;
+  /* Scenario accents */
+  --cons:#4a9e72; --cons-l:#d8eee2;
+  --agg:#1f6b43; --agg-l:#d3e8dc;
+  /* Supporting */
+  --gold:#b89355; --steel:#3f6f96; --sky:#8fb0cc; --gain:#4f6b86;
+  --loss-d:#2d6a53; --loss-l:#8dc0a6; --neutral:#64748b;
+  /* Text & surfaces */
+  --ink:#16283a; --ink-2:#34495e; --muted:#64748b; --line:#dfe6ee; --bg:#f5f7fa; --card:#ffffff;
+  --warn-bg:#fbf3ec; --warn-ink:#8a4a1c; --warn-line:#e7b98e; --neg:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+header{background:var(--core);color:#fff;padding:28px 32px 26px}
+header h1{margin:0 0 4px;font-size:22px;font-weight:650;letter-spacing:-.01em}
+header p{margin:0;color:#c4d3e2;font-size:13.5px}
+.wrap{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px 28px 40px;max-width:1400px;margin:0 auto}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px}
+.inputs{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:980px){.inputs{position:static;max-height:none}}
+.inputs h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px;font-weight:650}
+.inputs h2:first-of-type{margin-top:0}
+.field{display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:center;margin-bottom:8px}
+.field label{color:var(--ink-2);font-size:13px}
+.field input{width:100%;padding:7px 9px;border:1px solid #c5d1de;border-radius:7px;font:inherit;font-variant-numeric:tabular-nums;text-align:right;background:#fff;color:var(--ink)}
+.field input:focus{outline:2px solid var(--core-l);border-color:var(--core-m)}
+.field input:disabled{background:var(--core-xxl);color:var(--ink-2)}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:-2px 0 10px}
+.stack{display:block;margin-bottom:20px}
+.stack > label{display:block;margin-bottom:6px;font-size:13px;color:var(--ink-2)}
+.slider-row{display:flex;align-items:center;gap:10px}
+.slider-row input[type=range]{flex:1;accent-color:var(--core-m);margin:0}
+.sv{min-width:112px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.sv-in{width:124px;padding:6px 8px;border:1px solid #c5d1de;border-radius:7px;font:inherit;font-weight:650;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff}
+.sv-in:focus{outline:2px solid var(--core-l);border-color:var(--core-m)}
+.range-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--core-xl);border-radius:10px;padding:4px}
+.seg-btn{border:1px solid transparent;background:transparent;padding:9px 8px;border-radius:7px;font:inherit;font-weight:650;color:var(--ink-2);cursor:pointer;transition:background .15s,color .15s}
+.seg-btn:hover{background:#d6e2ec}
+.seg-btn.cons.on{background:var(--cons);color:#fff;box-shadow:0 1px 3px rgba(74,158,114,.35)}
+.seg-btn.agg.on{background:var(--agg);color:#fff;box-shadow:0 1px 3px rgba(31,107,67,.35)}
+.seg-btn:focus-visible{outline:2px solid var(--core-l);outline-offset:2px}
+details.detail{border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:10px 12px 6px;background:#fafbfd}
+details.detail summary{cursor:pointer;font-weight:650;color:var(--core);font-size:13.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.detail summary::-webkit-details-marker{display:none}
+details.detail summary::after{content:"+";font-size:18px;line-height:1;color:var(--muted)}
+details.detail[open] summary::after{content:"\2212"}
+details.detail summary:hover{color:var(--core-m)}
+details.detail .inner{margin-top:6px}
+.reset{margin:12px 0 0;width:100%;padding:9px;border-radius:8px;border:1px solid #c5d1de;background:#f7f9fb;color:var(--core);font:inherit;font-weight:600;cursor:pointer}
+.reset:hover{background:var(--core-xl)}
+.results{display:flex;flex-direction:column;gap:20px;min-width:0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:12px 14px;font-size:13px}
+.warn:empty{display:none}
+.warn strong{display:block;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--core)}
+.kpi.t{border-top-color:var(--cons)} .kpi.a{border-top-color:var(--agg)} .kpi.n{border-top-color:var(--neutral)}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--core)}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+h3{font-size:15px;margin:0 0 4px;font-weight:650;color:var(--core)}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:12px;color:var(--muted);font-weight:650;border-bottom:2px solid var(--line)}
+th.t{color:var(--cons)} th.a{color:var(--agg)} th.n{color:var(--neutral)}
+.badge{font-size:10px;font-weight:700;letter-spacing:.02em;background:var(--core-xl);color:var(--core);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+tr.hl td{font-weight:700;background:var(--core-xxl)}
+td.dim{color:var(--muted)}
+.neg{color:var(--neg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.chart{position:relative;height:300px}
+.notes{font-size:12.8px;color:var(--ink-2);margin:0;padding-left:20px}
+.notes li{margin-bottom:7px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 2px}
+.legend span i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.foot{color:var(--muted);font-size:11.5px;margin-top:6px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* ---- Elevated presentation ---- */
+body{background:linear-gradient(180deg,#e9eef4 0%,#f6f8fb 420px,#f5f7fa 100%);font-size:14.5px;line-height:1.55;letter-spacing:0}
+header{background:linear-gradient(135deg,#1c364f 0%,#16304a 55%,#0e1d2c 100%);padding:52px 64px 46px;position:relative;overflow:hidden;border-bottom:1px solid rgba(184,147,85,.6)}
+header::after{content:"";position:absolute;right:-90px;top:-110px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(184,147,85,.24),rgba(184,147,85,0) 68%);pointer-events:none}
+header h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:40px;letter-spacing:0;color:#fff;margin:0 0 12px;line-height:1.15}
+header p{font-size:14px;color:#c9d6e3;letter-spacing:.02em;max-width:780px;margin:0}
+.wrap{padding:52px 56px 72px;gap:36px;max-width:1380px}
+.panel{background:linear-gradient(180deg,#ffffff 0%,#fbfcfd 100%);border:1px solid #e1e8f0;border-radius:18px;padding:34px 36px 22px;box-shadow:0 1px 2px rgba(19,38,56,.04),0 18px 40px -20px rgba(19,38,56,.18)}
+.inputs{padding:30px 44px 28px;border-radius:18px;background:linear-gradient(180deg,#ffffff 0%,#fbfcfd 100%);border:1px solid #e1e8f0;box-shadow:0 18px 40px -20px rgba(19,38,56,.18)}
+#core h2{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600;letter-spacing:0;text-transform:none;color:#8a6d3b;margin:0 0 14px;line-height:1.2}
+.inputs h2{font-size:11px;letter-spacing:.14em;color:#8a6d3b;margin:22px 0 12px;font-weight:600}
+.inputs h2:first-of-type{margin-top:0}
+.field{margin-bottom:14px}
+.field label{font-size:13.5px}
+.field input{border-radius:9px;padding:9px 11px}
+.sv-in{border-radius:9px;padding:8px 11px;width:118px}
+.range-ends{padding-right:128px}
+.stack:has(#proceeds){display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:center;margin-bottom:14px}
+.stack:has(#proceeds) > label{margin:0}
+.stack:has(#proceeds) .slider-row{display:contents}
+.stack:has(#proceeds) .sv-in{padding:9px 11px}
+#core label, #core input, #core .seg-btn{font-size:15.5px}
+details.detail{border-radius:14px;background:linear-gradient(180deg,#fbfcfd,#f4f7fa);margin-top:22px;padding:14px 16px 8px}
+.reset{border-radius:11px;background:linear-gradient(180deg,#ffffff,#eef2f6);padding:12px;margin-top:18px;letter-spacing:.02em}
+.kpis{gap:22px}
+.kpi{background:linear-gradient(165deg,#ffffff 0%,#f3f6f9 100%);border:1px solid #e1e8f0;border-top:1px solid #e1e8f0;border-radius:18px;padding:26px 26px 22px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(19,38,56,.04),0 14px 30px -18px rgba(19,38,56,.22)}
+.kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#1c364f,#6f8fae)}
+.kpi.t::before{background:linear-gradient(90deg,#2b7a78,#8fcac7)}
+.kpi.a::before{background:linear-gradient(90deg,#c27c3a,#e9c49a)}
+.kpi.n::before{background:linear-gradient(90deg,#64748b,#c3ccd6)}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:#5b6b7c}
+.kpi .v{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:600;letter-spacing:0;margin-top:10px;line-height:1.2}
+.kpi .s{font-size:12px;margin-top:8px;color:#6b7a8a}
+h3{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:600;color:#8a6d3b;margin:0 0 6px;letter-spacing:0;line-height:1.2}
+h3::after{content:"";display:block;width:48px;height:2px;margin-top:12px;background:linear-gradient(90deg,#b89355,rgba(184,147,85,0))}
+.sub{font-size:13.5px;color:#5f6f80;margin:18px 0 22px;max-width:720px;line-height:1.6}
+th,td{padding:10px 8px}
+td{font-size:14px}
+th{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:normal;line-height:1.3;vertical-align:bottom;padding:8px 6px;text-align:center}
+th:first-child{text-align:left}
+tr.hl td{background:linear-gradient(90deg,#f2f6fa,#fbf6ea)}
+.badge{background:linear-gradient(90deg,#1c364f,#2f5275);color:#ecd9ae;border:none;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;display:block;width:max-content;margin:5px auto 0;vertical-align:baseline}
+.seg{background:linear-gradient(180deg,#e4ebf2,#eef3f7);padding:6px;border-radius:14px;gap:8px}
+.seg-btn{font-weight:600;letter-spacing:.03em;padding:13px 10px;border-radius:10px;font-size:14px}
+.legend{font-size:12px;letter-spacing:.02em;gap:10px 18px;margin:10px 0 4px}
+.chart{height:340px}
+.foot{font-family:"Source Serif 4",Georgia,serif;font-size:14px;color:#6b7a8a;text-align:center;margin-top:20px;font-style:italic;line-height:1.6}
+.results > section.grid2{display:contents}
+.results > section.grid2 > .panel:first-child{order:2}
+.results > section.panel:has(#compTable){order:1}
+.results > section.grid2 > .panel:last-child{order:3}
+.results > section.panel:has(#planTable){display:none}
+.results > .foot{order:5}
+tr.ln{cursor:default}
+tr.ln.grp{cursor:pointer}
+tr.ln.l0 td:first-child{font-weight:700;color:#000}
+tr.ln.l0.grp td{color:#8a6d3b}
+tr[onclick="toggleComp('ben')"] td{font-weight:700}
+tr[onclick="toggleComp('costs')"] td, tr[onclick="toggleComp('costs')"] .car, #compTable tr[onclick="toggleComp('costs')"] td.dim, #compTable tr[onclick="toggleComp('costs')"] td.neg, tr[onclick="toggleComp('net')"] td, tr[onclick="toggleComp('net')"] .car, #compTable tr[onclick="toggleComp('net')"] td.dim, #compTable tr[onclick="toggleComp('net')"] td.neg{color:#000 !important}
+tr[onclick="toggleComp('costs')"] td, tr[onclick="toggleComp('net')"] td{color:#000}
+tr.ln.l1 td:first-child{padding-left:26px}
+tr.ln.l2 td:first-child{padding-left:44px;color:#000}
+tr.ln.l1 td:not(:first-child),tr.ln.l2 td:not(:first-child){font-weight:500}
+.car{display:inline-block;width:16px;font-size:11px;color:#000}
+tr.ln td{color:#000}
+.comp-ctl{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+.ctl{font:inherit;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #d9c9a6;background:#fff;color:#8a6d3b;cursor:pointer;font-weight:600}
+.ctl:hover{background:#faf5ea}
+section.grid2 > .panel:first-child .legend{font-size:14px}
+#compTable{table-layout:fixed;width:auto}
+#compTable th:first-child,#compTable td:first-child{width:300px}
+#compTable th:not(:first-child),#compTable td:not(:first-child){width:110px}
+table.sel-c th:nth-child(3),table.sel-c td:nth-child(3){background:#eaf6ee}
+table.sel-a th:nth-child(4),table.sel-a td:nth-child(4){background:#d3e8dc}
+table.sel-c th:nth-child(3),table.sel-a th:nth-child(4){color:var(--core);box-shadow:inset 0 3px 0 0 currentColor}
+table.sel-c th:nth-child(3){box-shadow:inset 0 3px 0 0 var(--cons)}
+table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
+@media (max-width:640px){
+  header{padding:20px 16px 18px}
+  header h1{font-size:19px}
+  header p{font-size:12.5px}
+  .wrap{padding:12px;gap:14px}
+  .panel{padding:14px 14px 6px;border-radius:10px}
+  .inputs{padding:22px 20px 18px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:12px 12px}
+  .kpi .v{font-size:18px}
+  .kpi .k{font-size:11.5px}
+  .chart{height:240px}
+  .field{grid-template-columns:1fr 104px}
+  .sv-in{width:104px}
+  .range-ends{padding-right:114px}
+  .sv{min-width:0}
+  .seg-btn{font-size:13px;padding:10px 6px}
+  .legend{gap:8px 12px;font-size:11.5px}
+  th,td{padding:6px 7px;font-size:12px}
+  h3{font-size:14px}
+  #core h2{font-size:14px}
+  .foot{font-size:11px}
+}
+@media (max-width:380px){
+  .kpis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Preserving and Growing Your Sale Proceeds</h1>
+  <p style="font-style:italic;font-size:28px;margin:0 0 10px">Keep more. Do more. Give more. Leave more.</p>
+  <p style="font-size:14px"><strong>How to use this resource:</strong><br>Edit the Core and Detailed Assumptions below to see how this strategy could benefit you.</p>
+</header>
+
+<div class="wrap">
+  <aside class="panel inputs" id="inputs">
+    <div id="core"></div>
+    <details class="detail" id="detailBox">
+      <summary>Detailed Assumptions</summary>
+      <div class="inner" id="detailFields"></div>
+    </details>
+    <button class="reset" id="resetBtn" type="button">Reset to workbook defaults</button>
+  </aside>
+
+  <main class="results">
+    <div class="warn" id="warnings"></div>
+
+    <section class="kpis">
+      <div class="kpi n"><div class="k">Projected tax bill <u>without</u> strategy</div><div class="v" id="kTax" style="color:#e11d2e">&ndash;</div></div>
+      <div class="kpi"><div class="k" id="kTaxStratLabel">Tax with strategy</div><div class="v" id="kTaxStrat" style="color:#16a34a">&ndash;</div><div class="s" id="kTaxStratS">&nbsp;</div></div>
+      <div class="kpi t"><div class="k" id="kDefLabel">Projected near-term tax savings</div><div class="v" id="kDef">&ndash;</div><div class="s" id="kDefs">&nbsp;</div></div>
+      <div class="kpi a"><div class="k" id="kBenLabel">Total 10-year benefit</div><div class="v" id="kBen">&ndash;</div><div class="s" id="kBens">&nbsp;</div></div>
+    </section>
+
+    <section class="panel">
+      <h3>Strategy Comparison</h3>
+      <div class="comp-ctl"><button type="button" class="ctl" onclick="setAllComp(true)">Expand all</button><button type="button" class="ctl" onclick="setAllComp(false)">Collapse all</button></div>
+      <div class="scroll"><table id="compTable"></table></div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <h3>Breakdown of Benefits</h3>
+        <div class="legend">
+
+
+          <span><i style="background:#8fb0cc"></i>Tax-free income</span>
+          <span><i style="background:#b89355"></i>Performance lift</span>
+          <span><i style="background:#3f6f96"></i>Capital gain exclusion</span>
+        </div>
+        <div class="chart"><canvas id="chartBenefit"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3 id="growthTitle">Portfolio value</h3>
+        <div style="border-left:4px solid #b89355;background:linear-gradient(90deg,#fbf6ea,#ffffff);border-radius:8px;padding:12px 16px;margin:6px 0 14px;font-size:13.5px;color:#34495e;line-height:1.55"><strong style="color:#1c364f">Key Point:</strong> Losses harvested in the first four years accumulate and <strong><u>offset</u></strong> the deferred capital gain recognized in year 5</div>
+        <div class="chart"><canvas id="chartGrowth"></canvas></div>
+        <div class="legend">
+          <span><i style="background:#2b7a78"></i>Conservative</span>
+          <span><i style="background:#c27c3a"></i>Aggressive</span>
+          <span><i style="background:#64748b"></i>No strategy</span>
+          <span><i style="background:#b89355"></i>Deferred capital gain (bar)</span>
+          <span><i style="background:#2d6a53"></i>Prior years&rsquo; cumulative losses (bar)</span>
+          <span><i style="background:#8dc0a6"></i>New harvested losses (bar)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>The Value of Planning Ahead</h3>
+
+      <div class="scroll"><table id="planTable"></table></div>
+    </section>
+
+
+    <p class="foot">Illustrative model only. It does not account for every tax rule and is not tax, legal or investment advice. Consult a qualified tax professional before acting.</p>
+  </main>
+</div>
+
+<script>
+/* ---------- Model: direct port of the workbook calculation sheet ---------- */
+function calc(i) {
+  const YEARS = 10;
+  const sum = i.fed + i.state + i.niit;
+  const fees = i.proceeds * i.feePct;
+  const postLNW = i.preLNW + i.proceeds - i.spend - fees;
+  const preTax = (i.proceeds - i.basis - fees) * sum;
+  const existing = i.preLNW;
+  const dist = [i.dist2027, i.dist2028];
+  for (let y = 2; y < YEARS; y++) dist.push(i.dist2029);
+  const std0 = i.proceeds + existing - fees - i.spend - preTax;
+  const std = [];
+  for (let y = 0; y < YEARS; y++) std[y] = std0 * Math.pow(1 + i.privGrowth, y);
+
+  function scen(pct, tlhOverride) {
+    const oz0 = postLNW * pct;
+    const tlh0 = tlhOverride == null ? oz0 * 0.9 : tlhOverride;
+    const priv0 = postLNW - oz0 - tlh0 - existing;
+    const taxInit = (i.proceeds - i.basis - fees - oz0) * sum;
+    const deferred = preTax - taxInit;
+    const privBase = existing + priv0 - taxInit;
+    const tlh = [], oz = [], priv = [], total = [], income = [], harvest = [];
+    for (let y = 0; y < YEARS; y++) {
+      tlh[y] = tlh0 * Math.pow(1 + i.tlhGrowth, y);
+      oz[y] = oz0 * Math.pow(1 + i.ozGrowth, y);
+      priv[y] = privBase * Math.pow(1 + i.privGrowth, y);
+      total[y] = tlh[y] + oz[y] + priv[y];
+      income[y] = oz[y] * dist[y];
+      harvest[y] = y < 4 ? tlh0 * i.lossRate : 0;
+    }
+    const incomeTotal = income.reduce((a, b) => a + b, 0);
+    const exclusion = (oz[YEARS - 1] - oz0) * sum;
+    const lift = total[YEARS - 1] - std[YEARS - 1];
+    const benefit = exclusion + incomeTotal + lift;
+    const stepTax = oz0 * (1 - i.stepUp) * sum;
+    return { oz0, tlh0, priv0, privBase, taxInit, deferred, tlh, oz, priv, total, income, harvest,
+             incomeTotal, exclusion, lift, benefit, stepTax, end: total[YEARS - 1] };
+  }
+  return { sum, fees, postLNW, preTax, existing, std, std0, cons: scen(i.ozCons, i.tlhCons), agg: scen(i.ozAgg, i.tlhAgg) };
+}
+
+/* ---------- Inputs ---------- */
+const DETAIL = [
+  { title: "Sale & personal", fields: [
+    { k: "preLNW",   t: "usd", l: "Pre-sale liquid net worth", h: "Includes existing taxable portfolio" },
+    { k: "feePct",   t: "pct", l: "Transaction fees (% of proceeds)" },
+    { k: "spend",    t: "usd", l: "Spending money after sale" } ]},
+  { title: "Tax rates", fields: [
+    { k: "fed",  t: "pct", l: "Federal capital gains rate" },
+    { k: "state",t: "pct", l: "State tax rate" },
+    { k: "niit", t: "pct", l: "NIIT rate" } ]},
+  { title: "Deferral Strategy", fields: [
+    { k: "ozCons", t: "pct", l: "Conservative: % of LNW invested" },
+    { k: "ozAgg",  t: "pct", l: "Aggressive: % of LNW invested" },
+    { k: "stepUp", t: "pct", l: "5-year basis step-up" },
+    { k: "ozGrowth",t:"pct", l: "Annual growth (net of fees)" },
+    { k: "dist2027",t:"pct", l: "Tax-free income rate, year 1" },
+    { k: "dist2028",t:"pct", l: "Tax-free income rate, year 2" },
+    { k: "dist2029",t:"pct", l: "Tax-free income rate, year 3 on" } ]},
+  { title: "Tax-loss harvesting", fields: [
+    { k: "tlhCons", t: "usd", l: "Conservative: TLH investment", match: true },
+    { k: "tlhAgg", t: "usd", l: "Aggressive: TLH investment", match: true },
+    { k: "tlhGrowth",t:"pct", l: "Annual growth (net of fees)" },
+    { k: "lossRate", t:"pct", l: "Losses harvested per year (first 4 years)" },
+    { k: "planRate", t:"pct", l: "Planning Ahead tax-loss harvest rate (% of pre-sale liquid net worth)" } ]},
+  { title: "No-Strategy, Generic Investments", fields: [
+    { k: "privGrowth",t:"pct", l: "Annual growth (net of fees)", h: "Also used for the no-strategy path" } ]}
+];
+const DEFAULTS = { saleYear:2027, proceeds:12000000, basis:125000, preLNW:2000000, feePct:4, spend:250000,
+  fed:20, state:3.9, niit:3.8, ozCons:25, ozAgg:37, stepUp:10, ozGrowth:6.5,
+  dist2027:1.5, dist2028:2, dist2029:3.5, tlhGrowth:8, lossRate:25, planRate:15, privGrowth:8 };
+const PROCEEDS_MIN = 5000000, PROCEEDS_MAX = 30000000;
+let aggSelected = false;
+
+function fieldHTML(f) {
+  return `<div class="field">
+    <label id="lbl-${f.k}" for="${f.k}" title="${f.h || ''}">${f.l}</label>
+    <div class="unit"><input id="${f.k}" type="text" inputmode="decimal" autocomplete="off" data-t="${f.t}"></div>
+  </div>${f.match ? `<label class="chk"><input type="checkbox" id="${f.k}Match" checked> Set to deferred gains target including the basis step-up</label>` : ""}`;
+}
+function buildInputs() {
+  document.getElementById("core").innerHTML = `
+    <h2>Core Assumptions</h2>
+    <div class="field">
+      <label for="saleYear">Year of sale</label>
+      <div class="unit"><input id="saleYear" type="number" step="1" min="2000" max="2100"></div>
+    </div>
+    <div class="field">
+      <label for="proceedsVal">Sale proceeds</label>
+      <div class="unit">
+        <input type="hidden" id="proceeds">
+        <input id="proceedsVal" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+
+    </div>
+    ${fieldHTML({ k: "basis", t: "mil", l: "Cost basis" })}
+    <div class="stack">
+      <label>Allocation strategy</label>
+      <div class="seg" role="group" aria-label="Allocation strategy">
+        <button type="button" class="seg-btn cons on" id="btnCons" aria-pressed="true">Conservative</button>
+        <button type="button" class="seg-btn agg" id="btnAgg" aria-pressed="false">Aggressive</button>
+      </div>
+    </div>`;
+  document.getElementById("detailFields").innerHTML = DETAIL.map(s => `
+    <h2>${s.title}</h2>
+    ${s.fields.map(fieldHTML).join("")}`).join("");
+
+  document.querySelectorAll("#inputs input[data-t]").forEach(el => {
+    el.addEventListener("input", render);
+    el.addEventListener("blur", () => fmtInput(el));
+  });
+  document.getElementById("saleYear").addEventListener("input", render);
+  document.getElementById("proceeds").addEventListener("input", () => {
+    document.getElementById("proceedsVal").value = mil(parseNum(document.getElementById("proceeds").value));
+    render();
+  });
+  document.getElementById("proceedsVal").addEventListener("input", () => {
+    const n = parseNum(document.getElementById("proceedsVal").value) * 1e6;
+    if (n >= PROCEEDS_MIN && n <= PROCEEDS_MAX) { document.getElementById("proceeds").value = n; render(); }
+  });
+  document.getElementById("proceedsVal").addEventListener("blur", () => {
+    const n = Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(document.getElementById("proceedsVal").value) * 1e6));
+    document.getElementById("proceeds").value = n;
+    document.getElementById("proceedsVal").value = mil(n);
+    render();
+  });
+  document.getElementById("btnCons").addEventListener("click", () => setScenario(false));
+  document.getElementById("btnAgg").addEventListener("click", () => setScenario(true));
+  document.getElementById("tlhConsMatch").addEventListener("change", render);
+  document.getElementById("tlhAggMatch").addEventListener("change", render);
+}
+let compOpen = {};
+const COMP_IDS = ["sale", "costs", "net", "oz", "tlh", "pp", "ben", "near", "five", "ten"];
+function toggleComp(id) { compOpen[id] = !compOpen[id]; render(); }
+function setAllComp(v) { compOpen = {}; COMP_IDS.forEach(id => compOpen[id] = v); render(); }
+function renderCompUnused(r, c, a, i) {
+  const isOpen = id => compOpen[id] !== false;
+  const out = [];
+  const hideIf = ids => ids.some(p => !isOpen(p)) ? ' style="display:none"' : "";
+  const head = (id, label, parents, sub) => out.push(`<tr class="grp${sub ? " sub" : ""}"${hideIf(parents)} onclick="toggleComp('${id}')"><td colspan="4"><span class="car">${isOpen(id) ? "&#9662;" : "&#9656;"}</span>${label}</td></tr>`);
+  const row = (label, parents, n0, nC, nA, cls = "") => out.push(`<tr class="${cls}"${hideIf(parents)}><td>${label}</td>${cellM(n0, "dim")}${cellM(nC)}${cellM(nA)}</tr>`);
+  head("sale", "Sale proceeds", []);
+  row("Sale proceeds", ["sale"], i.proceeds, i.proceeds, i.proceeds);
+  head("costs", "Costs", []);
+  row("Tax due at sale", ["costs"], r.preTax, c.taxInit, a.taxInit);
+  head("fee", "Transaction fee", ["costs"], true);
+  row("Transaction fee", ["costs", "fee"], r.fees, r.fees, r.fees);
+  head("spend", "Spending money", ["costs"], true);
+  row("Spending money", ["costs", "spend"], i.spend, i.spend, i.spend);
+  head("net", "Net proceeds to be invested", []);
+  row("Net proceeds to be invested", ["net"], r.postLNW, r.postLNW, r.postLNW);
+  head("oz", "Investment into deferral strategy", ["net"], true);
+  row("Investment into deferral strategy", ["net", "oz"], 0, c.oz0, a.oz0);
+  head("tlh", "Investment into tax-loss harvesting strategy", ["net"], true);
+  row("Investment into tax-loss harvesting strategy", ["net", "tlh"], 0, c.tlh0, a.tlh0);
+  head("pp", "Investment into public and private markets", ["net"], true);
+  row("Investment into public and private markets", ["net", "pp"], r.postLNW, c.priv0 + i.preLNW, a.priv0 + i.preLNW);
+  head("ben", "Projected benefits", []);
+  head("near", "Near-term", ["ben"], true);
+  row("Projected near-term tax savings", ["ben", "near"], 0, c.deferred, a.deferred);
+  row("Tax-free OZ income, 10 years", ["ben"], 0, c.incomeTotal, a.incomeTotal);
+  row("Federal gain exclusion on OZ growth", ["ben"], 0, c.exclusion, a.exclusion);
+  row("Portfolio lift vs. no strategy (" + (i.saleYear + 9) + ")", ["ben"], 0, c.lift, a.lift);
+  row("Total 10-year benefit", ["ben"], 0, c.benefit, a.benefit, "hl");
+  out.push(`<tr${hideIf(["ben"])}><td class="dim">Total benefit as % of proceeds</td><td class="dim">&ndash;</td><td class="dim">${pct(c.benefit / i.proceeds)}</td><td class="dim">${pct(a.benefit / i.proceeds)}</td></tr>`);
+  setText("compTable", `<thead><tr><th>Line item</th><th class="n">No strategy</th><th class="t">Conservative</th><th class="a">Aggressive</th></tr></thead><tbody>${out.join("")}</tbody>`);
+}
+function renderComp(r, c, a, i) {
+  const isOpen = id => !!compOpen[id];
+  const out = [];
+  const hideIf = ids => ids.some(p => !isOpen(p)) ? ' style="display:none"' : "";
+  const line = (label, id, parents, vals, lvl) => {
+    const cells = vals ? vals.map((v, k) => cellM(v, k === 0 ? "dim" : "")).join("") : "<td></td><td></td><td></td>";
+    const car = id ? (isOpen(id) ? "&#9662;" : "&#9656;") : "";
+    out.push(`<tr class="ln l${lvl}${id ? " grp" : ""}"${hideIf(parents)}${id ? ` onclick="toggleComp('${id}')"` : ""}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`);
+  };
+  const same = v => [v, v, v];
+  const stepC = c.oz0 * i.stepUp * r.sum;
+  const stepA = a.oz0 * i.stepUp * r.sum;
+  line("Sale proceeds", null, [], same(i.proceeds), 0);
+  line("Costs", "costs", [], [r.fees + i.spend + r.preTax, r.fees + i.spend + c.taxInit, r.fees + i.spend + a.taxInit], 0);
+  line('Tax liability "set-aside"', null, ["costs"], [r.preTax, c.taxInit, a.taxInit], 1);
+  line("Transaction fee", null, ["costs"], same(r.fees), 1);
+  line("Spending money", null, ["costs"], same(i.spend), 1);
+  line("Net proceeds to be invested", "net", [], [r.postLNW - i.preLNW - r.preTax, r.postLNW - i.preLNW - c.taxInit, r.postLNW - i.preLNW - a.taxInit], 0);
+  line("New investment into deferral strategy", null, ["net"], [0, c.oz0, a.oz0], 1);
+  line("New investment into tax-loss harvesting strategy", null, ["net"], [0, c.tlh0, a.tlh0], 1);
+  line("New investments into public and private markets", null, ["net"], [i.proceeds - r.fees - i.spend - r.preTax, i.proceeds - r.fees - i.spend - c.taxInit - c.oz0 - c.tlh0, i.proceeds - r.fees - i.spend - a.taxInit - a.oz0 - a.tlh0], 1);
+  line("Projected benefit", "ben", [], [0, c.benefit, a.benefit], 0);
+  line("Near-term", "near", ["ben"], [0, c.deferred, a.deferred], 1);
+  line("Immediate tax savings", null, ["ben", "near"], [0, c.deferred, a.deferred], 2);
+  line("10-year", "ten", ["ben"], [0, c.benefit, a.benefit], 1);
+  line("Tax-sheltered income", null, ["ben", "ten"], [0, c.incomeTotal, a.incomeTotal], 2);
+  line("Deferral strategy growth tax-free", null, ["ben", "ten"], [0, c.exclusion, a.exclusion], 2);
+  line("Performance lift vs. no strategy", null, ["ben", "ten"], [0, c.lift, a.lift], 2);
+  out.push(`<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`);
+  setText("compTable", `<thead><tr><th>Line item</th><th class="n">No strategy</th><th class="t">Conservative</th><th class="a">Aggressive</th></tr></thead><tbody>${out.join("")}</tbody>`);
+}
+function renderPlan(r, c, a, i) {
+  const S = aggSelected ? a : c;
+  const taxable = Math.max(i.proceeds - i.basis - r.fees - S.oz0, 0);
+  const pool = i.preLNW;
+  const yrs = [3, 5, 10];
+  const acc = yrs.map(n => pool * i.planRate * n);
+  const saved = acc.map(x => Math.min(x, taxable) * r.sum);
+  const cells = (vals, fmt) => vals.map((v, k) => `<td class="${k === 0 ? "dim" : ""}">${fmt(v)}</td>`).join("");
+  const heads = yrs.map(n => `<th>${n === 0 ? "None" : n + (n === 1 ? " year" : " years")}</th>`).join("");
+  setText("planTable", `<thead><tr><th>Years harvested before sale</th>${heads}</tr></thead><tbody><tr><td>Losses harvested before sale</td>${cells(acc, mil)}</tr><tr><td>Tax saved by planning ahead</td>${cells(saved, mil)}</tr><tr><td>Core strategy 10-year benefit</td>${cells(yrs.map(() => S.benefit), mil)}</tr><tr class="hl"><td>Combined 10-year benefit</td>${cells(saved.map(s => S.benefit + s), mil)}</tr></tbody>`);
+}
+function setScenario(agg) {
+  aggSelected = agg;
+  const bc = document.getElementById("btnCons"), ba = document.getElementById("btnAgg");
+  bc.classList.toggle("on", !agg); bc.setAttribute("aria-pressed", String(!agg));
+  ba.classList.toggle("on", agg); ba.setAttribute("aria-pressed", String(agg));
+  render();
+}
+function setDefaults() {
+  for (const k in DEFAULTS) {
+    const el = document.getElementById(k);
+    if (k === "proceeds" || k === "saleYear") el.value = DEFAULTS[k];
+    else fmtInput(el, DEFAULTS[k]);
+  }
+  document.getElementById("tlhConsMatch").checked = true;
+  document.getElementById("tlhAggMatch").checked = true;
+  setScenario(false);
+}
+function readInputs() {
+  const v = k => parseNum(document.getElementById(k).value);
+  const p = k => v(k) / 100;
+  return { saleYear: parseInt(document.getElementById("saleYear").value, 10) || 2027,
+    preLNW: v("preLNW"), proceeds: v("proceeds"), basis: basisRaw(), feePct: p("feePct"),
+    spend: v("spend"), fed: p("fed"), state: p("state"), niit: p("niit"),
+    ozCons: p("ozCons"), ozAgg: p("ozAgg"), stepUp: p("stepUp"), ozGrowth: p("ozGrowth"),
+    dist2027: p("dist2027"), dist2028: p("dist2028"), dist2029: p("dist2029"),
+    tlhCons: document.getElementById("tlhConsMatch").checked ? null : v("tlhCons"),
+    tlhAgg: document.getElementById("tlhAggMatch").checked ? null : v("tlhAgg"),
+    tlhGrowth: p("tlhGrowth"), lossRate: p("lossRate"), planRate: p("planRate"), privGrowth: p("privGrowth") };
+}
+
+/* ---------- Formatting ---------- */
+const usd  = n => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
+const usdM = n => usd(n);
+const usdShort = v => {
+  const a = Math.abs(v), sign = v < 0 ? "-" : "";
+  if (a >= 1e6) return sign + "$" + (a / 1e6).toFixed(1) + "M";
+  if (a >= 1e3) return sign + "$" + Math.round(a / 1e3) + "K";
+  return usd(v);
+};
+const pct  = n => (n * 100).toFixed(1) + "%";
+const cell = (n, cls = "") => `<td class="${cls} ${n < 0 ? "neg" : ""}">${usd(n)}</td>`;
+const setText = (id, s) => { const el = document.getElementById(id); if (el) el.innerHTML = s; };
+const parseNum = s => parseFloat(String(s).replace(/[^0-9.\-]/g, "")) || 0;
+const pctTxt = n => n.toFixed(1) + "%";
+const mil = n => (n < 0 ? "-" : "") + "$" + (Math.abs(n) / 1e6).toFixed(1) + "M";
+const cellM = (n, cls = "") => `<td class="${cls} ${n < 0 ? "neg" : ""}">${mil(n)}</td>`;
+const thou = n => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n) / 1e3).toLocaleString("en-US") + "K";
+const cellK = (n, cls = "") => `<td class="${cls} ${n < 0 ? "neg" : ""}">${thou(n)}</td>`;
+const fmtInput = (el, n) => { if (n === undefined) n = parseNum(el.value); el.value = el.dataset.t === "usd" ? usd(n) : el.dataset.t === "mil" ? mil(n) : pctTxt(n); if (el.dataset.t === "mil") el.dataset.raw = n; };
+const basisRaw = () => { const el = document.getElementById("basis"); return el.dataset.raw !== undefined && el.value === mil(+el.dataset.raw) ? +el.dataset.raw : parseNum(el.value); };
+
+/* ---------- Charts ---------- */
+let chartBenefit, chartGrowth;
+Chart.register({
+  id: "segVals",
+  afterDatasetsDraw(chart) {
+    if (chart.canvas.id !== "chartBenefit") return;
+    const ctx = chart.ctx;
+    chart.data.labels.forEach((label, idx) => {
+      const top = chart.getDatasetMeta(chart.data.datasets.length - 1).data[idx];
+      if (!top) return;
+      const total = chart.data.datasets.reduce((s, ds) => s + (ds.data[idx] || 0), 0);
+      ctx.save();
+      ctx.fillStyle = "#1c364f";
+      ctx.font = "700 14px Inter, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText("Total " + mil(total), top.x, top.y - 6);
+      ctx.restore();
+    });
+    chart.data.datasets.forEach((ds, di) => {
+      chart.getDatasetMeta(di).data.forEach((bar, idx) => {
+        const v = ds.data[idx];
+        const h = Math.abs(bar.base - bar.y);
+        if (!v || h < 16) return;
+        ctx.save();
+        ctx.fillStyle = "#fff";
+        ctx.font = "600 13px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(mil(v), bar.x, Math.min(bar.y, bar.base) + h / 2);
+        ctx.restore();
+      });
+    });
+  }
+});
+function makeCharts() {
+  const axis = { ticks: { callback: v => usdM(v) }, grid: { color: "#e9eef4" } };
+  chartBenefit = new Chart(document.getElementById("chartBenefit"), {
+    type: "bar",
+    data: { labels: ["Conservative", "Aggressive"], datasets: [
+
+      { label: "Tax-free income", backgroundColor: "#8fb0cc", data: [] },
+      { label: "Performance lift", backgroundColor: "#b89355", data: [] },
+      { label: "Capital gain exclusion", backgroundColor: "#3f6f96", data: [] } ]},
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: axis.grid, ticks: { callback: v => mil(v) } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ": " + mil(c.raw) } } } }
+  });
+  chartGrowth = new Chart(document.getElementById("chartGrowth"), {
+    type: "line",
+    data: { labels: [], datasets: [
+      { label: "Conservative", borderColor: "#2b7a78", backgroundColor: "#2b7a78", data: [], tension: .25, pointRadius: 2 },
+      { label: "Aggressive", borderColor: "#c27c3a", backgroundColor: "#c27c3a", data: [], tension: .25, pointRadius: 2 },
+      { label: "No strategy", borderColor: "#64748b", backgroundColor: "#64748b", borderDash: [6, 4], data: [], tension: .25, pointRadius: 2 },
+      { type: "bar", label: "Deferred capital gain", backgroundColor: "#b89355", data: [], yAxisID: "yBars" },
+      { type: "bar", label: "Prior years' cumulative losses", backgroundColor: "#2d6a53", data: [], yAxisID: "yBars", stack: "losses" },
+      { type: "bar", label: "New harvested losses", backgroundColor: "#8dc0a6", data: [], yAxisID: "yBars", stack: "losses" } ]},
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      scales: {
+        y: { ...axis, ticks: { callback: v => usdShort(v) }, beginAtZero: true, title: { display: true, text: "Portfolio value" } },
+        yBars: { type: "linear", position: "right", stacked: true, beginAtZero: true, grid: { drawOnChartArea: false },
+                 ticks: { callback: v => usdShort(v) }, title: { display: true, text: "Deferred gain & harvested losses" } },
+        x: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ": " + usd(c.raw) } } } }
+  });
+}
+
+/* ---------- Render ---------- */
+function render() {
+  if (!chartBenefit) return;
+  const i = readInputs();
+  const r = calc(i);
+  const c = r.cons, a = r.agg;
+  const sy = i.saleYear;
+  const years = Array.from({ length: 10 }, (_, k) => String(sy + k));
+
+  // Year-driven labels
+  { const pv = document.getElementById("proceedsVal"); if (document.activeElement !== pv) pv.value = mil(i.proceeds); }
+  setText("growthTitle", "Projected Growth & Offset Gains");
+  setText("lbl-dist2027", "Tax-free income rate, year 1 (" + sy + ")");
+  setText("lbl-dist2028", "Tax-free income rate, year 2 (" + (sy + 1) + ")");
+  setText("lbl-dist2029", "Tax-free income rate, year 3 on (" + (sy + 2) + "+)");
+  setText("lbl-lossRate", "Losses harvested per year (" + sy + " to " + (sy + 3) + ")");
+
+  // Matched TLH fields follow the 90% default
+  for (const [k, sc] of [["tlhCons", c], ["tlhAgg", a]]) {
+    const el = document.getElementById(k);
+    const matched = document.getElementById(k + "Match").checked;
+    el.disabled = matched;
+    if (matched) fmtInput(el, sc.tlh0);
+  }
+
+  const S = aggSelected ? a : c, O = aggSelected ? c : a;
+  const selName = aggSelected ? "Aggressive" : "Conservative";
+  const otherName = aggSelected ? "Conservative" : "Aggressive";
+
+  // KPIs
+  setText("kTaxStrat", usdM(S.taxInit));
+  setText("kTaxStratLabel", "Projected tax bill <u>with</u> strategy");
+  setText("kTaxStratS", "&nbsp;");
+  setText("kTax", usdM(r.preTax));
+  setText("kDefLabel", "Projected near-term tax savings");
+  setText("kDef", usdM(S.deferred));
+  setText("kDefs", "&nbsp;");
+  setText("kBenLabel", "Projected Total 10-year benefit");
+  setText("kBen", usdM(S.benefit));
+  setText("kBens", "&nbsp;");
+
+  // Warnings
+  const w = [];
+  if (a.priv0 < 0) w.push(`<strong>Aggressive allocation exceeds available capital.</strong>The Aggressive OZ and loss-harvesting sleeves plus existing portfolio total ${usd(a.oz0 + a.tlh0 + i.preLNW)}, against post-sale liquid net worth of ${usd(r.postLNW)}. The private capital sleeve therefore starts at ${usd(a.priv0)}. Reduce the Aggressive percentage to keep it positive.`);
+  if (c.priv0 < 0) w.push(`<strong>Conservative allocation exceeds available capital.</strong>The private capital sleeve starts at ${usd(c.priv0)}.`);
+  document.getElementById("warnings").innerHTML = w.join("");
+
+  // Comparison table
+  const badge = '';
+  document.getElementById("compTable").className = aggSelected ? "sel-a" : "sel-c";
+  const row = (label, n0, nC, nA, cls = "") => `<tr class="${cls}"><td>${label}</td>${cellM(n0,"dim")}${cellM(nC)}${cellM(nA)}</tr>`;
+  const pctRow = (label, nC, nA) => `<tr><td class="dim">${label}</td><td class="dim">&ndash;</td><td class="dim">${pct(nC)}</td><td class="dim">${pct(nA)}</td></tr>`;
+  setText("compTable", `
+    <thead><tr><th>Line item</th><th class="n">No strategy</th>
+      <th class="t">Conservative${aggSelected ? "" : badge}</th>
+      <th class="a">Aggressive${aggSelected ? badge : ""}</th></tr></thead>
+    <tbody>
+      ${row("Tax due at sale", r.preTax, c.taxInit, a.taxInit)}
+      ${row("Opportunity Zone fund invested", 0, c.oz0, a.oz0)}
+      ${row("Tax-loss harvesting invested", 0, c.tlh0, a.tlh0)}
+      ${row("Private capital sleeve at start", 0, c.privBase, a.privBase)}
+      ${row("Starting portfolio value", r.std0, c.tlh0 + c.oz0 + c.privBase, a.tlh0 + a.oz0 + a.privBase)}
+      ${row("Projected near-term tax savings", 0, c.deferred, a.deferred)}
+      ${row("Tax-free OZ income, 10 years", 0, c.incomeTotal, a.incomeTotal)}
+      ${row("Federal gain exclusion on OZ growth", 0, c.exclusion, a.exclusion)}
+      ${row("Portfolio lift vs. no strategy (" + years[9] + ")", 0, c.lift, a.lift)}
+      ${row("Total 10-year benefit", 0, c.benefit, a.benefit, "hl")}
+      ${pctRow("Total benefit as % of proceeds", c.benefit / i.proceeds, a.benefit / i.proceeds)}
+
+
+    </tbody>`);
+
+  renderComp(r, c, a, i);
+  renderPlan(r, c, a, i);
+
+  // Benefit chart
+  chartBenefit.data.datasets[0].data = [c.incomeTotal, a.incomeTotal];
+  chartBenefit.data.datasets[1].data = [c.lift, a.lift];
+  chartBenefit.data.datasets[2].data = [c.exclusion, a.exclusion];
+  chartBenefit.options.scales.y.min = 0;
+  chartBenefit.options.scales.y.max = Math.max(c.benefit, a.benefit, 1) * 1.15;
+
+  chartBenefit.update();
+
+  // Growth chart: lines, deferred gain bar (year 5), stacked harvested losses (years 1-4)
+  const deferYearIdx = 4;
+  const cumBefore = k => S.harvest.slice(0, k).reduce((x, y) => x + y, 0);
+  const deferredGain = S.oz0 * (1 - i.stepUp);
+  const cumTotal = cumBefore(4);
+  chartGrowth.data.labels = years;
+  chartGrowth.data.datasets[0].data = c.total;
+  chartGrowth.data.datasets[1].data = a.total;
+  chartGrowth.data.datasets[2].data = r.std;
+  chartGrowth.data.datasets[3].data = years.map((_, k) => (k === deferYearIdx ? deferredGain : null));
+  chartGrowth.data.datasets[4].data = years.map((_, k) => (k < 4 ? cumBefore(k) : null));
+  chartGrowth.data.datasets[5].data = years.map((_, k) => (k < 4 ? S.harvest[k] : null));
+
+  // Axis ranges: fit the lines to the left axis, keep bars on the right axis
+  const lineMax = Math.max(...c.total, ...a.total, ...r.std);
+  const lineMin = Math.min(...c.total, ...a.total, ...r.std);
+  const barMax = Math.max(cumTotal, deferredGain, 1);
+  const pad = (lineMax - lineMin) * 0.05;
+  chartGrowth.options.scales.y.max = lineMax + pad;
+  chartGrowth.options.scales.y.min = 6000000;
+  chartGrowth.options.scales.yBars.min = 0;
+  chartGrowth.options.scales.yBars.max = 8000000;
+  chartGrowth.update();
+
+  // Year table: portfolio value plus benefits received to date (tax-free income, and the exclusion in the final year)
+  const withBen = (X, k) => X.total[k] + X.income.slice(0, k + 1).reduce((s, v) => s + v, 0) + (k === 9 ? X.exclusion : 0);
+  setText("yearTable", `
+    <thead><tr><th>Year</th><th class="n">No strategy</th><th class="t">Conservative value</th><th class="a">Aggressive value</th><th class="t">Conservative income</th><th class="a">Aggressive income</th></tr></thead>
+    <tbody>${years.map((y, k) => `<tr><td>${y}</td>${cellM(r.std[k],"dim")}${cellM(withBen(c, k))}${cellM(withBen(a, k))}${cellK(c.income[k],"dim")}${cellK(a.income[k],"dim")}</tr>`).join("")}</tbody>`);
+
+  // Notes
+  const notes = [
+    `<li><strong>Tax deferral sits inside the lift.</strong> The Conservative strategy starts with ${usd(c.deferred)} more capital than no strategy, which is exactly the immediate tax deferral. The ${years[9]} lift already contains that difference, so the total benefit leaves out the deferral to avoid counting it twice. Aggressive overlap: ${usd(a.deferred)}.</li>`,
+    `<li><strong>Basis step-up tax not deducted.</strong> The workbook calculates tax on the ${pct(i.stepUp)} basis step-up in ${sy + 4} but does not subtract it from the portfolio, because the deferred capital gains are ultimately offset by the harvested losses accumulated up to that point. Memo amounts: Conservative ${usd(c.stepTax)}, Aggressive ${usd(a.stepTax)}.</li>`,
+    `<li><strong>Harvested losses do not reduce tax.</strong> The workbook harvests losses in ${sy} to ${sy + 3} at ${pct(i.lossRate)} of the sleeve, but these results only credit the harvesting sleeve&rsquo;s growth.</li>`,
+    `<li><strong>Exclusion uses federal rate only.</strong> The gain exclusion is valued at the federal rate of ${pct(i.fed)}. State and NIIT are not applied.</li>`,
+    `<li><strong>Growth is pre-tax.</strong> Neither the strategy nor no-strategy path pays tax on annual growth or income. Unrealized gains on the no-strategy path are not taxed at ${years[9]}.</li>`
+  ];
+
+}
+
+document.getElementById("resetBtn").addEventListener("click", setDefaults);
+buildInputs();
+makeCharts();
+setDefaults();
+</script>
+</body>
+</html>
