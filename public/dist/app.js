@@ -243,7 +243,7 @@ function renderComp(r, c, a, i) {
     const hideIf = (ids) => (ids.some((p) => !isOpen(p)) ? ' style="display:none"' : "");
     const line = (label, id, parents, vals, lvl) => {
         const cells = vals
-            ? vals.map((v, k) => cellM(v, k === 0 ? "dim" : "")).join("")
+            ? vals.map((v, k) => (k === 0 && v === 0 ? "<td></td>" : cellM(v, k === 0 ? "dim" : ""))).join("")
             : "<td></td><td></td><td></td>";
         const car = id ? (isOpen(id) ? "&#9662;" : "&#9656;") : "";
         const grp = id ? " grp" : "";
