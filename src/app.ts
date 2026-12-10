@@ -358,7 +358,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     "Costs",
     "costs",
     [],
-    [r.fees + i.spend + r.preTax, r.fees + i.spend + c.taxInit, r.fees + i.spend + a.taxInit],
+    same(r.fees + i.spend),
     0,
   );
   line("Transaction fee", null, ["costs"], same(r.fees), 1);
@@ -367,7 +367,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     "Net proceeds to be invested",
     "net",
     [],
-    [r.postLNW - i.preLNW - r.preTax, r.postLNW - i.preLNW - c.taxInit, r.postLNW - i.preLNW - a.taxInit],
+    same(r.postLNW - i.preLNW),
     0,
   );
   line('Tax liability "set-aside"', null, ["net"], [r.preTax, c.taxInit, a.taxInit], 1);

@@ -252,10 +252,10 @@ function renderComp(r, c, a, i) {
     };
     const same = (v) => [v, v, v];
     line("Sale proceeds", null, [], same(i.proceeds), 0);
-    line("Costs", "costs", [], [r.fees + i.spend + r.preTax, r.fees + i.spend + c.taxInit, r.fees + i.spend + a.taxInit], 0);
+    line("Costs", "costs", [], same(r.fees + i.spend), 0);
     line("Transaction fee", null, ["costs"], same(r.fees), 1);
     line("Spending money", null, ["costs"], same(i.spend), 1);
-    line("Net proceeds to be invested", "net", [], [r.postLNW - i.preLNW - r.preTax, r.postLNW - i.preLNW - c.taxInit, r.postLNW - i.preLNW - a.taxInit], 0);
+    line("Net proceeds to be invested", "net", [], same(r.postLNW - i.preLNW), 0);
     line('Tax liability "set-aside"', null, ["net"], [r.preTax, c.taxInit, a.taxInit], 1);
     line("New investment into deferral strategy", null, ["net"], [0, c.oz0, a.oz0], 1);
     line("New investment into tax-loss harvesting strategy", null, ["net"], [0, c.tlh0, a.tlh0], 1);
