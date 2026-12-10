@@ -71,6 +71,7 @@ const usdShort = (v) => {
 const pct = (n) => (n * 100).toFixed(1) + "%";
 const pctTxt = (n) => n.toFixed(1) + "%";
 const mil = (n) => (n < 0 ? "-" : "") + "$" + (Math.abs(n) / 1e6).toFixed(1) + "M";
+const cellM = (n, cls = "") => `<td class="${cls} ${n < 0 ? "neg" : ""}">${mil(n)}</td>`;
 const parseNum = (s) => parseFloat(String(s).replace(/[^0-9.\-]/g, "")) || 0;
 /* ---------- DOM helpers ---------- */
 function byId(id) {
@@ -242,7 +243,7 @@ function renderComp(r, c, a, i) {
     const hideIf = (ids) => (ids.some((p) => !isOpen(p)) ? ' style="display:none"' : "");
     const line = (label, id, parents, vals, lvl) => {
         const cells = vals
-            ? vals.map((v, k) => `<td class="${k === 0 ? "dim" : ""}${v < 0 ? " neg" : ""}">${usd(v)}</td>`).join("")
+            ? vals.map((v, k) => cellM(v, k === 0 ? "dim" : "")).join("")
             : "<td></td><td></td><td></td>";
         const car = id ? (isOpen(id) ? "&#9662;" : "&#9656;") : "";
         const grp = id ? " grp" : "";
@@ -250,8 +251,8 @@ function renderComp(r, c, a, i) {
         out.push(`<tr class="ln l${lvl}${grp}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`);
     };
     const same = (v) => [v, v, v];
-    // Whole-dollar figures. Each subtotal is built from its rounded sub-rows so the table foots at face value.
-    const R = (n) => Math.round(n);
+    // Figures are rounded to $0.1M, the displayed precision, so each subtotal foots at face value.
+    const R = (n) => Math.round(n / 1e5) * 1e5;
     const feeR = R(r.fees);
     const spendR = R(i.spend);
     const costsR = feeR + spendR;
