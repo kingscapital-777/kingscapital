@@ -636,7 +636,7 @@ function render(): void {
   cg.options.scales.y.max = lineMax + pad;
   cg.options.scales.y.min = 6_000_000;
   cg.options.scales.yBars.min = 0;
-  cg.options.scales.yBars.max = 8_000_000;
+  cg.options.scales.yBars.max = Math.max(deferredGain, cumBefore(4), 1) * 1.1;
   cg.update();
 
 }
