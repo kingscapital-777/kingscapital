@@ -434,7 +434,7 @@ function render() {
     const S = aggSelected ? a : c;
     // KPIs
     setText("kTaxStrat", usd(S.taxInit));
-    setText("kTaxStratLabel", "Projected tax bill <u>with</u> strategy");
+    setText("kTaxStratLabel", "Projected tax bill <u><strong>with</strong></u> strategy");
     setText("kTaxStratS", "&nbsp;");
     setText("kTax", usd(r.preTax));
     setText("kDefLabel", "Projected near-term tax savings");
