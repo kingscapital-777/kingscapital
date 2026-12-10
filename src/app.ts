@@ -143,7 +143,6 @@ const usdShort = (v: number): string => {
 const pct = (n: number): string => (n * 100).toFixed(1) + "%";
 const pctTxt = (n: number): string => n.toFixed(1) + "%";
 const mil = (n: number): string => (n < 0 ? "-" : "") + "$" + (Math.abs(n) / 1e6).toFixed(1) + "M";
-const cellM = (n: number, cls = ""): string => `<td class="${cls} ${n < 0 ? "neg" : ""}">${mil(n)}</td>`;
 const parseNum = (s: string): number => parseFloat(String(s).replace(/[^0-9.\-]/g, "")) || 0;
 
 /* ---------- DOM helpers ---------- */
@@ -341,7 +340,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     lvl: number,
   ): void => {
     const cells = vals
-      ? vals.map((v, k) => cellM(v, k === 0 ? "dim" : "")).join("")
+      ? vals.map((v, k) => `<td class="${k === 0 ? "dim" : ""}${v < 0 ? " neg" : ""}">${usd(v)}</td>`).join("")
       : "<td></td><td></td><td></td>";
     const car = id ? (isOpen(id) ? "&#9662;" : "&#9656;") : "";
     const grp = id ? " grp" : "";
@@ -352,45 +351,42 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   };
 
   const same = (v: number): number[] => [v, v, v];
+  // Whole-dollar figures. Each subtotal is built from its rounded sub-rows so the table foots at face value.
+  const R = (n: number): number => Math.round(n);
+  const feeR = R(r.fees);
+  const spendR = R(i.spend);
+  const costsR = feeR + spendR;
+  const netR = R(i.proceeds) - costsR;
+  const taxR = [R(r.preTax), R(c.taxInit), R(a.taxInit)];
+  const ozR = [0, R(c.oz0), R(a.oz0)];
+  const tlhR = [0, R(c.tlh0), R(a.tlh0)];
+  const ppR = [
+    netR - taxR[0],
+    netR - taxR[1] - ozR[1] - tlhR[1],
+    netR - taxR[2] - ozR[2] - tlhR[2],
+  ];
+  const nearR = [0, R(c.deferred), R(a.deferred)];
+  const incR = [0, R(c.incomeTotal), R(a.incomeTotal)];
+  const excR = [0, R(c.exclusion), R(a.exclusion)];
+  const liftR = [0, R(c.lift), R(a.lift)];
+  const tenR = [0, incR[1] + excR[1] + liftR[1], incR[2] + excR[2] + liftR[2]];
 
-  line("Sale proceeds", null, [], same(i.proceeds), 0);
-  line(
-    "Costs",
-    "costs",
-    [],
-    same(r.fees + i.spend),
-    0,
-  );
-  line("Transaction fee", null, ["costs"], same(r.fees), 1);
-  line("Spending money", null, ["costs"], same(i.spend), 1);
-  line(
-    "Net proceeds to be invested",
-    "net",
-    [],
-    same(r.postLNW - i.preLNW),
-    0,
-  );
-  line('Tax liability "set-aside"', null, ["net"], [r.preTax, c.taxInit, a.taxInit], 1);
-  line("New investment into deferral strategy", null, ["net"], [0, c.oz0, a.oz0], 1);
-  line("New investment into tax-loss harvesting strategy", null, ["net"], [0, c.tlh0, a.tlh0], 1);
-  line(
-    "New investments into public and private markets",
-    null,
-    ["net"],
-    [
-      i.proceeds - r.fees - i.spend - r.preTax,
-      i.proceeds - r.fees - i.spend - c.taxInit - c.oz0 - c.tlh0,
-      i.proceeds - r.fees - i.spend - a.taxInit - a.oz0 - a.tlh0,
-    ],
-    1,
-  );
-  line("Projected benefit", "ben", [], [0, c.benefit, a.benefit], 0);
-  line("Near-term", "near", ["ben"], [0, c.deferred, a.deferred], 1);
-  line("Immediate tax savings", null, ["ben", "near"], [0, c.deferred, a.deferred], 2);
-  line("10-year", "ten", ["ben"], [0, c.benefit, a.benefit], 1);
-  line("Tax-sheltered income", null, ["ben", "ten"], [0, c.incomeTotal, a.incomeTotal], 2);
-  line("Deferral strategy growth tax-free", null, ["ben", "ten"], [0, c.exclusion, a.exclusion], 2);
-  line("Performance lift vs. no strategy", null, ["ben", "ten"], [0, c.lift, a.lift], 2);
+  line("Sale proceeds", null, [], same(R(i.proceeds)), 0);
+  line("Costs", "costs", [], same(costsR), 0);
+  line("Transaction fee", null, ["costs"], same(feeR), 1);
+  line("Spending money", null, ["costs"], same(spendR), 1);
+  line("Net proceeds to be invested", "net", [], same(netR), 0);
+  line('Tax liability "set-aside"', null, ["net"], taxR, 1);
+  line("New investment into deferral strategy", null, ["net"], ozR, 1);
+  line("New investment into tax-loss harvesting strategy", null, ["net"], tlhR, 1);
+  line("New investments into public and private markets", null, ["net"], ppR, 1);
+  line("Projected benefit", "ben", [], tenR, 0);
+  line("Near-term", "near", ["ben"], nearR, 1);
+  line("Immediate tax savings", null, ["ben", "near"], nearR, 2);
+  line("10-year", "ten", ["ben"], tenR, 1);
+  line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
+  line("Deferral strategy growth tax-free", null, ["ben", "ten"], excR, 2);
+  line("Performance lift vs. no strategy", null, ["ben", "ten"], liftR, 2);
 
   out.push(
     `<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`,
