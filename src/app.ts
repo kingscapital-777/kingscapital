@@ -199,7 +199,7 @@ function buildInputs(): void {
       </div>
 
     </div>
-    ${fieldHTML({ k: "basis", t: "mil", l: "Cost basis" })}
+    ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis" })}
     <div class="stack">
       <label>Allocation strategy</label>
       <div class="seg" role="group" aria-label="Allocation strategy">
@@ -233,9 +233,9 @@ function buildInputs(): void {
   commitOnEnter(proceedsVal);
 
   proceedsVal.addEventListener("blur", () => {
-    const n = Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value) * 1e6));
+    const n = Math.round(Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value))));
     proceeds.value = String(n);
-    proceedsVal.value = mil(n);
+    proceedsVal.value = usd(n);
     render();
   });
 
@@ -545,7 +545,7 @@ function render(): void {
 
   // Keep the proceeds box formatted unless the user is typing in it
   const pv = byId<HTMLInputElement>("proceedsVal");
-  if (document.activeElement !== pv) pv.value = mil(i.proceeds);
+  if (document.activeElement !== pv) pv.value = usd(i.proceeds);
 
   setText("growthTitle", "Projected Growth & Offset Gains");
   setText("lbl-dist2027", `Tax-free income rate, year 1 (${sy})`);
