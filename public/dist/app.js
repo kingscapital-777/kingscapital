@@ -52,7 +52,7 @@ const DEFAULTS = {
     planRate: 15,
     privGrowth: 8,
 };
-const PROCEEDS_MIN = 5_000_000;
+const PROCEEDS_MIN = 1_000_000;
 const PROCEEDS_MAX = 30_000_000;
 const COMP_IDS = ["sale", "costs", "net", "oz", "tlh", "pp", "ben", "near", "five", "ten"];
 let aggSelected = false;
@@ -120,6 +120,7 @@ function buildInputs() {
         <input type="hidden" id="proceeds">
         <input id="proceedsVal" type="text" inputmode="numeric" autocomplete="off">
       </div>
+      <div id="proceedsWarn" style="display:none;color:#b42318;font-size:12.5px;margin-top:4px"></div>
 
     </div>
     ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis" })}
@@ -152,7 +153,13 @@ function buildInputs() {
     commitOnEnter(proceedsVal);
     proceedsVal.addEventListener("focus", () => proceedsVal.select());
     proceedsVal.addEventListener("blur", () => {
-        const n = Math.round(Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value))));
+        const entered = Math.round(parseNum(proceedsVal.value));
+        const n = Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, entered));
+        const warn = byId("proceedsWarn");
+        warn.textContent = entered < PROCEEDS_MIN
+            ? `Sale proceeds must be at least ${usd(PROCEEDS_MIN)}. The value has been set to ${usd(PROCEEDS_MIN)}.`
+            : "";
+        warn.style.display = entered < PROCEEDS_MIN ? "block" : "none";
         proceeds.value = String(n);
         proceedsVal.value = usd(n);
         render();
