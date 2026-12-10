@@ -1,0 +1,480 @@
+import { calc, YEARS } from "./model.js";
+const DETAIL = [
+    { title: "Sale & personal", fields: [
+            { k: "preLNW", t: "usd", l: "Pre-sale liquid net worth", h: "Includes existing taxable portfolio" },
+            { k: "feePct", t: "pct", l: "Transaction fees (% of proceeds)" },
+            { k: "spend", t: "usd", l: "Spending money after sale" },
+        ] },
+    { title: "Tax rates", fields: [
+            { k: "fed", t: "pct", l: "Federal capital gains rate" },
+            { k: "state", t: "pct", l: "State tax rate" },
+            { k: "niit", t: "pct", l: "NIIT rate" },
+        ] },
+    { title: "Deferral Strategy", fields: [
+            { k: "ozCons", t: "pct", l: "Conservative: % of LNW invested" },
+            { k: "ozAgg", t: "pct", l: "Aggressive: % of LNW invested" },
+            { k: "stepUp", t: "pct", l: "5-year basis step-up" },
+            { k: "ozGrowth", t: "pct", l: "Annual growth (net of fees)" },
+            { k: "dist2027", t: "pct", l: "Tax-free income rate, year 1" },
+            { k: "dist2028", t: "pct", l: "Tax-free income rate, year 2" },
+            { k: "dist2029", t: "pct", l: "Tax-free income rate, year 3 on" },
+        ] },
+    { title: "Tax-loss harvesting", fields: [
+            { k: "tlhCons", t: "usd", l: "Conservative: TLH investment", match: true },
+            { k: "tlhAgg", t: "usd", l: "Aggressive: TLH investment", match: true },
+            { k: "tlhGrowth", t: "pct", l: "Annual growth (net of fees)" },
+            { k: "lossRate", t: "pct", l: "Losses harvested per year (first 4 years)" },
+            { k: "planRate", t: "pct", l: "Planning Ahead tax-loss harvest rate (% of pre-sale liquid net worth)" },
+        ] },
+    { title: "No-Strategy, Generic Investments", fields: [
+            { k: "privGrowth", t: "pct", l: "Annual growth (net of fees)", h: "Also used for the no-strategy path" },
+        ] },
+];
+const DEFAULTS = {
+    saleYear: 2027,
+    proceeds: 12000000,
+    basis: 125000,
+    preLNW: 2000000,
+    feePct: 4,
+    spend: 250000,
+    fed: 20,
+    state: 3.9,
+    niit: 3.8,
+    ozCons: 25,
+    ozAgg: 37,
+    stepUp: 10,
+    ozGrowth: 6.5,
+    dist2027: 1.5,
+    dist2028: 2,
+    dist2029: 3.5,
+    tlhGrowth: 8,
+    lossRate: 25,
+    planRate: 15,
+    privGrowth: 8,
+};
+const PROCEEDS_MIN = 5_000_000;
+const PROCEEDS_MAX = 30_000_000;
+const COMP_IDS = ["sale", "costs", "net", "oz", "tlh", "pp", "ben", "near", "five", "ten"];
+let aggSelected = false;
+let compOpen = {};
+/* ---------- Formatting ---------- */
+const usd = (n) => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
+const usdShort = (v) => {
+    const a = Math.abs(v);
+    const sign = v < 0 ? "-" : "";
+    if (a >= 1e6)
+        return sign + "$" + (a / 1e6).toFixed(1) + "M";
+    if (a >= 1e3)
+        return sign + "$" + Math.round(a / 1e3) + "K";
+    return usd(v);
+};
+const pct = (n) => (n * 100).toFixed(1) + "%";
+const pctTxt = (n) => n.toFixed(1) + "%";
+const mil = (n) => (n < 0 ? "-" : "") + "$" + (Math.abs(n) / 1e6).toFixed(1) + "M";
+const cellM = (n, cls = "") => `<td class="${cls} ${n < 0 ? "neg" : ""}">${mil(n)}</td>`;
+const parseNum = (s) => parseFloat(String(s).replace(/[^0-9.\-]/g, "")) || 0;
+/* ---------- DOM helpers ---------- */
+function byId(id) {
+    const el = document.getElementById(id);
+    if (!el)
+        throw new Error(`Missing element #${id}`);
+    return el;
+}
+function setText(id, html) {
+    const el = document.getElementById(id);
+    if (el)
+        el.innerHTML = html;
+}
+function fmtInput(el, n) {
+    const value = n ?? parseNum(el.value);
+    const t = el.dataset.t;
+    el.value = t === "usd" ? usd(value) : t === "mil" ? mil(value) : pctTxt(value);
+    if (t === "mil")
+        el.dataset.raw = String(value);
+}
+function basisRaw() {
+    const el = byId("basis");
+    const raw = el.dataset.raw;
+    return raw !== undefined && el.value === mil(+raw) ? +raw : parseNum(el.value);
+}
+/* ---------- Inputs ---------- */
+function fieldHTML(f) {
+    const checkbox = f.match
+        ? `<label class="chk"><input type="checkbox" id="${f.k}Match" checked> Set to deferred gains target including the basis step-up</label>`
+        : "";
+    return `<div class="field">
+    <label id="lbl-${f.k}" for="${f.k}" title="${f.h ?? ""}">${f.l}</label>
+    <div class="unit"><input id="${f.k}" type="text" inputmode="decimal" autocomplete="off" data-t="${f.t}"></div>
+  </div>${checkbox}`;
+}
+function buildInputs() {
+    byId("core").innerHTML = `
+    <h2>Core Assumptions</h2>
+    <div class="field">
+      <label for="saleYear">Year of sale</label>
+      <div class="unit"><input id="saleYear" type="number" step="1" min="2000" max="2100"></div>
+    </div>
+    <div class="field">
+      <label for="proceedsVal">Sale proceeds</label>
+      <div class="unit">
+        <input type="hidden" id="proceeds">
+        <input id="proceedsVal" type="text" inputmode="numeric" autocomplete="off">
+      </div>
+
+    </div>
+    ${fieldHTML({ k: "basis", t: "mil", l: "Cost basis" })}
+    <div class="stack">
+      <label>Allocation strategy</label>
+      <div class="seg" role="group" aria-label="Allocation strategy">
+        <button type="button" class="seg-btn cons on" id="btnCons" aria-pressed="true">Conservative</button>
+        <button type="button" class="seg-btn agg" id="btnAgg" aria-pressed="false">Aggressive</button>
+      </div>
+    </div>`;
+    byId("detailFields").innerHTML = DETAIL.map((s) => `
+    <h2>${s.title}</h2>
+    ${s.fields.map(fieldHTML).join("")}`).join("");
+    document.querySelectorAll("#inputs input[data-t]").forEach((el) => {
+        el.addEventListener("input", render);
+        el.addEventListener("blur", () => fmtInput(el));
+    });
+    byId("saleYear").addEventListener("input", render);
+    const proceeds = byId("proceeds");
+    const proceedsVal = byId("proceedsVal");
+    proceeds.addEventListener("input", () => {
+        proceedsVal.value = mil(parseNum(proceeds.value));
+        render();
+    });
+    proceedsVal.addEventListener("input", () => {
+        const n = parseNum(proceedsVal.value) * 1e6;
+        if (n >= PROCEEDS_MIN && n <= PROCEEDS_MAX) {
+            proceeds.value = String(n);
+            render();
+        }
+    });
+    proceedsVal.addEventListener("blur", () => {
+        const n = Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, parseNum(proceedsVal.value) * 1e6));
+        proceeds.value = String(n);
+        proceedsVal.value = mil(n);
+        render();
+    });
+    byId("btnCons").addEventListener("click", () => setScenario(false));
+    byId("btnAgg").addEventListener("click", () => setScenario(true));
+    byId("tlhConsMatch").addEventListener("change", render);
+    byId("tlhAggMatch").addEventListener("change", render);
+}
+function readInputs() {
+    const v = (k) => parseNum(byId(k).value);
+    const p = (k) => v(k) / 100;
+    const matched = (k) => byId(k + "Match").checked;
+    return {
+        saleYear: parseInt(byId("saleYear").value, 10) || 2027,
+        preLNW: v("preLNW"),
+        proceeds: v("proceeds"),
+        basis: basisRaw(),
+        feePct: p("feePct"),
+        spend: v("spend"),
+        fed: p("fed"),
+        state: p("state"),
+        niit: p("niit"),
+        ozCons: p("ozCons"),
+        ozAgg: p("ozAgg"),
+        stepUp: p("stepUp"),
+        ozGrowth: p("ozGrowth"),
+        dist2027: p("dist2027"),
+        dist2028: p("dist2028"),
+        dist2029: p("dist2029"),
+        tlhCons: matched("tlhCons") ? null : v("tlhCons"),
+        tlhAgg: matched("tlhAgg") ? null : v("tlhAgg"),
+        tlhGrowth: p("tlhGrowth"),
+        lossRate: p("lossRate"),
+        planRate: p("planRate"),
+        privGrowth: p("privGrowth"),
+    };
+}
+function setDefaults() {
+    for (const k of Object.keys(DEFAULTS)) {
+        const el = byId(k);
+        if (k === "proceeds" || k === "saleYear")
+            el.value = String(DEFAULTS[k]);
+        else
+            fmtInput(el, DEFAULTS[k]);
+    }
+    byId("tlhConsMatch").checked = true;
+    byId("tlhAggMatch").checked = true;
+    setScenario(false);
+}
+function setScenario(agg) {
+    aggSelected = agg;
+    const bc = byId("btnCons");
+    const ba = byId("btnAgg");
+    bc.classList.toggle("on", !agg);
+    bc.setAttribute("aria-pressed", String(!agg));
+    ba.classList.toggle("on", agg);
+    ba.setAttribute("aria-pressed", String(agg));
+    render();
+}
+/* ---------- Comparison table ---------- */
+function toggleComp(id) {
+    compOpen[id] = !compOpen[id];
+    render();
+}
+function setAllComp(open) {
+    compOpen = {};
+    COMP_IDS.forEach((id) => (compOpen[id] = open));
+    render();
+}
+function renderComp(r, c, a, i) {
+    const isOpen = (id) => !!compOpen[id];
+    const out = [];
+    const hideIf = (ids) => (ids.some((p) => !isOpen(p)) ? ' style="display:none"' : "");
+    const line = (label, id, parents, vals, lvl) => {
+        const cells = vals
+            ? vals.map((v, k) => cellM(v, k === 0 ? "dim" : "")).join("")
+            : "<td></td><td></td><td></td>";
+        const car = id ? (isOpen(id) ? "&#9662;" : "&#9656;") : "";
+        const grp = id ? " grp" : "";
+        const click = id ? ` onclick="toggleComp('${id}')"` : "";
+        out.push(`<tr class="ln l${lvl}${grp}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`);
+    };
+    const same = (v) => [v, v, v];
+    line("Sale proceeds", null, [], same(i.proceeds), 0);
+    line("Costs", "costs", [], [r.fees + i.spend + r.preTax, r.fees + i.spend + c.taxInit, r.fees + i.spend + a.taxInit], 0);
+    line('Tax liability "set-aside"', null, ["costs"], [r.preTax, c.taxInit, a.taxInit], 1);
+    line("Transaction fee", null, ["costs"], same(r.fees), 1);
+    line("Spending money", null, ["costs"], same(i.spend), 1);
+    line("Net proceeds to be invested", "net", [], [r.postLNW - i.preLNW - r.preTax, r.postLNW - i.preLNW - c.taxInit, r.postLNW - i.preLNW - a.taxInit], 0);
+    line("New investment into deferral strategy", null, ["net"], [0, c.oz0, a.oz0], 1);
+    line("New investment into tax-loss harvesting strategy", null, ["net"], [0, c.tlh0, a.tlh0], 1);
+    line("New investments into public and private markets", null, ["net"], [
+        i.proceeds - r.fees - i.spend - r.preTax,
+        i.proceeds - r.fees - i.spend - c.taxInit - c.oz0 - c.tlh0,
+        i.proceeds - r.fees - i.spend - a.taxInit - a.oz0 - a.tlh0,
+    ], 1);
+    line("Projected benefit", "ben", [], [0, c.benefit, a.benefit], 0);
+    line("Near-term", "near", ["ben"], [0, c.deferred, a.deferred], 1);
+    line("Immediate tax savings", null, ["ben", "near"], [0, c.deferred, a.deferred], 2);
+    line("10-year", "ten", ["ben"], [0, c.benefit, a.benefit], 1);
+    line("Tax-sheltered income", null, ["ben", "ten"], [0, c.incomeTotal, a.incomeTotal], 2);
+    line("Deferral strategy growth tax-free", null, ["ben", "ten"], [0, c.exclusion, a.exclusion], 2);
+    line("Performance lift vs. no strategy", null, ["ben", "ten"], [0, c.lift, a.lift], 2);
+    out.push(`<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`);
+    setText("compTable", `<thead><tr><th>Line item</th><th class="n">No strategy</th><th class="t">Conservative</th><th class="a">Aggressive</th></tr></thead><tbody>${out.join("")}</tbody>`);
+}
+/* ---------- Planning table ---------- */
+function renderPlan(r, c, a, i) {
+    const S = aggSelected ? a : c;
+    const taxable = Math.max(i.proceeds - i.basis - r.fees - S.oz0, 0);
+    const pool = i.preLNW;
+    const yrs = [3, 5, 10];
+    const acc = yrs.map((n) => pool * i.planRate * n);
+    const saved = acc.map((x) => Math.min(x, taxable) * r.sum);
+    const cells = (vals, fmt) => vals.map((v, k) => `<td class="${k === 0 ? "dim" : ""}">${fmt(v)}</td>`).join("");
+    const heads = yrs.map((n) => `<th>${n} years</th>`).join("");
+    setText("planTable", `<thead><tr><th>Years harvested before sale</th>${heads}</tr></thead><tbody>` +
+        `<tr><td>Losses harvested before sale</td>${cells(acc, mil)}</tr>` +
+        `<tr><td>Tax saved by planning ahead</td>${cells(saved, mil)}</tr>` +
+        `<tr><td>Core strategy 10-year benefit</td>${cells(yrs.map(() => S.benefit), mil)}</tr>` +
+        `<tr class="hl"><td>Combined 10-year benefit</td>${cells(saved.map((s) => S.benefit + s), mil)}</tr>` +
+        `</tbody>`);
+}
+/* ---------- Charts ---------- */
+let chartBenefit;
+let chartGrowth;
+Chart.register({
+    id: "segVals",
+    afterDatasetsDraw(chart) {
+        if (chart.canvas.id !== "chartBenefit")
+            return;
+        const ctx = chart.ctx;
+        chart.data.labels.forEach((_, idx) => {
+            const top = chart.getDatasetMeta(chart.data.datasets.length - 1).data[idx];
+            if (!top)
+                return;
+            const total = chart.data.datasets.reduce((s, ds) => s + (ds.data[idx] ?? 0), 0);
+            ctx.save();
+            ctx.fillStyle = "#1c364f";
+            ctx.font = "700 14px Inter, system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "bottom";
+            ctx.fillText("Total " + mil(total), top.x, top.y - 6);
+            ctx.restore();
+        });
+        chart.data.datasets.forEach((ds, di) => {
+            chart.getDatasetMeta(di).data.forEach((bar, idx) => {
+                const v = ds.data[idx];
+                const h = Math.abs(bar.base - bar.y);
+                if (!v || h < 16)
+                    return;
+                ctx.save();
+                ctx.fillStyle = "#fff";
+                ctx.font = "600 13px Inter, system-ui, sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(mil(v), bar.x, Math.min(bar.y, bar.base) + h / 2);
+                ctx.restore();
+            });
+        });
+    },
+});
+function makeCharts() {
+    const gridColor = "#e9eef4";
+    chartBenefit = new Chart(byId("chartBenefit"), {
+        type: "bar",
+        data: {
+            labels: ["Conservative", "Aggressive"],
+            datasets: [
+                { label: "Tax-free income", backgroundColor: "#8fb0cc", data: [] },
+                { label: "Performance lift", backgroundColor: "#b89355", data: [] },
+                { label: "Capital gain exclusion", backgroundColor: "#3f6f96", data: [] },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            scales: {
+                x: { stacked: true, grid: { display: false } },
+                y: { stacked: true, grid: { color: gridColor }, ticks: { callback: (v) => mil(v) } },
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${mil(c.raw)}` } },
+            },
+        },
+    });
+    chartGrowth = new Chart(byId("chartGrowth"), {
+        type: "line",
+        data: {
+            labels: [],
+            datasets: [
+                { label: "Conservative", borderColor: "#2b7a78", backgroundColor: "#2b7a78", data: [], tension: 0.25, pointRadius: 2 },
+                { label: "Aggressive", borderColor: "#c27c3a", backgroundColor: "#c27c3a", data: [], tension: 0.25, pointRadius: 2 },
+                { label: "No strategy", borderColor: "#64748b", backgroundColor: "#64748b", borderDash: [6, 4], data: [], tension: 0.25, pointRadius: 2 },
+                { type: "bar", label: "Deferred capital gain", backgroundColor: "#b89355", data: [], yAxisID: "yBars" },
+                { type: "bar", label: "Prior years' cumulative losses", backgroundColor: "#2d6a53", data: [], yAxisID: "yBars", stack: "losses" },
+                { type: "bar", label: "New harvested losses", backgroundColor: "#8dc0a6", data: [], yAxisID: "yBars", stack: "losses" },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            scales: {
+                y: {
+                    ticks: { callback: (v) => usdShort(v) },
+                    grid: { color: gridColor },
+                    beginAtZero: true,
+                    title: { display: true, text: "Portfolio value" },
+                },
+                yBars: {
+                    type: "linear",
+                    position: "right",
+                    stacked: true,
+                    beginAtZero: true,
+                    grid: { drawOnChartArea: false },
+                    ticks: { callback: (v) => usdShort(v) },
+                    title: { display: true, text: "Deferred gain & harvested losses" },
+                },
+                x: { grid: { display: false } },
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${usd(c.raw)}` } },
+            },
+        },
+    });
+}
+/* ---------- Render ---------- */
+function render() {
+    const cb = chartBenefit;
+    const cg = chartGrowth;
+    if (!cb || !cg)
+        return;
+    const i = readInputs();
+    const r = calc(i);
+    const c = r.cons;
+    const a = r.agg;
+    const sy = i.saleYear;
+    const years = Array.from({ length: YEARS }, (_, k) => String(sy + k));
+    // Keep the proceeds box formatted unless the user is typing in it
+    const pv = byId("proceedsVal");
+    if (document.activeElement !== pv)
+        pv.value = mil(i.proceeds);
+    setText("growthTitle", "Projected Growth & Offset Gains");
+    setText("lbl-dist2027", `Tax-free income rate, year 1 (${sy})`);
+    setText("lbl-dist2028", `Tax-free income rate, year 2 (${sy + 1})`);
+    setText("lbl-dist2029", `Tax-free income rate, year 3 on (${sy + 2}+)`);
+    setText("lbl-lossRate", `Losses harvested per year (${sy} to ${sy + 3})`);
+    // Matched TLH fields follow the deferred gains target
+    const pairs = [
+        ["tlhCons", c],
+        ["tlhAgg", a],
+    ];
+    for (const [k, sc] of pairs) {
+        const el = byId(k);
+        const matched = byId(k + "Match").checked;
+        el.disabled = matched;
+        if (matched)
+            fmtInput(el, sc.tlh0);
+    }
+    const S = aggSelected ? a : c;
+    // KPIs
+    setText("kTaxStrat", mil(S.taxInit));
+    setText("kTaxStratLabel", "Projected tax bill <u>with</u> strategy");
+    setText("kTaxStratS", "&nbsp;");
+    setText("kTax", mil(r.preTax));
+    setText("kDefLabel", "Projected near-term tax savings");
+    setText("kDef", mil(S.deferred));
+    setText("kDefs", "&nbsp;");
+    setText("kBenLabel", "Projected Total 10-year benefit");
+    setText("kBen", mil(S.benefit));
+    setText("kBens", "&nbsp;");
+    // Warnings
+    const w = [];
+    if (a.priv0 < 0) {
+        w.push(`<strong>Aggressive allocation exceeds available capital.</strong>The Aggressive OZ and loss-harvesting sleeves plus existing portfolio total ${usd(a.oz0 + a.tlh0 + i.preLNW)}, against post-sale liquid net worth of ${usd(r.postLNW)}. The private capital sleeve therefore starts at ${usd(a.priv0)}. Reduce the Aggressive percentage to keep it positive.`);
+    }
+    if (c.priv0 < 0) {
+        w.push(`<strong>Conservative allocation exceeds available capital.</strong>The private capital sleeve starts at ${usd(c.priv0)}.`);
+    }
+    byId("warnings").innerHTML = w.join("");
+    // Comparison table
+    byId("compTable").className = aggSelected ? "sel-a" : "sel-c";
+    renderComp(r, c, a, i);
+    renderPlan(r, c, a, i);
+    // Benefit chart
+    cb.data.datasets[0].data = [c.incomeTotal, a.incomeTotal];
+    cb.data.datasets[1].data = [c.lift, a.lift];
+    cb.data.datasets[2].data = [c.exclusion, a.exclusion];
+    cb.options.scales.y.min = 0;
+    cb.options.scales.y.max = Math.max(c.benefit, a.benefit, 1) * 1.15;
+    cb.update();
+    // Growth chart: lines, deferred gain bar (year 5), stacked harvested losses (years 1-4)
+    const deferYearIdx = 4;
+    const cumBefore = (k) => S.harvest.slice(0, k).reduce((x, y) => x + y, 0);
+    const deferredGain = S.oz0 * (1 - i.stepUp);
+    cg.data.labels = years;
+    cg.data.datasets[0].data = c.total;
+    cg.data.datasets[1].data = a.total;
+    cg.data.datasets[2].data = r.std;
+    cg.data.datasets[3].data = years.map((_, k) => (k === deferYearIdx ? deferredGain : null));
+    cg.data.datasets[4].data = years.map((_, k) => (k < 4 ? cumBefore(k) : null));
+    cg.data.datasets[5].data = years.map((_, k) => (k < 4 ? S.harvest[k] : null));
+    // Left axis fixed at $6M minimum; right axis fixed at $0–$8M for bars
+    const lineMax = Math.max(...c.total, ...a.total, ...r.std);
+    const lineMin = Math.min(...c.total, ...a.total, ...r.std);
+    const pad = (lineMax - lineMin) * 0.05;
+    cg.options.scales.y.max = lineMax + pad;
+    cg.options.scales.y.min = 6_000_000;
+    cg.options.scales.yBars.min = 0;
+    cg.options.scales.yBars.max = 8_000_000;
+    cg.update();
+}
+/* ---------- Startup ---------- */
+// Inline onclick handlers in the markup need these on window (module scope is private).
+window.toggleComp = toggleComp;
+window.setAllComp = setAllComp;
+byId("resetBtn").addEventListener("click", setDefaults);
+buildInputs();
+makeCharts();
+setDefaults();
