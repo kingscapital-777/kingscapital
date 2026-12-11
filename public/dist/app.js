@@ -346,6 +346,7 @@ Chart.register({
     },
 });
 function makeCharts() {
+    Chart.defaults.font.family = "Archivo, system-ui, sans-serif";
     const gridColor = "#e9eef4";
     chartBenefit = new Chart(byId("chartBenefit"), {
         type: "bar",

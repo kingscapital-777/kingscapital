@@ -35,6 +35,7 @@ interface ChartInstance {
 interface ChartStatic {
   new (canvas: HTMLCanvasElement, config: unknown): ChartInstance;
   register(...plugins: unknown[]): void;
+  defaults: { font: { family: string } };
 }
 
 interface TooltipContext {
@@ -466,6 +467,7 @@ Chart.register({
 });
 
 function makeCharts(): void {
+  Chart.defaults.font.family = "Archivo, system-ui, sans-serif";
   const gridColor = "#e9eef4";
 
   chartBenefit = new Chart(byId<HTMLCanvasElement>("chartBenefit"), {
