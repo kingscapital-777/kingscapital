@@ -41,7 +41,7 @@ const DEFAULTS = {
     state: 3.9,
     niit: 3.8,
     ozCons: 30,
-    ozAgg: 45,
+    ozAgg: 43,
     stepUp: 10,
     ozGrowth: 6.5,
     dist2027: 1.5,
