@@ -175,10 +175,18 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 @media (min-width:641px){.kpi .v{font-size:clamp(22px,2.1vw,30px)}}
 .overview{max-width:1380px;margin:0 auto;padding:40px 56px 0}
 .overview-panel{padding:24px 28px}
+.overview-text{padding:28px 32px 22px}
+.ov-title{font-family:"Archivo",sans-serif;font-weight:500;font-size:34px;margin:0 0 12px;color:var(--ink);line-height:1.2}
+.ov-sub{font-size:21px;margin:0 0 14px;color:var(--ink-2);line-height:1.5}
+.ov-list{margin:0;padding-left:24px;font-size:21px;color:var(--ink-2);line-height:1.5}
+.ov-list li{margin-bottom:10px}
 @media (max-width:640px){
   header{padding:20px 16px 18px}
   .overview{padding:12px 8px 0}
   .overview-panel{padding:6px}
+  .overview-text{padding:16px 14px 10px}
+  .ov-title{font-size:24px}
+  .ov-sub,.ov-list{font-size:16px}
   header h1{font-size:24px}
   header .tagline{font-size:17px !important}
   header p{font-size:12.5px}
@@ -217,6 +225,15 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 </header>
 
 <section class="overview">
+  <div class="panel overview-panel overview-text">
+    <h2 class="ov-title">Investment Overview: How it works</h2>
+    <p class="ov-sub">Post liquidity event, a portion of the proceeds will be allocated into three strategies with unique purposes:</p>
+    <ul class="ov-list">
+      <li>Purpose of Strategy #1: Defer, Reduce, and potentially Eliminate tax liability</li>
+      <li>Purpose of Strategy #2: Tax-loss Harvesting while tracking an index (e.g., S&amp;P 500)</li>
+      <li>Purpose of Strategy #3: Tailored allocation aimed at generating income, capital appreciation or both</li>
+    </ul>
+  </div>
   <div class="panel overview-panel">
     <img src="investment-overview.png" alt="Investment Overview: How it works. Owners sell a business, real estate, land or stock, and the proceeds are invested into Strategy #1 (defer, reduce and potentially eliminate tax liability), Strategy #2 (tax-loss harvesting while tracking an index) and Strategy #3 (tailored allocation for income, capital appreciation or both), toward the target outcomes of building and preserving wealth, mitigating tax liability and achieving financial goals." style="display:block;width:100%;height:auto">
   </div>
