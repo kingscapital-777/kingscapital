@@ -213,6 +213,8 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
   h3{font-size:14px}
   #core h2{font-size:14px}
   .foot{font-size:11px}
+  /* 16px stops iOS Safari zooming in when an input is tapped */
+  input,select,textarea{font-size:16px !important}
 }
 @media (max-width:380px){
   .kpis{grid-template-columns:1fr}
