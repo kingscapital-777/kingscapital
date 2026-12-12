@@ -8,7 +8,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
-    "outDir": "public/dist",
+    "outDir": "dist",
     "rootDir": "src"
   },
   "include": ["src"]
