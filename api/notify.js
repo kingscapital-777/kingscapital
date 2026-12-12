@@ -21,9 +21,9 @@ export default async function handler(req, res) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "Sale Proceeds Page <onboarding@resend.dev>",
+      from: "New Form Fill <onboarding@resend.dev>",
       to: [OWNER_EMAIL],
-      subject: "New Investment Example Form Fill",
+      subject: "Investment Example",
       html: `<p><strong>Name:</strong> ${esc(name)}</p><p><strong>Email:</strong> ${esc(email)}</p>`,
     }),
   });
