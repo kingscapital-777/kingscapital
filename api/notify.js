@@ -1,9 +1,9 @@
 // Sends a notification email to the owner via Resend when the page form is submitted.
 // Requires the RESEND_API_KEY environment variable set in Vercel.
-// Only accepts requests from this site and claude.ai, and limits each IP address to 5 sends per hour.
+// Only accepts requests from this site and claude.ai, and limits each IP address to 15 sends per hour.
 const OWNER_EMAIL = "jesse.paul.reyes@gmail.com";
 const ALLOWED_ORIGINS = ["https://investmentexample.vercel.app"];
-const MAX_PER_HOUR = 5;
+const MAX_PER_HOUR = 15;
 const WINDOW_MS = 60 * 60 * 1000;
 
 // Best-effort limit: this lives in memory, so each serverless instance keeps its own count.
