@@ -92,7 +92,7 @@ const DETAIL: Section[] = [
   ]},
   { title: "Tax-loss harvesting", fields: [
     { k: "tlhCons", t: "pct", l: "Conservative: % of net proceeds to be invested", match: true },
-    { k: "tlhAgg", t: "usd", l: "Aggressive: TLH investment", match: true },
+    { k: "tlhAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested", match: true },
     { k: "tlhGrowth", t: "pct", l: "Annual growth (net of fees)" },
     { k: "lossRate", t: "pct", l: "Losses harvested per year (first 4 years)" },
     { k: "planRate", t: "pct", l: "Planning Ahead tax-loss harvest rate (% of pre-sale liquid net worth)" },
@@ -287,7 +287,7 @@ function readInputs(): Inputs {
     dist2028: p("dist2028"),
     dist2029: p("dist2029"),
     tlhCons: matched("tlhCons") ? null : p("tlhCons") * (v("proceeds") - v("proceeds") * p("feePct") - v("spend")),
-    tlhAgg: matched("tlhAgg") ? null : v("tlhAgg"),
+    tlhAgg: matched("tlhAgg") ? null : p("tlhAgg") * (v("proceeds") - v("proceeds") * p("feePct") - v("spend")),
     tlhGrowth: p("tlhGrowth"),
     lossRate: p("lossRate"),
     planRate: p("planRate"),
@@ -572,7 +572,7 @@ function render(): void {
     const el = byId<HTMLInputElement>(k);
     const matched = byId<HTMLInputElement>(k + "Match").checked;
     el.disabled = matched;
-    if (matched) fmtInput(el, k === "tlhCons" ? (sc.tlh0 / (i.proceeds - r.fees - i.spend)) * 100 : sc.tlh0);
+    if (matched) fmtInput(el, (sc.tlh0 / (i.proceeds - r.fees - i.spend)) * 100);
   }
 
   const S = aggSelected ? a : c;
