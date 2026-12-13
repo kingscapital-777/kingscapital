@@ -108,8 +108,8 @@ function feeHTML(f) {
     </div>
   </div>
   <div role="radiogroup" aria-label="Transaction fees entered as" style="display:flex;gap:18px;margin:-2px 0 12px;font-size:13.5px;color:var(--ink-2)">
-    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="usd"> In dollars</label>
-    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="pct" checked> As a percentage</label>
+    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="usd"> In $</label>
+    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="pct" checked> As a %</label>
   </div>`;
 }
 function fieldHTML(f) {
