@@ -330,7 +330,7 @@ function renderComp(r, c, a, i) {
     line("10-year", "ten", ["ben"], tenR, 1);
     line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
     line("Deferral strategy growth tax-sheltered", null, ["ben", "ten"], excR, 2);
-    line("Performance lift vs. no strategy (including near-term tax savings)", null, ["ben", "ten"], liftR, 2);
+    line("Performance lift including near-term tax savings", null, ["ben", "ten"], liftR, 2);
     out.push(`<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`);
     setText("compTable", `<thead><tr><th>Line item</th><th class="n"><span>No strategy</span></th><th class="t"><span>Conservative</span></th><th class="a"><span>Aggressive</span></th></tr></thead><tbody>${out.join("")}</tbody>`);
 }
