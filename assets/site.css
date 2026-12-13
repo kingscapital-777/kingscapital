@@ -60,3 +60,17 @@ a{color:#1c364f}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:600px){.hero{padding:48px 20px}.hero h1{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.hero-media{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* Services: planning fee table and service descriptions */
+.fee-wrap{overflow-x:auto;margin:14px 0 8px}
+.fee-table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+.fee-table th,.fee-table td{padding:7px 10px;text-align:right;border-bottom:1px solid #e3e9ef}
+.fee-table th:first-child,.fee-table td:first-child{text-align:left}
+.fee-table thead th{background:#5a7a8c;color:#fff;font-weight:600;vertical-align:bottom}
+.fee-table thead th small{display:block;font-weight:500;font-size:13px}
+.fee-table tbody tr:nth-child(even){background:#e6e9ec}
+.fee-table tfoot td{background:#5a7a8c;color:#fff;font-weight:600}
+.svc-groups{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}
+.svc-groups h3{color:#1c364f;margin:14px 0 4px;font-size:16px}
+.svc-groups ul{margin:0 0 6px;padding-left:20px;font-size:14.5px}
+.svc-groups li{margin:2px 0}
