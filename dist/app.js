@@ -2,7 +2,7 @@ import { calc, YEARS } from "./model.js";
 const DETAIL = [
     { title: "Sale & personal", fields: [
             { k: "preLNW", t: "usd", l: "Pre-sale liquid net worth", h: "Includes existing taxable portfolio", tip: "Total investable assets before the sale" },
-            { k: "feePct", t: "pct", l: "Transaction fees (% of proceeds)" },
+            { k: "feePct", t: "pct", l: "Transaction fees" },
             { k: "spend", t: "usd", l: "Spending money after sale" },
         ] },
     { title: "Tax rates", fields: [
