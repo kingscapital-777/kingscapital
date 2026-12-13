@@ -124,7 +124,7 @@ function feeHTML(f) {
     <div class="unit">
       <input id="feePct" type="text" inputmode="decimal" autocomplete="off" data-t="pct">
       <input id="feeUsd" type="text" inputmode="decimal" autocomplete="off" data-t="usd" style="display:none">
-      <div role="radiogroup" aria-label="Transaction fees entered as" style="display:flex;justify-content:center;gap:8px;margin-top:4px;font-size:11.5px;color:var(--ink-2)">
+      <div role="radiogroup" aria-label="Transaction fees entered as" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:4px;font-size:11.5px;color:var(--ink-2)">
         <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="usd"> In $</label>
         <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="pct" checked> As a % of sale proceeds</label>
       </div>
