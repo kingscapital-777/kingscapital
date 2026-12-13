@@ -24,7 +24,6 @@ const DETAIL = [
             { k: "tlhAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested", match: true },
             { k: "tlhGrowth", t: "pct", l: "Annual growth (net of fees)" },
             { k: "lossRate", t: "pct", l: "Losses harvested per year (first 4 years)" },
-            { k: "planRate", t: "pct", l: "Planning Ahead tax-loss harvest rate (% of pre-sale liquid net worth)" },
         ] },
     { title: "No-Strategy, Generic Investments", fields: [
             { k: "privGrowth", t: "pct", l: "Annual growth (net of fees)", h: "Also used for the no-strategy path" },
@@ -49,7 +48,6 @@ const DEFAULTS = {
     dist2029: 3.5,
     tlhGrowth: 8,
     lossRate: 25,
-    planRate: 15,
     privGrowth: 8,
 };
 const PROCEEDS_MIN = 1_000_000;
@@ -201,7 +199,7 @@ function readInputs() {
         tlhAgg: matched("tlhAgg") ? null : p("tlhAgg") * (v("proceeds") - v("proceeds") * p("feePct") - v("spend")),
         tlhGrowth: p("tlhGrowth"),
         lossRate: p("lossRate"),
-        planRate: p("planRate"),
+        planRate: 0.15,
         privGrowth: p("privGrowth"),
     };
 }
