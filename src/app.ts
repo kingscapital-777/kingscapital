@@ -636,14 +636,14 @@ function render(): void {
   // KPIs
   setText("kTaxStrat", usd(S.taxInit));
   setText("kTaxStratLabel", "Projected tax bill <u><strong>with</strong></u> strategy");
-  setText("kTaxStratS", "&nbsp;");
+  setText("kTaxStratS", "");
   setText("kTax", usd(r.preTax));
   setText("kDefLabel", "Projected near-term tax savings");
   setText("kDef", usd(S.deferred));
-  setText("kDefs", "&nbsp;");
+  setText("kDefs", "");
   setText("kBenLabel", "Projected Total 10-year benefit");
   setText("kBen", usd(S.benefit));
-  setText("kBens", "&nbsp;");
+  setText("kBens", "");
 
   // Warnings
   const w: string[] = [];
