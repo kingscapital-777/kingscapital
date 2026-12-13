@@ -530,7 +530,7 @@ function render() {
     byId("warnings").innerHTML = w.join("");
     // Comparison table
     byId("compTable").className = aggSelected ? "sel-a" : "sel-c";
-    byId("compToggle").textContent = COMP_IDS.every((id) => compOpen[id]) ? "Collapse All" : "Expand All";
+    byId("compToggle").textContent = COMP_IDS.every((id) => compOpen[id]) ? "Collapse" : "Expand";
     document.querySelectorAll("#inputs input[data-t]").forEach((el) => fitInput(el));
     renderComp(r, c, a, i);
     renderPlan(r, c, a, i);

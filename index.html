@@ -57,7 +57,7 @@ header p{margin:0;color:#c4d3e2;font-size:13.5px}
 details.detail{border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:10px 12px 6px;background:#fafbfd}
 details.detail summary{cursor:pointer;font-weight:650;color:var(--core);font-size:13.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.detail summary::-webkit-details-marker{display:none}
-details.detail summary::after{content:"Expand";font-size:11px;font-weight:600;letter-spacing:.02em;color:#8a6d3b;border:1px solid #d9c9a6;border-radius:999px;padding:3px 10px;background:#fff;line-height:1.4}
+details.detail summary::after{content:"Expand";font-size:12px;font-weight:600;color:#8a6d3b;border:1px solid #d9c9a6;border-radius:8px;padding:6px 12px;background:#fff}
 details.detail[open] summary::after{content:"Collapse"}
 details.detail summary{position:sticky;top:0;z-index:2;background:#f9fafc;padding:4px 0}
 #core{padding-top:30px}
@@ -288,7 +288,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 
     <section class="panel">
       <h3>Strategy Comparison</h3>
-      <div class="comp-ctl"><button type="button" class="ctl" id="compToggle" onclick="toggleAllComp()">Expand All</button></div>
+      <div class="comp-ctl"><button type="button" class="ctl" id="compToggle" onclick="toggleAllComp()">Expand</button></div>
       <div class="scroll"><table id="compTable"></table></div>
     </section>
 
