@@ -19,7 +19,7 @@ a{color:#1c364f}
 .card:hover{border-color:#8a6d3b}
 .card h3{margin:0 0 6px;color:#1c364f}
 .card p{margin:0;font-size:14.5px;color:#3b4f63}
-.site-foot{max-width:880px;margin:24px auto 0;padding:18px 24px 36px;border-top:1px solid #d9e1ea;font-size:11px;color:#4b5b6b;text-align:center}
+.site-foot{max-width:880px;margin:24px auto 0;padding:18px 24px 36px;border-top:1px solid #d9e1ea;font-size:10.5px;color:#4b5b6b;text-align:center}
 @media (max-width:600px){.page h1{font-size:28px}.site-nav{padding:14px 18px}}
 
 /* Skip link */
