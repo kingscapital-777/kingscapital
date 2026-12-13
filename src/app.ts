@@ -435,7 +435,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   line("Deferral strategy tax-sheltered growth", null, ["ben", "ten"], excR, 2);
   line("Performance lift driven by near-term tax savings", null, ["ben", "ten"], liftR, 2);
   line("10-year", "ten", ["ben"], tenR, 1, true);
-  line("Projected benefit", "ben", [], tenR, 0, true);
+  line("Projected 10-year benefit", "ben", [], tenR, 0, true);
 
   out.push(
     `<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`,
