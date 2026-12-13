@@ -49,6 +49,7 @@ declare global {
   interface Window {
     toggleComp: (id: string) => void;
     setAllComp: (open: boolean) => void;
+    toggleAllComp: () => void;
   }
 }
 
@@ -351,6 +352,11 @@ function setAllComp(open: boolean): void {
   compOpen = {};
   COMP_IDS.forEach((id) => (compOpen[id] = open));
   render();
+}
+
+/** One button: expands everything if anything is collapsed, otherwise collapses everything. */
+function toggleAllComp(): void {
+  setAllComp(!COMP_IDS.every((id) => compOpen[id]));
 }
 
 function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
@@ -679,6 +685,7 @@ function render(): void {
 // Inline onclick handlers in the markup need these on window (module scope is private).
 window.toggleComp = toggleComp;
 window.setAllComp = setAllComp;
+window.toggleAllComp = toggleAllComp;
 
 byId("resetBtn").addEventListener("click", setDefaults);
 buildInputs();

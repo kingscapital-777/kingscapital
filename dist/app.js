@@ -260,6 +260,10 @@ function setAllComp(open) {
     COMP_IDS.forEach((id) => (compOpen[id] = open));
     render();
 }
+/** One button: expands everything if anything is collapsed, otherwise collapses everything. */
+function toggleAllComp() {
+    setAllComp(!COMP_IDS.every((id) => compOpen[id]));
+}
 function renderComp(r, c, a, i) {
     const isOpen = (id) => !!compOpen[id];
     const out = [];
@@ -541,6 +545,7 @@ function render() {
 // Inline onclick handlers in the markup need these on window (module scope is private).
 window.toggleComp = toggleComp;
 window.setAllComp = setAllComp;
+window.toggleAllComp = toggleAllComp;
 byId("resetBtn").addEventListener("click", setDefaults);
 buildInputs();
 makeCharts();
