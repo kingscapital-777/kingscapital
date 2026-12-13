@@ -21,3 +21,42 @@ a{color:#1c364f}
 .card p{margin:0;font-size:14.5px;color:#3b4f63}
 .site-foot{max-width:880px;margin:24px auto 0;padding:18px 24px 36px;border-top:1px solid #d9e1ea;font-size:11px;color:#4b5b6b}
 @media (max-width:600px){.page h1{font-size:28px}.site-nav{padding:14px 18px}}
+
+/* Skip link */
+.skip-link{position:absolute;left:12px;top:-40px;background:#fff;color:#1c364f;padding:8px 12px;border-radius:6px;z-index:10000;font-size:14px}
+.skip-link:focus{top:12px}
+
+/* Collapsible navigation on small screens */
+.menu-toggle{display:none;background:none;border:1px solid #d9e4ee;color:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+@media (max-width:720px){
+  .menu-toggle{display:inline-block}
+  .site-nav .links{display:none;width:100%;flex-direction:column;gap:12px;padding-top:8px}
+  .site-nav .links.open{display:flex}
+}
+
+/* Home page: hero, reveal sections, icon cards */
+.hero{position:relative;overflow:hidden;color:#fff;padding:72px 28px;background:#132638}
+.hero-media{position:absolute;inset:-20%;background:linear-gradient(120deg,#132638,#1c364f,#2b5a7d,#132638);background-size:300% 300%;animation:drift 18s ease-in-out infinite;opacity:.95}
+@keyframes drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-copy{position:relative;max-width:880px;margin:0 auto}
+.hero h1{font-size:44px;line-height:1.15;margin:0 0 16px;color:#fff}
+.hero .eyebrow{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#d9c9a6;margin:0 0 10px}
+.hero .lede{font-size:19px;color:#e3ecf4;max-width:640px}
+.btn{display:inline-block;margin:6px 10px 0 0;padding:11px 20px;border-radius:999px;background:#fff;color:#1c364f;text-decoration:none;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #d9e4ee}
+.btn:hover{background:#d9c9a6;color:#132638}
+.btn.ghost:hover{background:#fff;color:#1c364f}
+.band{padding:56px 28px}
+.band.alt{background:#fff;border-top:1px solid #d9e1ea;border-bottom:1px solid #d9e1ea}
+.band-inner{max-width:880px;margin:0 auto}
+.band h2{font-size:26px;margin:0 0 10px}
+.icon-cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
+.icon-card{background:#f9fafc;border:1px solid #d9e1ea;border-radius:12px;padding:20px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.icon-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px -12px rgba(19,38,56,.35);border-color:#8a6d3b}
+.icon-card .ico{width:34px;height:34px;border-radius:50%;background:#1c364f;margin-bottom:12px;display:flex;align-items:center;justify-content:center;color:#d9c9a6;font-weight:700}
+.icon-card h3{margin:0 0 6px;font-size:16px}
+.icon-card p{margin:0;font-size:14.5px;color:#3b4f63}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:600px){.hero{padding:48px 20px}.hero h1{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.hero-media{animation:none}.reveal{opacity:1;transform:none;transition:none}}

@@ -10,23 +10,55 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<nav class="site-nav"><a class="brand" href="index.html">Educational Firm</a><div class="links"><a href="index.html" aria-current="page">Home</a><a href="team.html">Team</a><a href="services.html">Services</a><a href="resources/index.html">Resources</a></div></nav>
-<main class="page">
-<h1>Educational Firm</h1>
-<p class="lede">Planning and investment strategy for owners preparing for a liquidity event.</p>
-<div class="placeholder">Placeholder copy. Replace with the firm's positioning statement and a short description of who it serves.</div>
-<h2>What we do</h2>
-<p>Coordinating the tax, investment and planning decisions that follow the sale of a business, real estate or a large position in stock.</p>
-<div class="card-list">
-  <a class="card" href="services.html"><h3>Services</h3><p>How we work with owners and advisors through a sale and after it.</p></a>
-  <a class="card" href="team.html"><h3>Team</h3><p>Who you will work with.</p></a>
-  <a class="card" href="resources/index.html"><h3>Resources</h3><p>Calculators and educational guides.</p></a>
-</div>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav"><a class="brand" href="index.html">Educational Firm</a><button type="button" class="menu-toggle" aria-controls="siteLinks" aria-expanded="false">Menu</button><div class="links" id="siteLinks"><a href="index.html" aria-current="page">Home</a><a href="team.html">Team</a><a href="services.html">Services</a><a href="resources/index.html">Resources</a></div></nav>
+<main id="main">
+<section class="hero">
+  <div class="hero-media" aria-hidden="true"></div>
+  <!-- To use a video instead of the animated backdrop, replace the hero-media div with:
+       <video class="hero-media" autoplay muted loop playsinline poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video> -->
+  <div class="hero-copy">
+    <p class="eyebrow">Educational resources for business owners</p>
+    <h1>Clear planning for the decisions that follow a sale.</h1>
+    <p class="lede">We help owners and their advisors understand the tax, investment and planning choices that come with a liquidity event.</p>
+    <a class="btn" href="services.html">Explore services</a>
+    <a class="btn ghost" href="resources/index.html">Browse resources</a>
+  </div>
+</section>
 
+<section class="band reveal">
+  <div class="band-inner">
+    <h2>Our team</h2>
+    <p>Placeholder: a short description of how the team works together. Replace with the firm's approach once confirmed.</p>
+    <a class="btn ghost" style="color:#1c364f;border-color:#1c364f" href="team.html">Meet the team</a>
+  </div>
+</section>
+
+<section class="band alt reveal">
+  <div class="band-inner">
+    <h2>How we work</h2>
+    <p>Placeholder: a brief overview of the working approach. The cards below are placeholder themes.</p>
+    <div class="icon-cards">
+      <div class="icon-card"><div class="ico">1</div><h3>Context first</h3><p>Starting from your timing, cash needs and goals before any strategy.</p></div>
+      <div class="icon-card"><div class="ico">2</div><h3>Clear trade-offs</h3><p>Showing what each option costs and what it could return.</p></div>
+      <div class="icon-card"><div class="ico">3</div><h3>Coordinated advice</h3><p>Working with your tax and legal advisors on one plan.</p></div>
+      <div class="icon-card"><div class="ico">4</div><h3>Ongoing review</h3><p>Revisiting the plan as tax rules, markets and your situation change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band reveal">
+  <div class="band-inner">
+    <h2>Keep learning</h2>
+    <p>Our calculator and guides explain how the options compare over time.</p>
+    <a class="btn ghost" style="color:#1c364f;border-color:#1c364f" href="resources/index.html">Open resources</a>
+  </div>
+</section>
 </main>
 <footer class="site-foot">
 <p>Charts are conceptual and do not reflect any actual returns or represent any specific asset classification. Wells Fargo Advisors Financial Network does not provide legal or tax advice. Investment products and services are offered through Wells Fargo Advisor Financial Network (WFAFN), Member SIPC. Educational Firm is a separate entity from WFAN.</p>
 </footer>
 <a href="https://bookings.cloud.microsoft/book/DoNotReplyJesseReyes@Meetings.wellsfargo.com/?ismsaljsauthenabled=true" target="_blank" rel="noopener" style="position:fixed;right:20px;bottom:20px;z-index:9000;background:#1c364f;color:#fff;text-decoration:none;font-family:Archivo,system-ui,sans-serif;font-size:15px;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 20px -6px rgba(19,38,56,.45)">Schedule a conversation</a>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
