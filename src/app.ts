@@ -86,9 +86,9 @@ const DETAIL: Section[] = [
     { k: "ozAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested" },
     { k: "stepUp", t: "pct", l: "5-year basis step-up" },
     { k: "ozGrowth", t: "pct", l: "Annual growth (net of fees)" },
-    { k: "dist2027", t: "pct", l: "Tax-free income rate, year 1" },
-    { k: "dist2028", t: "pct", l: "Tax-free income rate, year 2" },
-    { k: "dist2029", t: "pct", l: "Tax-free income rate, year 3 on" },
+    { k: "dist2027", t: "pct", l: "Tax-sheltered income rate, year 1" },
+    { k: "dist2028", t: "pct", l: "Tax-sheltered income rate, year 2" },
+    { k: "dist2029", t: "pct", l: "Tax-sheltered income rate, year 3 on" },
   ]},
   { title: "Tax-loss harvesting", fields: [
     { k: "tlhCons", t: "usd", l: "Conservative: TLH investment", match: true },
@@ -388,7 +388,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   line("Immediate tax savings", null, ["ben", "near"], nearR, 2);
   line("10-year", "ten", ["ben"], tenR, 1);
   line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
-  line("Deferral strategy growth tax-free", null, ["ben", "ten"], excR, 2);
+  line("Deferral strategy growth tax-sheltered", null, ["ben", "ten"], excR, 2);
   line("Performance lift vs. no strategy", null, ["ben", "ten"], liftR, 2);
 
   out.push(
@@ -476,7 +476,7 @@ function makeCharts(): void {
     data: {
       labels: ["Conservative", "Aggressive"],
       datasets: [
-        { label: "Tax-free income", backgroundColor: "#8fb0cc", data: [] },
+        { label: "Tax-sheltered income", backgroundColor: "#8fb0cc", data: [] },
         { label: "Performance lift", backgroundColor: "#b89355", data: [] },
         { label: "Capital gain exclusion", backgroundColor: "#3f6f96", data: [] },
       ],
@@ -558,9 +558,9 @@ function render(): void {
   if (document.activeElement !== pv) pv.value = usd(i.proceeds);
 
   setText("growthTitle", "Projected Growth & Offset Gains");
-  setText("lbl-dist2027", `Tax-free income rate, year 1 (${sy})`);
-  setText("lbl-dist2028", `Tax-free income rate, year 2 (${sy + 1})`);
-  setText("lbl-dist2029", `Tax-free income rate, year 3 on (${sy + 2}+)`);
+  setText("lbl-dist2027", `Tax-sheltered income rate, year 1 (${sy})`);
+  setText("lbl-dist2028", `Tax-sheltered income rate, year 2 (${sy + 1})`);
+  setText("lbl-dist2029", `Tax-sheltered income rate, year 3 on (${sy + 2}+)`);
   setText("lbl-lossRate", `Losses harvested per year (${sy} to ${sy + 3})`);
 
   // Matched TLH fields follow the deferred gains target

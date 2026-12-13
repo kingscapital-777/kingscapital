@@ -15,9 +15,9 @@ const DETAIL = [
             { k: "ozAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested" },
             { k: "stepUp", t: "pct", l: "5-year basis step-up" },
             { k: "ozGrowth", t: "pct", l: "Annual growth (net of fees)" },
-            { k: "dist2027", t: "pct", l: "Tax-free income rate, year 1" },
-            { k: "dist2028", t: "pct", l: "Tax-free income rate, year 2" },
-            { k: "dist2029", t: "pct", l: "Tax-free income rate, year 3 on" },
+            { k: "dist2027", t: "pct", l: "Tax-sheltered income rate, year 1" },
+            { k: "dist2028", t: "pct", l: "Tax-sheltered income rate, year 2" },
+            { k: "dist2029", t: "pct", l: "Tax-sheltered income rate, year 3 on" },
         ] },
     { title: "Tax-loss harvesting", fields: [
             { k: "tlhCons", t: "usd", l: "Conservative: TLH investment", match: true },
@@ -284,7 +284,7 @@ function renderComp(r, c, a, i) {
     line("Immediate tax savings", null, ["ben", "near"], nearR, 2);
     line("10-year", "ten", ["ben"], tenR, 1);
     line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
-    line("Deferral strategy growth tax-free", null, ["ben", "ten"], excR, 2);
+    line("Deferral strategy growth tax-sheltered", null, ["ben", "ten"], excR, 2);
     line("Performance lift vs. no strategy", null, ["ben", "ten"], liftR, 2);
     out.push(`<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`);
     setText("compTable", `<thead><tr><th>Line item</th><th class="n"><span>No strategy</span></th><th class="t"><span>Conservative</span></th><th class="a"><span>Aggressive</span></th></tr></thead><tbody>${out.join("")}</tbody>`);
@@ -353,7 +353,7 @@ function makeCharts() {
         data: {
             labels: ["Conservative", "Aggressive"],
             datasets: [
-                { label: "Tax-free income", backgroundColor: "#8fb0cc", data: [] },
+                { label: "Tax-sheltered income", backgroundColor: "#8fb0cc", data: [] },
                 { label: "Performance lift", backgroundColor: "#b89355", data: [] },
                 { label: "Capital gain exclusion", backgroundColor: "#3f6f96", data: [] },
             ],
@@ -431,9 +431,9 @@ function render() {
     if (document.activeElement !== pv)
         pv.value = usd(i.proceeds);
     setText("growthTitle", "Projected Growth & Offset Gains");
-    setText("lbl-dist2027", `Tax-free income rate, year 1 (${sy})`);
-    setText("lbl-dist2028", `Tax-free income rate, year 2 (${sy + 1})`);
-    setText("lbl-dist2029", `Tax-free income rate, year 3 on (${sy + 2}+)`);
+    setText("lbl-dist2027", `Tax-sheltered income rate, year 1 (${sy})`);
+    setText("lbl-dist2028", `Tax-sheltered income rate, year 2 (${sy + 1})`);
+    setText("lbl-dist2029", `Tax-sheltered income rate, year 3 on (${sy + 2}+)`);
     setText("lbl-lossRate", `Losses harvested per year (${sy} to ${sy + 3})`);
     // Matched TLH fields follow the deferred gains target
     const pairs = [
