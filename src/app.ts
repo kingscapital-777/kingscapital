@@ -162,6 +162,24 @@ function setText(id: string, html: string): void {
   if (el) el.innerHTML = html;
 }
 
+const fitCtx = document.createElement("canvas").getContext("2d");
+
+/** Shrinks an assumption field's text until its value fits inside the box (never below 9px). */
+function fitInput(el: HTMLInputElement): void {
+  if (!fitCtx || !el.clientWidth) return; // skip hidden fields
+  el.style.removeProperty("font-size");
+  const cs = getComputedStyle(el);
+  const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const base = parseFloat(cs.fontSize);
+  const measure = (px: number): number => {
+    fitCtx.font = `${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+    return fitCtx.measureText(el.value).width;
+  };
+  let fs = base;
+  while (fs > 9 && measure(fs) > avail) fs -= 0.5;
+  if (fs < base) el.style.setProperty("font-size", `${fs}px`, "important");
+}
+
 function fmtInput(el: HTMLInputElement, n?: number): void {
   const value = n ?? parseNum(el.value);
   const t = el.dataset.t;
@@ -645,6 +663,7 @@ function render(): void {
   // Comparison table
   byId("compTable").className = aggSelected ? "sel-a" : "sel-c";
   byId("compToggle").textContent = COMP_IDS.every((id) => compOpen[id]) ? "Collapse All" : "Expand All";
+  document.querySelectorAll<HTMLInputElement>("#inputs input[data-t]").forEach((el) => fitInput(el));
   renderComp(r, c, a, i);
   renderPlan(r, c, a, i);
 
