@@ -105,11 +105,11 @@ function feeHTML(f) {
     <div class="unit">
       <input id="feePct" type="text" inputmode="decimal" autocomplete="off" data-t="pct">
       <input id="feeUsd" type="text" inputmode="decimal" autocomplete="off" data-t="usd" style="display:none">
+      <div role="radiogroup" aria-label="Transaction fees entered as" style="display:flex;justify-content:flex-end;gap:12px;margin-top:4px;font-size:11.5px;color:var(--ink-2)">
+        <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="usd"> In $</label>
+        <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="pct" checked> As a %</label>
+      </div>
     </div>
-  </div>
-  <div role="radiogroup" aria-label="Transaction fees entered as" style="display:flex;gap:18px;margin:-2px 0 12px;font-size:13.5px;color:var(--ink-2)">
-    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="usd"> In $</label>
-    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="pct" checked> As a %</label>
   </div>`;
 }
 function fieldHTML(f) {
