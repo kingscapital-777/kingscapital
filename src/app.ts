@@ -389,6 +389,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     vals: number[] | null,
     lvl: number,
     sub = false,
+    rule = false,
   ): void => {
     const cells = vals
       ? vals.map((v, k) => (k === 0 && v === 0 ? "<td></td>" : cellM(v, k === 0 ? "dim" : ""))).join("")
@@ -397,7 +398,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     const grp = id ? " grp" : "";
     const click = id ? ` onclick="toggleComp('${id}')"` : "";
     out.push(
-      `<tr class="ln l${lvl}${grp}${sub ? " sub" : ""}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`,
+      `<tr class="ln l${lvl}${grp}${sub ? " sub" : ""}${rule ? " rule" : ""}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`,
     );
   };
 
@@ -418,12 +419,12 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   const liftR = [0, R(c.lift), R(a.lift)];
   const tenR = [0, incR[1] + excR[1] + liftR[1], incR[2] + excR[2] + liftR[2]];
 
-  line("Sale proceeds", null, [], same(R(i.proceeds)), 0);
+  line("Sale proceeds", null, [], same(R(i.proceeds)), 0, false, true);
   // Parent rows that are sums of their children sit at the bottom of their group as subtotals.
   line("Transaction fee", null, ["costs"], same(feeR), 1);
   line("Spending money", null, ["costs"], same(spendR), 1);
   line('Tax liability "set-aside"', null, ["costs"], taxR, 1);
-  line('Costs & Tax "set-aside"', "costs", [], costsR, 0, true);
+  line('Costs & Tax "set-aside"', "costs", [], costsR, 0, true, true);
   line("New investment into deferral strategy", null, ["net"], ozR, 1);
   line("New investment into tax-loss harvesting strategy", null, ["net"], tlhR, 1);
   line("New investments into public and private markets", null, ["net"], ppR, 1);

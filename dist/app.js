@@ -287,14 +287,14 @@ function renderComp(r, c, a, i) {
     const isOpen = (id) => !!compOpen[id];
     const out = [];
     const hideIf = (ids) => (ids.some((p) => !isOpen(p)) ? ' style="display:none"' : "");
-    const line = (label, id, parents, vals, lvl, sub = false) => {
+    const line = (label, id, parents, vals, lvl, sub = false, rule = false) => {
         const cells = vals
             ? vals.map((v, k) => (k === 0 && v === 0 ? "<td></td>" : cellM(v, k === 0 ? "dim" : ""))).join("")
             : "<td></td><td></td><td></td>";
         const car = id ? (isOpen(id) ? "&#9656;" : "&#9652;") : "";
         const grp = id ? " grp" : "";
         const click = id ? ` onclick="toggleComp('${id}')"` : "";
-        out.push(`<tr class="ln l${lvl}${grp}${sub ? " sub" : ""}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`);
+        out.push(`<tr class="ln l${lvl}${grp}${sub ? " sub" : ""}${rule ? " rule" : ""}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`);
     };
     const same = (v) => [v, v, v];
     // Figures are rounded to $0.1M, the displayed precision, so each subtotal foots at face value.
@@ -312,12 +312,12 @@ function renderComp(r, c, a, i) {
     const excR = [0, R(c.exclusion), R(a.exclusion)];
     const liftR = [0, R(c.lift), R(a.lift)];
     const tenR = [0, incR[1] + excR[1] + liftR[1], incR[2] + excR[2] + liftR[2]];
-    line("Sale proceeds", null, [], same(R(i.proceeds)), 0);
+    line("Sale proceeds", null, [], same(R(i.proceeds)), 0, false, true);
     // Parent rows that are sums of their children sit at the bottom of their group as subtotals.
     line("Transaction fee", null, ["costs"], same(feeR), 1);
     line("Spending money", null, ["costs"], same(spendR), 1);
     line('Tax liability "set-aside"', null, ["costs"], taxR, 1);
-    line('Costs & Tax "set-aside"', "costs", [], costsR, 0, true);
+    line('Costs & Tax "set-aside"', "costs", [], costsR, 0, true, true);
     line("New investment into deferral strategy", null, ["net"], ozR, 1);
     line("New investment into tax-loss harvesting strategy", null, ["net"], tlhR, 1);
     line("New investments into public and private markets", null, ["net"], ppR, 1);
