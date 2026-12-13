@@ -8,7 +8,7 @@ const DETAIL = [
     { title: "Tax rates", fields: [
             { k: "fed", t: "pct", l: "Federal capital gains rate" },
             { k: "state", t: "pct", l: "State tax rate" },
-            { k: "niit", t: "pct", l: "NIIT rate" },
+            { k: "niit", t: "pct", l: "NIIT rate", tip: 'Net Investment Income Tax. <a href="https://www.irs.gov/individuals/net-investment-income-tax" target="_blank" rel="noopener">IRS guidance</a>' },
         ] },
     { title: "Deferral Strategy", fields: [
             { k: "ozCons", t: "pct", l: "Conservative: % of net proceeds to be invested" },
@@ -103,7 +103,7 @@ function fieldHTML(f) {
         ? `<label class="chk"><input type="checkbox" id="${f.k}Match" checked> Set to deferred gains target including the basis step-up</label>`
         : "";
     return `<div class="field">
-    <label id="lbl-${f.k}" for="${f.k}" title="${f.h ?? ""}">${f.l}${f.tip ? `<span class="tip" role="img" tabindex="0" aria-label="${f.tip}" data-tip="${f.tip}">i</span>` : ""}</label>
+    <label id="lbl-${f.k}" for="${f.k}" title="${f.h ?? ""}">${f.l}${f.tip ? `<span class="tip" tabindex="0">i<span class="tip-body"><span class="tip-box">${f.tip}</span></span></span>` : ""}</label>
     <div class="unit"><input id="${f.k}" type="text" inputmode="decimal" autocomplete="off" data-t="${f.t}"></div>
   </div>${checkbox}`;
 }
