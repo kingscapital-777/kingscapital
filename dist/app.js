@@ -37,7 +37,7 @@ const DEFAULTS = {
     feePct: 4,
     spend: 250000,
     fed: 20,
-    state: 3.9,
+    state: 4.4,
     niit: 3.8,
     ozCons: 30,
     ozAgg: 43,
