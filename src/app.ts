@@ -390,6 +390,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     lvl: number,
     sub = false,
     rule = false,
+    cls = "",
   ): void => {
     const cells = vals
       ? vals.map((v, k) => (k === 0 && v === 0 ? "<td></td>" : cellM(v, k === 0 ? "dim" : ""))).join("")
@@ -398,7 +399,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     const grp = id ? " grp" : "";
     const click = id ? ` onclick="toggleComp('${id}')"` : "";
     out.push(
-      `<tr class="ln l${lvl}${grp}${sub ? " sub" : ""}${rule ? " rule" : ""}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`,
+      `<tr class="ln l${lvl}${grp}${sub ? " sub" : ""}${rule ? " rule" : ""}${cls ? ` ${cls}` : ""}"${hideIf(parents)}${click}><td><span class="car">${car}</span>${label}</td>${cells}</tr>`,
     );
   };
 
@@ -419,7 +420,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   const liftR = [0, R(c.lift), R(a.lift)];
   const tenR = [0, incR[1] + excR[1] + liftR[1], incR[2] + excR[2] + liftR[2]];
 
-  line("Sale proceeds", null, [], same(R(i.proceeds)), 0, false, true);
+  line("Sale proceeds", null, [], same(R(i.proceeds)), 0, false, true, "bold");
   // Parent rows that are sums of their children sit at the bottom of their group as subtotals.
   line("Transaction fee", null, ["costs"], same(feeR), 1);
   line("Spending money", null, ["costs"], same(spendR), 1);
@@ -429,7 +430,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   line("New investment into tax-loss harvesting strategy", null, ["net"], tlhR, 1);
   line("New investments into public and private markets", null, ["net"], ppR, 1);
   line("Net proceeds to be invested", "net", [], netR, 0, true, true);
-  line("Near-term tax savings", null, ["ben"], nearR, 1);
+  line("Near-term tax savings", null, ["ben"], nearR, 1, false, false, "near");
   line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
   line("Deferral strategy tax-sheltered growth", null, ["ben", "ten"], excR, 2);
   line("Performance lift driven by near-term tax savings", null, ["ben", "ten"], liftR, 2);
