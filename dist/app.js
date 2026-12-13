@@ -162,7 +162,7 @@ function buildInputs() {
     </div>
     ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis" })}
     <div class="stack">
-      <label>Select an allocation strategy</label>
+      <label>Select an allocation strategy:</label>
       <div class="seg" role="group" aria-label="Allocation strategy">
         <button type="button" class="seg-btn cons on" id="btnCons" aria-pressed="true">Conservative</button>
         <button type="button" class="seg-btn agg" id="btnAgg" aria-pressed="false">Aggressive</button>
