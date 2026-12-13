@@ -2,7 +2,8 @@ import { calc, YEARS } from "./model.js";
 const DETAIL = [
     { title: "Sale & personal", fields: [
             { k: "preLNW", t: "usd", l: "Pre-sale liquid net worth", h: "Includes existing taxable portfolio", tip: "Total investable assets before the sale" },
-            { k: "feePct", t: "pct", l: "Transaction fees" },
+            { k: "feePct", t: "pct", l: "Transaction fees", tip: "Total transaction costs (M&amp;A Advisory, legal, etc.)" },
+            { k: "feeUsd", t: "usd", l: "Transaction fees ($)" },
             { k: "spend", t: "usd", l: "Spending money after sale" },
         ] },
     { title: "Tax rates", fields: [
@@ -54,6 +55,7 @@ const PROCEEDS_MIN = 1_000_000;
 const PROCEEDS_MAX = 999_999_999;
 const COMP_IDS = ["sale", "costs", "net", "oz", "tlh", "pp", "ben", "near", "five", "ten"];
 let aggSelected = false;
+let feeByUsd = false;
 let compOpen = {};
 /* ---------- Formatting ---------- */
 const usd = (n) => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
@@ -165,6 +167,8 @@ function buildInputs() {
     byId("btnCons").addEventListener("click", () => setScenario(false));
     byId("btnAgg").addEventListener("click", () => setScenario(true));
     byId("tlhConsMatch").addEventListener("change", render);
+    byId("feePct").addEventListener("input", () => { feeByUsd = false; });
+    byId("feeUsd").addEventListener("input", () => { feeByUsd = true; });
     byId("tlhAggMatch").addEventListener("change", render);
 }
 /** Pressing Enter in a field moves focus out of it, which commits the value. */
@@ -178,12 +182,15 @@ function readInputs() {
     const v = (k) => parseNum(byId(k).value);
     const p = (k) => v(k) / 100;
     const matched = (k) => byId(k + "Match").checked;
+    const proceedsAmt = v("proceeds");
+    const feeAmt = feeByUsd ? v("feeUsd") : p("feePct") * proceedsAmt;
     return {
         saleYear: parseInt(byId("saleYear").value, 10) || 2027,
         preLNW: v("preLNW"),
         proceeds: v("proceeds"),
         basis: basisRaw(),
-        feePct: p("feePct"),
+        feeUsd: feeAmt,
+        feePct: proceedsAmt ? feeAmt / proceedsAmt : 0,
         spend: v("spend"),
         fed: p("fed"),
         state: p("state"),
@@ -195,8 +202,8 @@ function readInputs() {
         dist2027: p("dist2027"),
         dist2028: p("dist2028"),
         dist2029: p("dist2029"),
-        tlhCons: matched("tlhCons") ? null : p("tlhCons") * (v("proceeds") - v("proceeds") * p("feePct") - v("spend")),
-        tlhAgg: matched("tlhAgg") ? null : p("tlhAgg") * (v("proceeds") - v("proceeds") * p("feePct") - v("spend")),
+        tlhCons: matched("tlhCons") ? null : p("tlhCons") * (proceedsAmt - feeAmt - v("spend")),
+        tlhAgg: matched("tlhAgg") ? null : p("tlhAgg") * (proceedsAmt - feeAmt - v("spend")),
         tlhGrowth: p("tlhGrowth"),
         lossRate: p("lossRate"),
         planRate: 0.15,
@@ -212,6 +219,7 @@ function setDefaults() {
             fmtInput(el, DEFAULTS[k]);
     }
     byId("tlhConsMatch").checked = true;
+    feeByUsd = false;
     byId("tlhAggMatch").checked = true;
     setScenario(false);
 }
@@ -428,6 +436,12 @@ function render() {
     const pv = byId("proceedsVal");
     if (document.activeElement !== pv)
         pv.value = usd(i.proceeds);
+    const fu = byId("feeUsd");
+    const fp = byId("feePct");
+    if (document.activeElement !== fu)
+        fu.value = usd(i.feeUsd);
+    if (document.activeElement !== fp)
+        fmtInput(fp, i.proceeds ? (i.feeUsd / i.proceeds) * 100 : 0);
     setText("growthTitle", "Projected Growth & Offset Gains");
     setText("lbl-dist2027", `Tax-sheltered income rate, year 1 (${sy})`);
     setText("lbl-dist2028", `Tax-sheltered income rate, year 2 (${sy + 1})`);

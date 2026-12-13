@@ -5,7 +5,7 @@
 export const YEARS = 10;
 export function calc(i) {
     const sum = i.fed + i.state + i.niit;
-    const fees = i.proceeds * i.feePct;
+    const fees = i.feeUsd;
     const postLNW = i.preLNW + i.proceeds - i.spend - fees;
     const preTax = (i.proceeds - i.basis - fees) * sum;
     const existing = i.preLNW;

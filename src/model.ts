@@ -12,6 +12,7 @@ export interface Inputs {
   proceeds: number;
   basis: number;
   feePct: number;
+  feeUsd: number;
   spend: number;
   fed: number;
   state: number;
@@ -67,7 +68,7 @@ export interface CalcResult {
 
 export function calc(i: Inputs): CalcResult {
   const sum = i.fed + i.state + i.niit;
-  const fees = i.proceeds * i.feePct;
+  const fees = i.feeUsd;
   const postLNW = i.preLNW + i.proceeds - i.spend - fees;
   const preTax = (i.proceeds - i.basis - fees) * sum;
   const existing = i.preLNW;
