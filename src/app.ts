@@ -75,7 +75,7 @@ const DETAIL: Section[] = [
     { k: "preLNW", t: "usd", l: "Pre-sale liquid net worth", h: "Includes existing taxable portfolio", tip: "Total investable assets before the sale" },
     { k: "feePct", t: "pct", l: "Transaction fees", tip: "Total transaction costs (M&amp;A Advisory, legal, etc.)" },
     { k: "feeUsd", t: "usd", l: "Transaction fees ($)" },
-    { k: "spend", t: "usd", l: "Spending money after sale", tip: "Amount of proceeds intended to be spent immediately after sale" },
+    { k: "spend", t: "usd", l: "Spending money after sale", tip: "Amount intended to be spent shortly after sale" },
   ]},
   { title: "Tax rates", fields: [
     { k: "fed", t: "pct", l: "Federal capital gains rate" },
