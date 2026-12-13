@@ -1,0 +1,23 @@
+/* Shared site styles: navigation, page layout, footer. Calculator styles stay inline on its page. */
+*{box-sizing:border-box}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;color:#132638;background:#f9fafc;line-height:1.55}
+a{color:#1c364f}
+.site-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 28px;background:#1c364f;color:#fff}
+.site-nav .brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.2px}
+.site-nav .links{display:flex;gap:20px;flex-wrap:wrap}
+.site-nav .links a{color:#d9e4ee;text-decoration:none;font-size:14px;font-weight:500}
+.site-nav .links a:hover,.site-nav .links a[aria-current="page"]{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.page{max-width:880px;margin:0 auto;padding:36px 24px 16px}
+.page h1{font-size:34px;line-height:1.2;margin:0 0 12px}
+.page h2{font-size:22px;margin:32px 0 10px}
+.page h3{font-size:17px;margin:22px 0 6px}
+.page p,.page li{font-size:16px}
+.page .lede{font-size:19px;color:#1c364f}
+.page .placeholder{background:#fff7e6;border:1px dashed #d9a441;border-radius:8px;padding:12px 14px;font-size:14px;color:#6b4f12}
+.card-list{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.card{background:#fff;border:1px solid #d9e1ea;border-radius:12px;padding:18px 20px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:#8a6d3b}
+.card h3{margin:0 0 6px;color:#1c364f}
+.card p{margin:0;font-size:14.5px;color:#3b4f63}
+.site-foot{max-width:880px;margin:24px auto 0;padding:18px 24px 36px;border-top:1px solid #d9e1ea;font-size:11px;color:#4b5b6b}
+@media (max-width:600px){.page h1{font-size:28px}.site-nav{padding:14px 18px}}

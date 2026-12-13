@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preserving and Growing Your Sale Proceeds</title>
+<meta name="claude:search" content="Interactive calculator for comparing a post-sale tax strategy against no strategy over ten years from a chosen sale year. Enter sale proceeds, cost basis, year of sale, tax rates, Opportunity Zone fund and tax-loss harvesting assumptions to see tax deferral, tax-sheltered income, portfolio growth and total benefit, with charts and a year-by-year table. Also called an OZ and tax-loss harvesting scenario model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{
+  /* Core */
+  --core:#1c364f; --core-d:#132638; --core-m:#2f5275; --core-l:#6f8fae; --core-xl:#e7eef5; --core-xxl:#f3f7fa;
+  /* Scenario accents */
+  --cons:#4a9e72; --cons-l:#d8eee2;
+  --agg:#1f6b43; --agg-l:#d3e8dc;
+  /* Supporting */
+  --gold:#b89355; --steel:#3f6f96; --sky:#8fb0cc; --gain:#4f6b86;
+  --loss-d:#2d6a53; --loss-l:#8dc0a6; --neutral:#64748b;
+  /* Text & surfaces */
+  --ink:#16283a; --ink-2:#34495e; --muted:#64748b; --line:#dfe6ee; --bg:#f5f7fa; --card:#ffffff;
+  --warn-bg:#fbf3ec; --warn-ink:#8a4a1c; --warn-line:#e7b98e; --neg:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+header{background:var(--core);color:#fff;padding:28px 32px 26px}
+header h1{margin:0 0 4px;font-size:22px;font-weight:650;letter-spacing:-.01em}
+header p{margin:0;color:#c4d3e2;font-size:13.5px}
+.wrap{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px 28px 40px;max-width:1400px;margin:0 auto}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px}
+.inputs{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:980px){.inputs{position:static;max-height:none}}
+.inputs h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px;font-weight:650}
+.inputs h2:first-of-type{margin-top:0}
+.field{display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:center;margin-bottom:8px}
+.field label{color:var(--ink-2);font-size:13px}
+.field input{width:100%;padding:7px 9px;border:1px solid #c5d1de;border-radius:7px;font:inherit;font-variant-numeric:tabular-nums;text-align:right;background:#fff;color:var(--ink)}
+.field input:focus{outline:2px solid var(--core-l);border-color:var(--core-m)}
+.field input:disabled{background:var(--core-xxl);color:var(--ink-2)}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:-2px 0 10px}
+.stack{display:block;margin-bottom:20px}
+.stack > label{display:block;margin-bottom:6px;font-size:13px;color:var(--ink-2)}
+.slider-row{display:flex;align-items:center;gap:10px}
+.slider-row input[type=range]{flex:1;accent-color:var(--core-m);margin:0}
+.sv{min-width:112px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.sv-in{width:124px;padding:6px 8px;border:1px solid #c5d1de;border-radius:7px;font:inherit;font-weight:650;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff}
+.sv-in:focus{outline:2px solid var(--core-l);border-color:var(--core-m)}
+.range-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--core-xl);border-radius:10px;padding:4px}
+.seg-btn{border:1px solid transparent;background:transparent;padding:9px 8px;border-radius:7px;font:inherit;font-weight:650;color:var(--ink-2);cursor:pointer;transition:background .15s,color .15s}
+.seg-btn:hover{background:#d6e2ec}
+.seg-btn.cons.on{background:var(--cons);color:#fff;box-shadow:0 1px 3px rgba(74,158,114,.35)}
+.seg-btn.agg.on{background:var(--agg);color:#fff;box-shadow:0 1px 3px rgba(31,107,67,.35)}
+.seg-btn:focus-visible{outline:2px solid var(--core-l);outline-offset:2px}
+details.detail{border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:10px 12px 6px;background:#fafbfd}
+details.detail summary{cursor:pointer;font-weight:650;color:var(--core);font-size:13.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.detail summary::-webkit-details-marker{display:none}
+details.detail summary::after{content:"Expand";font-size:12px;font-weight:600;color:#8a6d3b;border:1px solid #d9c9a6;border-radius:8px;padding:6px 12px;background:#fff}
+details.detail[open] summary::after{content:"Collapse"}
+details.detail summary{position:sticky;top:0;z-index:2;background:#f9fafc;padding:4px 0}
+#core{padding-top:30px}
+@media (max-width:640px){#core{padding-top:22px}}
+details.detail summary:hover{color:var(--core-m)}
+details.detail .inner{margin-top:6px}
+.reset{margin:12px 0 0;width:100%;padding:9px;border-radius:8px;border:1px solid #c5d1de;background:#f7f9fb;color:var(--core);font:inherit;font-weight:600;cursor:pointer}
+.reset:hover{background:var(--core-xl)}
+.results{display:flex;flex-direction:column;gap:20px;min-width:0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:12px 14px;font-size:13px}
+.warn:empty{display:none}
+.warn strong{display:block;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--core)}
+.kpi.t{border-top-color:var(--cons)} .kpi.a{border-top-color:var(--agg)} .kpi.n{border-top-color:var(--neutral)}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--core)}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+h3{font-size:15px;margin:0 0 4px;font-weight:650;color:var(--core)}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:12px;color:var(--muted);font-weight:650;border-bottom:2px solid var(--line)}
+th.t{color:var(--cons)} th.a{color:var(--agg)} th.n{color:var(--neutral)}
+.badge{font-size:10px;font-weight:700;letter-spacing:.02em;background:var(--core-xl);color:var(--core);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+tr.hl td{font-weight:700;background:var(--core-xxl)}
+td.dim{color:var(--muted)}
+.neg{color:var(--neg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.chart{position:relative;height:300px}
+.notes{font-size:12.8px;color:var(--ink-2);margin:0;padding-left:20px}
+.notes li{margin-bottom:7px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 2px}
+.legend span i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.foot{color:var(--muted);font-size:11.5px;margin-top:6px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* ---- Elevated presentation ---- */
+body{background:linear-gradient(180deg,#e9eef4 0%,#f6f8fb 420px,#f5f7fa 100%);font-size:14.5px;line-height:1.55;letter-spacing:0}
+header{background:linear-gradient(135deg,#1c364f 0%,#16304a 55%,#0e1d2c 100%);padding:52px 64px 46px;position:relative;overflow:hidden;border-bottom:1px solid rgba(184,147,85,.6)}
+header::after{content:"";position:absolute;right:-90px;top:-110px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(184,147,85,.24),rgba(184,147,85,0) 68%);pointer-events:none}
+header h1{font-family:"Archivo",sans-serif;font-weight:600;font-size:40px;letter-spacing:0;color:#fff;margin:0 0 12px;line-height:1.15}
+header p{font-size:14px;color:#c9d6e3;letter-spacing:.02em;max-width:780px;margin:0}
+.wrap{padding:52px 56px 72px;gap:36px;max-width:1380px}
+.panel{background:linear-gradient(180deg,#ffffff 0%,#fbfcfd 100%);border:1px solid #e1e8f0;border-radius:18px;padding:34px 36px 22px;box-shadow:0 1px 2px rgba(19,38,56,.04),0 18px 40px -20px rgba(19,38,56,.18)}
+.inputs{padding:0 20px 28px;border-radius:18px;background:linear-gradient(180deg,#ffffff 0%,#fbfcfd 100%);border:1px solid #e1e8f0;box-shadow:0 18px 40px -20px rgba(19,38,56,.18)}
+#core h2{font-family:"Archivo",sans-serif;font-size:24px;font-weight:600;letter-spacing:0;text-transform:none;color:#8a6d3b;margin:0 0 14px;line-height:1.2}
+.inputs h2{font-size:11px;letter-spacing:.14em;color:#8a6d3b;margin:12px 0 10px;font-weight:600}
+.inputs h2:first-of-type{margin-top:0}
+.field{margin-bottom:5px}
+.field label{font-size:13.5px}
+.field input{border-radius:9px;padding:4px 11px}
+.sv-in{border-radius:9px;padding:8px 11px;width:118px}
+.range-ends{padding-right:128px}
+.stack:has(#proceeds){display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:center;margin-bottom:14px}
+.stack:has(#proceeds) > label{margin:0}
+.stack:has(#proceeds) .slider-row{display:contents}
+.stack:has(#proceeds) .sv-in{padding:9px 11px}
+#core label, #core input, #core .seg-btn{font-size:13px}
+#detailFields label, #detailFields input{font-size:13px}
+#core .field{grid-template-columns:1fr 132px}
+details.detail{border-radius:14px;background:linear-gradient(180deg,#fbfcfd,#f4f7fa);margin-top:22px;padding:14px 16px 8px}
+.reset{border-radius:11px;background:linear-gradient(180deg,#ffffff,#eef2f6);padding:12px;margin-top:18px;letter-spacing:.02em}
+.kpis{gap:22px}
+.kpi{background:linear-gradient(165deg,#ffffff 0%,#f3f6f9 100%);border:1px solid #e1e8f0;border-top:1px solid #e1e8f0;border-radius:18px;padding:26px 26px 22px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(19,38,56,.04),0 14px 30px -18px rgba(19,38,56,.22)}
+.kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#1c364f,#6f8fae)}
+.kpi.t::before{background:linear-gradient(90deg,#2b7a78,#8fcac7)}
+.kpi.a::before{background:linear-gradient(90deg,#c27c3a,#e9c49a)}
+.kpi.n::before{background:linear-gradient(90deg,#64748b,#c3ccd6)}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:#5b6b7c}
+.kpi .v{font-family:"Archivo",sans-serif;font-size:30px;font-weight:600;letter-spacing:0;margin-top:10px;line-height:1.2;text-align:right}
+.kpi .s{font-size:12px;margin-top:8px;color:#6b7a8a}
+h3{font-family:"Archivo",sans-serif;font-size:24px;font-weight:600;color:#8a6d3b;margin:0 0 6px;letter-spacing:0;line-height:1.2}
+h3::after{content:"";display:block;width:48px;height:2px;margin-top:12px;background:linear-gradient(90deg,#b89355,rgba(184,147,85,0))}
+.sub{font-size:13.5px;color:#5f6f80;margin:18px 0 22px;max-width:720px;line-height:1.6}
+th,td{padding:10px 8px}
+td{font-size:14px}
+th{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:normal;line-height:1.3;vertical-align:bottom;padding:8px 6px;text-align:center}
+th:first-child{text-align:left}
+tr.hl td{background:linear-gradient(90deg,#f2f6fa,#fbf6ea)}
+.badge{background:linear-gradient(90deg,#1c364f,#2f5275);color:#ecd9ae;border:none;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;display:block;width:max-content;margin:5px auto 0;vertical-align:baseline}
+.seg{background:linear-gradient(180deg,#e4ebf2,#eef3f7);padding:6px;border-radius:14px;gap:8px}
+.seg-btn{font-weight:600;letter-spacing:.03em;padding:8px 10px;border-radius:10px;font-size:14px}
+.legend{font-size:12px;letter-spacing:.02em;gap:10px 18px;margin:10px 0 4px}
+.chart{height:340px}
+.foot{font-family:"Archivo",sans-serif;font-size:14px;color:#6b7a8a;text-align:center;margin-top:20px;font-style:italic;line-height:1.6}
+.results > section.grid2{display:contents}
+.results > section.grid2 > .panel:first-child{order:2}
+.results > section.panel:has(#compTable){order:1}
+.results > section.grid2 > .panel:last-child{order:3}
+.results > section.panel:has(#planTable){display:none}
+.results > .foot{order:5}
+tr.ln{cursor:default}
+tr.ln.grp{cursor:pointer}
+tr.ln.l0 td:first-child{font-weight:700;color:#000}
+tr.ln.l0.grp td{color:#8a6d3b}
+tr[onclick="toggleComp('ben')"] td{font-weight:700}
+tr[onclick="toggleComp('costs')"] td, tr[onclick="toggleComp('costs')"] .car, #compTable tr[onclick="toggleComp('costs')"] td.dim, #compTable tr[onclick="toggleComp('costs')"] td.neg, tr[onclick="toggleComp('net')"] td, tr[onclick="toggleComp('net')"] .car, #compTable tr[onclick="toggleComp('net')"] td.dim, #compTable tr[onclick="toggleComp('net')"] td.neg{color:#000 !important}
+tr[onclick="toggleComp('costs')"] td, tr[onclick="toggleComp('net')"] td{color:#000}
+tr.ln.l1 td:first-child{padding-left:26px}
+tr.ln.l2 td:first-child{padding-left:44px;color:#000}
+tr.ln.l1 td:not(:first-child),tr.ln.l2 td:not(:first-child){font-weight:500}
+.car{display:inline-block;width:18px;font-size:14px;font-weight:700;color:#8a6d3b}
+tr.ln .car{color:#8a6d3b !important}
+tr.ln td{color:#000}
+.comp-ctl{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+.ctl{font:inherit;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #d9c9a6;background:#fff;color:#8a6d3b;cursor:pointer;font-weight:600}
+.ctl:hover{background:#faf5ea}
+section.grid2 > .panel:first-child .legend{font-size:14px}
+#compTable{table-layout:fixed;width:100%}
+#compTable th:first-child,#compTable td:first-child{width:58%}
+#compTable th:not(:first-child),#compTable td:not(:first-child){width:14%}
+table.sel-c th:nth-child(3),table.sel-c td:nth-child(3){background:#eaf6ee}
+table.sel-a th:nth-child(4),table.sel-a td:nth-child(4){background:#d3e8dc}
+table.sel-c th:nth-child(3),table.sel-a th:nth-child(4){color:var(--core);box-shadow:inset 0 3px 0 0 currentColor}
+table.sel-c th:nth-child(3){box-shadow:inset 0 3px 0 0 var(--cons)}
+table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
+@media (min-width:641px){.kpi .v{font-size:clamp(22px,2.1vw,30px)}}
+.rot{display:inline-block;font-weight:700;text-decoration:underline;transition:opacity .35s ease}
+.rot.fade{opacity:0}
+.tip{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:6px;border:1px solid #8a6d3b;border-radius:50%;color:#8a6d3b;font-family:Georgia,serif;font-size:10px;font-style:italic;font-weight:700;line-height:1;cursor:help;position:relative;vertical-align:1px}
+.tip-body{position:fixed;left:0;top:0;width:max-content;max-width:min(260px,calc(100vw - 16px));padding-bottom:8px;font-family:Archivo,system-ui,sans-serif;font-size:12.5px;font-style:normal;font-weight:400;line-height:1.4;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s ease;z-index:20}
+.tip-box{display:block;padding:7px 10px;border-radius:8px;background:#16283a;color:#fff}
+.tip-box a{color:#ecd9ae;text-decoration:underline}
+.tip:hover .tip-body,.tip:focus .tip-body{opacity:1;pointer-events:auto}
+.tip:focus{outline:2px solid var(--core-l);outline-offset:2px}
+.overview{max-width:1380px;margin:0 auto;padding:40px 56px 0}
+.overview-panel{padding:24px 28px}
+.overview-text{padding:28px 32px 22px}
+.ov-title{font-family:"Archivo",sans-serif;font-weight:500;font-size:34px;margin:0 0 12px;color:var(--ink);line-height:1.2}
+.ov-sub{font-size:21px;margin:0 0 14px;color:var(--ink-2);line-height:1.5}
+.ov-list{margin:0;padding-left:24px;font-size:21px;color:var(--ink-2);line-height:1.5}
+.ov-list li{margin-bottom:10px}
+@media (max-width:640px){
+  header{padding:20px 16px 18px}
+  .overview{padding:12px 8px 0}
+  .overview-panel{padding:6px}
+  .overview-text{padding:16px 14px 10px}
+  .ov-title{font-size:24px}
+  .ov-sub,.ov-list{font-size:16px}
+  header h1{font-size:24px}
+  header .tagline{font-size:17px !important}
+  header p{font-size:12.5px}
+  .wrap{padding:12px;gap:14px}
+  .panel{padding:14px 14px 6px;border-radius:10px}
+  .inputs{padding:0 20px 18px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:12px 12px}
+  .kpi .v{font-size:clamp(18px,5vw,26px)}
+  .kpi .k{font-size:11.5px}
+  .chart{height:240px}
+  .field{grid-template-columns:1fr 104px}
+  .sv-in{width:104px}
+  .range-ends{padding-right:114px}
+  .sv{min-width:0}
+  .seg-btn{font-size:13px;padding:10px 6px}
+  .legend{gap:8px 12px;font-size:11.5px}
+  th,td{padding:6px 7px;font-size:12px}
+  #compTable th:not(:first-child){font-size:clamp(4px,2.1vw,9px);padding:6px 2px;white-space:normal;letter-spacing:0;line-height:1.25}
+  #compTable th:first-child,#compTable td:first-child{width:37%}
+  #compTable th:not(:first-child),#compTable td:not(:first-child){width:21%}
+  h3{font-size:14px}
+  #core h2{font-size:14px}
+  .foot{font-size:11px}
+  /* 16px stops iOS Safari zooming in when an input is tapped */
+  input,select,textarea{font-size:16px !important}
+}
+@media (max-width:380px){
+  .kpis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:#132638;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto">
+  <form id="gateForm" novalidate style="background:#fff;border-radius:14px;padding:28px;max-width:380px;width:100%;box-sizing:border-box;font-family:Archivo,system-ui,sans-serif">
+    <h2 style="margin:0 0 8px;font-size:20px;color:#16283a;font-weight:600">Welcome</h2>
+    <p style="margin:0 0 16px;font-size:14px;color:#34495e">Please enter your details to view this page.</p>
+    <label for="gateName" style="display:block;font-size:14px;color:#34495e;margin:0 0 4px">Full name</label>
+    <input id="gateName" name="name" type="text" autocomplete="name" required style="width:100%;padding:10px 12px;font-size:16px;border:1px solid #c5d1de;border-radius:8px;box-sizing:border-box;margin-bottom:12px">
+    <label for="gateEmail" style="display:block;font-size:14px;color:#34495e;margin:0 0 4px">Email</label>
+    <input id="gateEmail" name="email" type="email" autocomplete="email" required style="width:100%;padding:10px 12px;font-size:16px;border:1px solid #c5d1de;border-radius:8px;box-sizing:border-box;margin-bottom:12px">
+    <button type="submit" id="gateBtn" style="width:100%;padding:10px;border:0;border-radius:8px;background:#1c364f;color:#fff;font-size:16px;cursor:pointer">Continue</button>
+    <p id="gateErr" style="display:none;color:#b42318;font-size:14px;margin:10px 0 0">Something went wrong. Please try again.</p>
+  </form>
+</div>
+<nav class="site-nav"><a class="brand" href="../index.html">Mountain West Wealth</a><div class="links"><a href="../team.html">Team</a><a href="../services.html">Services</a><a href="index.html" aria-current="page">Resources</a></div></nav>
+<header>
+  <h1>Preserving and Growing Your Sale Proceeds</h1>
+  <p class="tagline" style="font-style:italic;font-size:28px;margin:0 0 10px">Keeping more enables you to <span class="rot" id="rotWord">do</span> more.</p>
+  <p style="font-size:14px"><strong>How to use this resource:</strong><br>Edit the Core and Detailed Assumptions below to see how this strategy could benefit you.</p>
+</header>
+
+<section class="overview">
+  <div class="panel overview-panel overview-text">
+    <h2 class="ov-title">Investment Overview: How it works</h2>
+    <p class="ov-sub">Post liquidity event, a portion of the proceeds will be allocated into three strategies with unique purposes:</p>
+    <ul class="ov-list">
+      <li>Purpose of Strategy #1: Defer, Reduce, and potentially Eliminate tax liability</li>
+      <li>Purpose of Strategy #2: Tax-loss Harvesting while tracking an index (e.g., S&amp;P 500)</li>
+      <li>Purpose of Strategy #3: Tailored allocation aimed at generating income, capital appreciation or both</li>
+    </ul>
+  </div>
+  <div class="panel overview-panel">
+    <img src="../investment-overview.png" alt="Investment Overview: How it works. Owners sell a business, real estate, land or stock, and the proceeds are invested into Strategy #1 (defer, reduce and potentially eliminate tax liability), Strategy #2 (tax-loss harvesting while tracking an index) and Strategy #3 (tailored allocation for income, capital appreciation or both), toward the target outcomes of building and preserving wealth, mitigating tax liability and achieving financial goals." style="display:block;width:100%;height:auto">
+  </div>
+</section>
+
+<div class="wrap">
+  <aside class="panel inputs" id="inputs">
+    <div id="core"></div>
+    <details class="detail" id="detailBox">
+      <summary>Detailed Assumptions</summary>
+      <div class="inner" id="detailFields"></div>
+    </details>
+    <button class="reset" id="resetBtn" type="button">Reset to Default Assumptions</button>
+  </aside>
+
+  <main class="results">
+    <div class="warn" id="warnings"></div>
+
+    <section class="kpis">
+      <div class="kpi n"><div class="k">Projected tax bill <u>without</u> strategy</div><div class="v" id="kTax" style="color:#e11d2e">&ndash;</div></div>
+      <div class="kpi"><div class="k" id="kTaxStratLabel">Projected tax bill <u><strong>with</strong></u> strategy</div><div class="v" id="kTaxStrat" style="color:#16a34a">&ndash;</div><div class="s" id="kTaxStratS">&nbsp;</div></div>
+      <div class="kpi t"><div class="k" id="kDefLabel">Projected near-term tax savings</div><div class="v" id="kDef">&ndash;</div><div class="s" id="kDefs">&nbsp;</div></div>
+      <div class="kpi a"><div class="k" id="kBenLabel">Total 10-year benefit</div><div class="v" id="kBen">&ndash;</div><div class="s" id="kBens">&nbsp;</div></div>
+    </section>
+
+    <section class="panel">
+      <h3>Strategy Comparison</h3>
+      <div class="comp-ctl"><button type="button" class="ctl" id="compToggle" onclick="toggleAllComp()">Expand</button></div>
+      <div class="scroll"><table id="compTable"></table></div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <h3>Breakdown of Projected 10-Year Benefits</h3>
+        <div class="legend">
+
+
+          <span><i style="background:#8fb0cc"></i>Tax-sheltered income</span>
+          <span><i style="background:#b89355"></i>Performance lift</span>
+          <span><i style="background:#3f6f96"></i>Capital gain exclusion</span>
+        </div>
+        <div class="chart"><canvas id="chartBenefit"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3 id="growthTitle">Portfolio value</h3>
+        <div style="border-left:4px solid #b89355;background:linear-gradient(90deg,#fbf6ea,#ffffff);border-radius:8px;padding:12px 16px;margin:6px 0 14px;font-size:13.5px;color:#34495e;line-height:1.55"><strong style="color:#1c364f">Key Point:</strong> Losses harvested in the first four years accumulate and <strong><u>offset</u></strong> the deferred capital gain recognized in year 5</div>
+        <div class="chart"><canvas id="chartGrowth"></canvas></div>
+        <div class="legend">
+          <span><i style="background:#2b7a78"></i>Conservative</span>
+          <span><i style="background:#c27c3a"></i>Aggressive</span>
+          <span><i style="background:#64748b"></i>No strategy</span>
+          <span><i style="background:#b89355"></i>Deferred capital gain (bar)</span>
+          <span><i style="background:#2d6a53"></i>Prior years&rsquo; cumulative losses (bar)</span>
+          <span><i style="background:#8dc0a6"></i>New harvested losses (bar)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>The Value of Planning Ahead</h3>
+
+      <div class="scroll"><table id="planTable"></table></div>
+    </section>
+
+
+    <p class="foot" style="font-size:11px">Charts are conceptual and do not reflect any actual returns or represent any specific asset classification. Wells Fargo Advisors Financial Network does not provide legal or tax advice. Investment products and services are offered through Wells Fargo Advisor Financial Network (WFAFN), Member SIPC. Mountain West Wealth is a separate entity from WFAN.</p>
+  </main>
+</div>
+
+<script type="module" src="../dist/app.js"></script>
+<script>
+(function(){
+  var el = document.getElementById("rotWord");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var words = ["do", "give", "leave", "adventure", "create", "enjoy", "develop", "share"], i = 0;
+  setInterval(function(){
+    el.classList.add("fade");
+    setTimeout(function(){ i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("fade"); }, 350);
+  }, 2400);
+})();
+</script>
+<script>
+(function(){
+  var gate = document.getElementById("gate");
+  var form = document.getElementById("gateForm");
+  var btn = document.getElementById("gateBtn");
+  var err = document.getElementById("gateErr");
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  window.addEventListener("pageshow", function(){ window.scrollTo(0, 0); });
+  var KEY = "sp-unlocked";
+  try { if (sessionStorage.getItem(KEY) === "1") { gate.remove(); return; } } catch (e) {}
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    btn.disabled = true; btn.textContent = "Sending...";
+    err.style.display = "none";
+    fetch("/api/notify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value })
+    }).then(function(r){
+      if (!r.ok) throw new Error("Formspree error");
+      try { sessionStorage.setItem(KEY, "1"); } catch (x) {}
+      gate.remove();
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Continue";
+      err.style.display = "block";
+    });
+  });
+})();
+</script>
+<a href="https://bookings.cloud.microsoft/book/DoNotReplyJesseReyes@Meetings.wellsfargo.com/?ismsaljsauthenabled=true" target="_blank" rel="noopener" style="position:fixed;right:20px;bottom:20px;z-index:9000;background:#1c364f;color:#fff;text-decoration:none;font-family:Archivo,system-ui,sans-serif;font-size:15px;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 20px -6px rgba(19,38,56,.45)">Schedule a conversation</a>
+<script>
+/* Place tooltips on screen when shown so they are never cut off at the edge */
+(function(){
+  function place(t){
+    var b = t.querySelector(".tip-body"); if (!b) return;
+    var r = t.getBoundingClientRect();
+    b.style.left = "0px"; b.style.top = "0px";
+    var w = b.offsetWidth, h = b.offsetHeight;
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+    var top = r.top - h;
+    if (top < 8) top = r.bottom;
+    b.style.left = left + "px"; b.style.top = top + "px";
+  }
+  document.addEventListener("pointerover", function(e){ var t = e.target.closest && e.target.closest(".tip"); if (t) place(t); });
+  document.addEventListener("focusin", function(e){ var t = e.target.closest && e.target.closest(".tip"); if (t) place(t); });
+})();
+</script>
+</body>
+</html>
