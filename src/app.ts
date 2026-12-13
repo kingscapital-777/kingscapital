@@ -405,16 +405,12 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   const R = (n: number): number => Math.round(n / 1e5) * 1e5;
   const feeR = R(r.fees);
   const spendR = R(i.spend);
-  const costsR = feeR + spendR;
-  const netR = R(i.proceeds) - costsR;
   const taxR = [R(r.preTax), R(c.taxInit), R(a.taxInit)];
+  const costsR = taxR.map((t) => feeR + spendR + t);
+  const netR = costsR.map((k0) => R(i.proceeds) - k0);
   const ozR = [0, R(c.oz0), R(a.oz0)];
   const tlhR = [0, R(c.tlh0), R(a.tlh0)];
-  const ppR = [
-    netR - taxR[0],
-    netR - taxR[1] - ozR[1] - tlhR[1],
-    netR - taxR[2] - ozR[2] - tlhR[2],
-  ];
+  const ppR = netR.map((n, k) => n - ozR[k] - tlhR[k]);
   const nearR = [0, R(c.deferred), R(a.deferred)];
   const incR = [0, R(c.incomeTotal), R(a.incomeTotal)];
   const excR = [0, R(c.exclusion), R(a.exclusion)];
@@ -422,11 +418,11 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   const tenR = [0, incR[1] + excR[1] + liftR[1], incR[2] + excR[2] + liftR[2]];
 
   line("Sale proceeds", null, [], same(R(i.proceeds)), 0);
-  line("Costs", "costs", [], same(costsR), 0);
+  line('Costs & Tax "set-aside"', "costs", [], costsR, 0);
   line("Transaction fee", null, ["costs"], same(feeR), 1);
   line("Spending money", null, ["costs"], same(spendR), 1);
-  line("Net proceeds to be invested", "net", [], same(netR), 0);
-  line('Tax liability "set-aside"', null, ["net"], taxR, 1);
+  line('Tax liability "set-aside"', null, ["costs"], taxR, 1);
+  line("Net proceeds to be invested", "net", [], netR, 0);
   line("New investment into deferral strategy", null, ["net"], ozR, 1);
   line("New investment into tax-loss harvesting strategy", null, ["net"], tlhR, 1);
   line("New investments into public and private markets", null, ["net"], ppR, 1);
