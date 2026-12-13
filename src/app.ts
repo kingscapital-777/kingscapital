@@ -91,7 +91,7 @@ const DETAIL: Section[] = [
     { k: "dist2028", t: "pct", l: "Tax-sheltered income rate, year 2" },
     { k: "dist2029", t: "pct", l: "Tax-sheltered income rate, year 3 on" },
   ]},
-  { title: "Tax-loss harvesting", fields: [
+  { title: "Tax-Loss Harvesting Strategy", fields: [
     { k: "tlhCons", t: "pct", l: "Conservative: % of net proceeds to be invested", match: true },
     { k: "tlhAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested", match: true },
     { k: "tlhGrowth", t: "pct", l: "Projected annual investment growth rate (net of fees)" },
