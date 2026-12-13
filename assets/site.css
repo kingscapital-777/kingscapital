@@ -1,10 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500&display=swap");
 /* Shared site styles: navigation, page layout, footer. Calculator styles stay inline on its page. */
 *{box-sizing:border-box}
 body{margin:0;font-family:Archivo,system-ui,sans-serif;color:#132638;background:#f9fafc;line-height:1.55}
 a{color:#1c364f}
 .site-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 28px;background:#1c364f;color:#fff}
-.site-nav .brand{color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:0}
+.site-nav .brand{color:#fff;text-decoration:none;font-family:Archivo,system-ui,sans-serif;font-weight:500;font-size:28px;letter-spacing:0}
 .site-nav .links{display:flex;gap:20px;flex-wrap:wrap}
 .site-nav .links a{color:#d9e4ee;text-decoration:none;font-size:14px;font-weight:500}
 .site-nav .links a:hover,.site-nav .links a[aria-current="page"]{color:#fff;text-decoration:underline;text-underline-offset:4px}
