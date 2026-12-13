@@ -85,7 +85,7 @@ const DETAIL: Section[] = [
     { k: "ozCons", t: "pct", l: "Conservative: % of net proceeds to be invested" },
     { k: "ozAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested" },
     { k: "stepUp", t: "pct", l: "5-year basis step-up" },
-    { k: "ozGrowth", t: "pct", l: "Annual growth (net of fees)" },
+    { k: "ozGrowth", t: "pct", l: "Annual investment growth rate (net of fees)" },
     { k: "dist2027", t: "pct", l: "Tax-sheltered income rate, year 1" },
     { k: "dist2028", t: "pct", l: "Tax-sheltered income rate, year 2" },
     { k: "dist2029", t: "pct", l: "Tax-sheltered income rate, year 3 on" },
@@ -93,11 +93,11 @@ const DETAIL: Section[] = [
   { title: "Tax-loss harvesting", fields: [
     { k: "tlhCons", t: "pct", l: "Conservative: % of net proceeds to be invested", match: true },
     { k: "tlhAgg", t: "pct", l: "Aggressive: % of net proceeds to be invested", match: true },
-    { k: "tlhGrowth", t: "pct", l: "Annual growth (net of fees)" },
+    { k: "tlhGrowth", t: "pct", l: "Annual investment growth rate (net of fees)" },
     { k: "lossRate", t: "pct", l: "Losses harvested per year (first 4 years)" },
   ]},
   { title: "No-Strategy, Generic Investments", fields: [
-    { k: "privGrowth", t: "pct", l: "Annual growth (net of fees)", h: "Also used for the no-strategy path" },
+    { k: "privGrowth", t: "pct", l: "Annual investment growth rate (net of fees)", h: "Also used for the no-strategy path" },
   ]},
 ];
 
