@@ -1,8 +1,10 @@
 {
   "redirects": [
-    { "source": "/team", "destination": "/index.html", "permanent": false },
-    { "source": "/team.html", "destination": "/index.html", "permanent": false },
-    { "source": "/services", "destination": "/index.html", "permanent": false },
-    { "source": "/services.html", "destination": "/index.html", "permanent": false }
+    { "source": "/", "destination": "/resources/index.html", "permanent": false },
+    { "source": "/index.html", "destination": "/resources/index.html", "permanent": false },
+    { "source": "/team", "destination": "/resources/index.html", "permanent": false },
+    { "source": "/team.html", "destination": "/resources/index.html", "permanent": false },
+    { "source": "/services", "destination": "/resources/index.html", "permanent": false },
+    { "source": "/services.html", "destination": "/resources/index.html", "permanent": false }
   ]
 }
