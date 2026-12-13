@@ -431,8 +431,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   line("New investment into tax-loss harvesting strategy", null, ["net"], tlhR, 1);
   line("New investments into public and private markets", null, ["net"], ppR, 1);
   line("Projected benefit", "ben", [], tenR, 0);
-  line("Near-term", "near", ["ben"], nearR, 1);
-  line("Immediate tax savings", null, ["ben", "near"], nearR, 2);
+  line("Near-term tax savings", null, ["ben"], nearR, 1);
   line("10-year", "ten", ["ben"], tenR, 1);
   line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
   line("Deferral strategy growth tax-sheltered", null, ["ben", "ten"], excR, 2);
