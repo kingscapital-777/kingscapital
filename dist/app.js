@@ -26,7 +26,7 @@ const DETAIL = [
             { k: "tlhGrowth", t: "pct", l: "Projected annual investment growth rate (net of fees)" },
             { k: "lossRate", t: "pct", l: "Losses harvested per year (first 4 years)" },
         ] },
-    { title: "No-Strategy, Generic Investments", fields: [
+    { title: "General Public/Private Investment Strategy", fields: [
             { k: "privGrowth", t: "pct", l: "Projected annual investment growth rate (net of fees)", h: "Also used for the no-strategy path" },
         ] },
 ];
