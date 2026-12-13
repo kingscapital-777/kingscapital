@@ -393,7 +393,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
     const cells = vals
       ? vals.map((v, k) => (k === 0 && v === 0 ? "<td></td>" : cellM(v, k === 0 ? "dim" : ""))).join("")
       : "<td></td><td></td><td></td>";
-    const car = id ? (isOpen(id) ? "&#9662;" : "&#9656;") : "";
+    const car = id ? (isOpen(id) ? "&#9656;" : "&#9652;") : "";
     const grp = id ? " grp" : "";
     const click = id ? ` onclick="toggleComp('${id}')"` : "";
     out.push(
