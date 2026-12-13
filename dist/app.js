@@ -98,7 +98,25 @@ function basisRaw() {
     return raw !== undefined && el.value === mil(+raw) ? +raw : parseNum(el.value);
 }
 /* ---------- Inputs ---------- */
+/** Transaction fees: one field, entered either in dollars or as a percentage of proceeds. */
+function feeHTML(f) {
+    return `<div class="field">
+    <label id="lbl-${f.k}" for="${f.k}" title="${f.h ?? ""}">${f.l}${f.tip ? `<span class="tip" tabindex="0">i<span class="tip-body"><span class="tip-box">${f.tip}</span></span></span>` : ""}</label>
+    <div class="unit">
+      <input id="feePct" type="text" inputmode="decimal" autocomplete="off" data-t="pct">
+      <input id="feeUsd" type="text" inputmode="decimal" autocomplete="off" data-t="usd" style="display:none">
+    </div>
+  </div>
+  <div role="radiogroup" aria-label="Transaction fees entered as" style="display:flex;gap:18px;margin:-2px 0 12px;font-size:13.5px;color:var(--ink-2)">
+    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="usd"> In dollars</label>
+    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="feeMode" value="pct" checked> As a percentage</label>
+  </div>`;
+}
 function fieldHTML(f) {
+    if (f.k === "feeUsd")
+        return ""; // shown as the dollar option of the Transaction fees field
+    if (f.k === "feePct")
+        return feeHTML(f);
     const checkbox = f.match
         ? `<label class="chk"><input type="checkbox" id="${f.k}Match" checked> Set to deferred gains target including the basis step-up</label>`
         : "";
@@ -167,8 +185,7 @@ function buildInputs() {
     byId("btnCons").addEventListener("click", () => setScenario(false));
     byId("btnAgg").addEventListener("click", () => setScenario(true));
     byId("tlhConsMatch").addEventListener("change", render);
-    byId("feePct").addEventListener("input", () => { feeByUsd = false; });
-    byId("feeUsd").addEventListener("input", () => { feeByUsd = true; });
+    document.querySelectorAll('input[name="feeMode"]').forEach((r) => r.addEventListener("change", () => { feeByUsd = r.value === "usd"; render(); }));
     byId("tlhAggMatch").addEventListener("change", render);
 }
 /** Pressing Enter in a field moves focus out of it, which commits the value. */
@@ -442,6 +459,14 @@ function render() {
         fu.value = usd(i.feeUsd);
     if (document.activeElement !== fp)
         fmtInput(fp, i.proceeds ? (i.feeUsd / i.proceeds) * 100 : 0);
+    fp.style.display = feeByUsd ? "none" : "";
+    fu.style.display = feeByUsd ? "" : "none";
+    const modeUsd = document.querySelector('input[name="feeMode"][value="usd"]');
+    const modePct = document.querySelector('input[name="feeMode"][value="pct"]');
+    if (modeUsd)
+        modeUsd.checked = feeByUsd;
+    if (modePct)
+        modePct.checked = !feeByUsd;
     setText("growthTitle", "Projected Growth & Offset Gains");
     setText("lbl-dist2027", `Tax-sheltered income rate, year 1 (${sy})`);
     setText("lbl-dist2028", `Tax-sheltered income rate, year 2 (${sy + 1})`);
