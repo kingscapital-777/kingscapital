@@ -1,7 +1,7 @@
 import { calc, YEARS } from "./model.js";
 const DETAIL = [
     { title: "Sale & personal", fields: [
-            { k: "preLNW", t: "usd", l: "Pre-sale liquid net worth", h: "Includes existing taxable portfolio" },
+            { k: "preLNW", t: "usd", l: "Pre-sale liquid net worth", h: "Includes existing taxable portfolio", tip: "Total investable assets before the sale" },
             { k: "feePct", t: "pct", l: "Transaction fees (% of proceeds)" },
             { k: "spend", t: "usd", l: "Spending money after sale" },
         ] },
@@ -103,7 +103,7 @@ function fieldHTML(f) {
         ? `<label class="chk"><input type="checkbox" id="${f.k}Match" checked> Set to deferred gains target including the basis step-up</label>`
         : "";
     return `<div class="field">
-    <label id="lbl-${f.k}" for="${f.k}" title="${f.h ?? ""}">${f.l}</label>
+    <label id="lbl-${f.k}" for="${f.k}" title="${f.h ?? ""}">${f.l}${f.tip ? `<span class="tip" role="img" tabindex="0" aria-label="${f.tip}" data-tip="${f.tip}">i</span>` : ""}</label>
     <div class="unit"><input id="${f.k}" type="text" inputmode="decimal" autocomplete="off" data-t="${f.t}"></div>
   </div>${checkbox}`;
 }
