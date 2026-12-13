@@ -364,6 +364,8 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
   window.addEventListener("pageshow", function(){ window.scrollTo(0, 0); });
+  window.addEventListener("load", function(){ window.scrollTo(0, 0); });
+  setTimeout(function(){ window.scrollTo(0, 0); }, 300);
   var KEY = "sp-unlocked";
   try { if (sessionStorage.getItem(KEY) === "1") { gate.remove(); return; } } catch (e) {}
   form.addEventListener("submit", function(e){
