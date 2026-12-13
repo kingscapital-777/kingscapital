@@ -198,8 +198,8 @@ function basisRaw(): number {
 /** Transaction fees: one field, entered either in dollars or as a percentage of proceeds. */
 function feeHTML(f: FieldDef): string {
   return `<div class="field">
-    <label id="lbl-${f.k}" for="${f.k}" title="${f.h ?? ""}">${f.l}${f.tip ? `<span class="tip" tabindex="0">i<span class="tip-body"><span class="tip-box">${f.tip}</span></span></span>` : ""}</label>
-    <div class="unit">
+    <label id="lbl-${f.k}" for="${f.k}" style="grid-column:1;grid-row:1" title="${f.h ?? ""}">${f.l}${f.tip ? `<span class="tip" tabindex="0">i<span class="tip-body"><span class="tip-box">${f.tip}</span></span></span>` : ""}</label>
+    <div class="unit" style="grid-column:2;grid-row:1">
       <input id="feePct" type="text" inputmode="decimal" autocomplete="off" data-t="pct">
       <input id="feeUsd" type="text" inputmode="decimal" autocomplete="off" data-t="usd" style="display:none">
     </div>
