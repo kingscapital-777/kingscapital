@@ -434,7 +434,7 @@ function renderComp(r: CalcResult, c: Scenario, a: Scenario, i: Inputs): void {
   line("Near-term tax savings", null, ["ben"], nearR, 1);
   line("10-year", "ten", ["ben"], tenR, 1);
   line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
-  line("Deferral strategy growth tax-sheltered", null, ["ben", "ten"], excR, 2);
+  line("Deferral strategy tax-sheltered growth", null, ["ben", "ten"], excR, 2);
   line("Performance lift from near-term tax savings", null, ["ben", "ten"], liftR, 2);
 
   out.push(
