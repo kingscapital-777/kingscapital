@@ -203,9 +203,9 @@ function feeHTML(f: FieldDef): string {
       <input id="feePct" type="text" inputmode="decimal" autocomplete="off" data-t="pct">
       <input id="feeUsd" type="text" inputmode="decimal" autocomplete="off" data-t="usd" style="display:none">
     </div>
-    <div role="radiogroup" aria-label="Transaction fees entered as" style="grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-left:12px;font-size:11.5px;color:var(--ink-2)">
-      <label style="display:flex;align-items:center;gap:4px;white-space:normal;min-width:0"><input type="radio" name="feeMode" value="usd"> In $</label>
-      <label style="display:flex;align-items:center;gap:4px;white-space:normal;min-width:0"><input type="radio" name="feeMode" value="pct" checked> As a % of sale proceeds</label>
+    <div role="radiogroup" aria-label="Transaction fees entered as" style="grid-column:1 / -1;grid-row:2;display:flex;flex-wrap:nowrap;align-items:center;gap:12px;margin-top:-2px;padding-left:12px;font-size:11.5px;color:var(--ink-2)">
+      <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="usd"> In $</label>
+      <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="pct" checked> As a % of sale proceeds</label>
     </div>
   </div>`;
 }
