@@ -322,12 +322,12 @@ function renderComp(r, c, a, i) {
     line("New investment into tax-loss harvesting strategy", null, ["net"], tlhR, 1);
     line("New investments into public and private markets", null, ["net"], ppR, 1);
     line("Net proceeds to be invested", "net", [], netR, 0, true, true);
-    line("Projected benefit", "ben", [], tenR, 0);
     line("Near-term tax savings", null, ["ben"], nearR, 1);
     line("Tax-sheltered income", null, ["ben", "ten"], incR, 2);
     line("Deferral strategy tax-sheltered growth", null, ["ben", "ten"], excR, 2);
     line("Performance lift driven by near-term tax savings", null, ["ben", "ten"], liftR, 2);
     line("10-year", "ten", ["ben"], tenR, 1, true);
+    line("Projected benefit", "ben", [], tenR, 0, true);
     out.push(`<tr style="font-style:italic;font-size:12.5px"${hideIf(["ben"])}><td>Projected benefit as % of sale proceeds</td><td></td><td>${pct(c.benefit / i.proceeds)}</td><td>${pct(a.benefit / i.proceeds)}</td></tr>`);
     setText("compTable", `<thead><tr><th>Line item</th><th class="n"><span>No strategy</span></th><th class="t"><span>Conservative</span></th><th class="a"><span>Aggressive</span></th></tr></thead><tbody>${out.join("")}</tbody>`);
 }
