@@ -58,9 +58,9 @@ header p{margin:0;color:#c4d3e2;font-size:13.5px}
 details.detail{border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:10px 12px 6px;background:#fafbfd}
 details.detail summary{cursor:pointer;font-weight:650;color:var(--core);font-size:13.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.detail summary::-webkit-details-marker{display:none}
-details.detail summary::after{content:"Expand";font-size:13px;font-weight:600;color:#8a6d3b;border:1px solid #d9c9a6;border-radius:10px;padding:8px 10px;background:#fff}
+details.detail summary::after{content:"Expand";font:inherit;font-size:12px;font-weight:600;color:#8a6d3b;border:1px solid #d9c9a6;border-radius:8px;padding:6px 12px;background:#fff}
 details.detail[open] summary::after{content:"Collapse"}
-details.detail summary{position:sticky;top:0;z-index:2;background:#f9fafc;padding:12px 12px;font-size:13px;font-weight:600}
+details.detail summary{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#ffffff,#eef2f6);padding:12px;font-size:13px;line-height:1.4;font-weight:600;border-radius:11px}
 #core{padding-top:30px}
 @media (max-width:640px){#core{padding-top:22px}}
 details.detail summary:hover{color:var(--core-m)}
@@ -123,7 +123,7 @@ header p{font-size:14px;color:#c9d6e3;letter-spacing:.02em;max-width:780px;margi
 #detailFields label, #detailFields input{font-size:13px}
 #core .field{grid-template-columns:1fr 132px}
 details.detail{border:1px solid #c5d1de;border-radius:11px;background:linear-gradient(180deg,#ffffff,#eef2f6);margin-top:18px;padding:0}
-.reset{border-radius:11px;background:linear-gradient(180deg,#ffffff,#eef2f6);padding:12px;margin-top:18px;letter-spacing:.02em}
+.reset{border-radius:11px;background:linear-gradient(180deg,#ffffff,#eef2f6);padding:12px;margin-top:18px;letter-spacing:.02em;font-size:13px;line-height:1.4}
 .kpis{gap:22px}
 .kpi{background:linear-gradient(165deg,#ffffff 0%,#f3f6f9 100%);border:1px solid #e1e8f0;border-top:1px solid #e1e8f0;border-radius:18px;padding:26px 26px 22px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(19,38,56,.04),0 14px 30px -18px rgba(19,38,56,.22)}
 .kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#1c364f,#6f8fae)}
