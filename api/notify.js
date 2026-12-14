@@ -2,7 +2,7 @@
 // Requires the RESEND_API_KEY environment variable set in Vercel.
 // Only accepts requests from this site and claude.ai, and limits each IP address to 15 sends per hour.
 const OWNER_EMAIL = "jesse.paul.reyes@gmail.com";
-const ALLOWED_ORIGINS = ["https://investmentexample.vercel.app"];
+const ALLOWED_ORIGINS = ["https://investmentexample.vercel.app", "https://www.thewealthorienteer.com", "https://thewealthorienteer.com"];
 const MAX_PER_HOUR = 15;
 const WINDOW_MS = 60 * 60 * 1000;
 
