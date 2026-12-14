@@ -31,7 +31,7 @@ export default async function handler(req, res) {
   const sent = await sendEmail({
     to: email,
     subject: "Your access code",
-    html: `<p>Your access code is <strong>${esc(challenge.code)}</strong>.</p><p>It expires in 10 minutes. If you did not request it, you can ignore this email.</p>`,
+    html: `<p>Your access code is <strong>${esc(challenge.code.slice(0, 3))}-${esc(challenge.code.slice(3))}</strong>.</p><p>It expires in 10 minutes. If you did not request it, you can ignore this email.</p>`,
   });
   if (!sent) return res.status(502).json({ ok: false, error: "The code could not be emailed. Please try again." });
 
