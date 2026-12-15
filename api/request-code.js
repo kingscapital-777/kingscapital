@@ -1,5 +1,5 @@
 // Step 1: takes name and email, emails an 8-digit code, and returns a signed challenge token.
-import { cors, clientIp, overLimit } from "../lib/guard.js";
+import { cors, clientIp, overLimit, isBlocked } from "../lib/guard.js";
 import { newChallenge } from "../lib/auth.js";
 import { sendEmail } from "../lib/mail.js";
 
@@ -16,6 +16,9 @@ export default async function handler(req, res) {
   const email = String(body.email || "").trim().slice(0, 200);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ ok: false, error: "Enter your name and a valid email address." });
+  }
+  if (isBlocked(email)) {
+    return res.status(403).json({ ok: false, error: "This email address cannot be used to access this page." });
   }
   if (overLimit(clientIp(req))) {
     return res.status(429).json({ ok: false, error: "Too many requests. Please try again later." });

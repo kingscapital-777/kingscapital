@@ -1,6 +1,6 @@
 // Step 2: checks the code against the challenge token. On success, sets a 12-hour session cookie
 // and emails the owner the new contact, as the old form did.
-import { cors, clientIp, overLimit } from "../lib/guard.js";
+import { cors, clientIp, overLimit, isBlocked } from "../lib/guard.js";
 import { checkChallenge, sessionCookie } from "../lib/auth.js";
 import { sendEmail } from "../lib/mail.js";
 
@@ -27,6 +27,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, error: "Access is not configured." });
   }
   if (!p) return res.status(401).json({ ok: false, error: "That code is incorrect or has expired." });
+  if (isBlocked(p.e)) return res.status(403).json({ ok: false, error: "This email address cannot be used to access this page." });
 
   res.setHeader("Set-Cookie", sessionCookie(p.e));
   await sendEmail({
