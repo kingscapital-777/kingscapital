@@ -246,7 +246,7 @@ function feeHTML(f: FieldDef): string {
       <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="usd"> In $</label>
       <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="pct" checked> As a % of sale proceeds</label>
     </div>
-    <label class="chk" style="grid-column:1 / -1;grid-row:3;margin:-4px 0 0;padding:0;gap:4px;font-size:11px;line-height:1.2;justify-content:flex-start"><input type="checkbox" id="feeAuto" checked style="margin:0"> Calculate from Lehman schedule (Double Lehman at $5M and above)</label>
+    <label class="chk" style="grid-column:1 / -1;grid-row:3;justify-self:start;width:100%;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;margin:-6px 0 0;padding:0;gap:4px;font-size:11px;line-height:1.2"><input type="checkbox" id="feeAuto" checked style="margin:2px 0 0;flex:none"> Calculate from Lehman schedule (Double Lehman at $5M and above)</label>
   </div>`;
 }
 
