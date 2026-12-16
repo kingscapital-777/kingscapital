@@ -106,6 +106,8 @@ const DETAIL: Section[] = [
 const DEFAULTS: Record<string, number> = {
   saleYear: 2027,
   proceeds: 12000000,
+  proceedsLow: 10000000,
+  proceedsHigh: 14000000,
   basis: 125000,
   preLNW: 2000000,
   feePct: 4,
@@ -131,7 +133,8 @@ const COMP_IDS = ["sale", "costs", "net", "oz", "tlh", "pp", "ben", "near", "fiv
 
 let aggSelected = false;
 let feeByUsd = false;
-let compOpen: Record<string, boolean> = {};
+let compOpen: Record<string, boolean> = { costs: true };
+let proceedsPos = 0.5; // slider position between Low and High
 
 /* ---------- Formatting ---------- */
 
@@ -195,6 +198,42 @@ function basisRaw(): number {
 
 /* ---------- Inputs ---------- */
 
+/** Lehman schedule (Double Lehman at $5M and above), applied in $1M tiers. */
+function lehmanFee(proceeds: number): number {
+  const rates = proceeds >= 5_000_000
+    ? [0.10, 0.08, 0.06, 0.04, 0.02]
+    : [0.05, 0.04, 0.03, 0.02, 0.01];
+  let fee = 0;
+  let left = Math.max(proceeds, 0);
+  for (let k = 0; k < 4; k++) {
+    const amt = Math.min(left, 1_000_000);
+    fee += amt * rates[k];
+    left -= amt;
+  }
+  return fee + left * rates[4];
+}
+
+/** Sale proceeds sit between Low and High at the slider's position. Writes the hidden proceeds value. */
+function syncProceeds(): void {
+  const lowEl = byId<HTMLInputElement>("proceedsLow");
+  const highEl = byId<HTMLInputElement>("proceedsHigh");
+  const clamp = (n: number): number => Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, Math.round(n)));
+  let lo = clamp(parseNum(lowEl.value));
+  let hi = clamp(parseNum(highEl.value));
+  const warn = byId("proceedsWarn");
+  const messages: string[] = [];
+  if (hi <= lo) {
+    messages.push(`High must be greater than Low, so High has been set to ${usd(lo + 1_000_000)}.`);
+    hi = Math.min(PROCEEDS_MAX, lo + 1_000_000);
+  }
+  warn.textContent = messages.join(" ");
+  warn.style.display = messages.length ? "block" : "none";
+  if (document.activeElement !== lowEl) fmtInput(lowEl, lo);
+  if (document.activeElement !== highEl) fmtInput(highEl, hi);
+  byId<HTMLInputElement>("proceeds").value = String(Math.round(lo + proceedsPos * (hi - lo)));
+}
+
+
 /** Transaction fees: one field, entered either in dollars or as a percentage of proceeds. */
 function feeHTML(f: FieldDef): string {
   return `<div class="field">
@@ -207,6 +246,7 @@ function feeHTML(f: FieldDef): string {
       <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="usd"> In $</label>
       <label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="radio" name="feeMode" value="pct" checked> As a % of sale proceeds</label>
     </div>
+    <label class="chk" style="grid-column:1 / -1;grid-row:3;margin:4px 0 0 12px"><input type="checkbox" id="feeAuto" checked> Calculate from Lehman schedule (Double Lehman at $5M and above)</label>
   </div>`;
 }
 
@@ -230,15 +270,17 @@ function buildInputs(): void {
       <div class="unit"><input id="saleYear" type="number" step="1" min="2000" max="2100"></div>
     </div>
     <div class="field">
-      <label for="proceedsVal">Sale proceeds</label>
-      <div class="unit">
-        <input type="hidden" id="proceeds">
-        <input id="proceedsVal" type="text" inputmode="numeric" autocomplete="off">
+      <label for="proceedsLow" style="grid-column:1 / -1">Sale proceed range</label>
+      <div class="range-row" style="grid-column:1 / -1">
+        <div class="range-end"><span class="rng-lbl">Low</span><div class="unit"><input id="proceedsLow" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
+        <input type="range" id="proceedsSlider" min="0" max="1000" step="1" value="500" aria-label="Sale proceeds between Low and High">
+        <div class="range-end"><span class="rng-lbl">High</span><div class="unit"><input id="proceedsHigh" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
       </div>
-      <div id="proceedsWarn" style="display:none;color:#b42318;font-size:12.5px;margin-top:4px"></div>
-
+      <div class="range-caption" style="grid-column:1 / -1">Sale proceeds: <strong id="proceedsDisplay"></strong></div>
+      <input type="hidden" id="proceeds">
+      <div id="proceedsWarn" style="display:none;grid-column:1 / -1;color:#b42318;font-size:12.5px;margin-top:4px"></div>
     </div>
-    ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis" })}
+    ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis", tip: "Find in tax return or confirm with CPA" })}
     <div class="stack">
       <label>Select an allocation strategy:</label>
       <div class="seg" role="group" aria-label="Allocation strategy">
@@ -269,23 +311,8 @@ function buildInputs(): void {
   saleYear.addEventListener("focus", () => saleYear.select());
   saleYear.addEventListener("blur", render);
 
-  const proceeds = byId<HTMLInputElement>("proceeds");
-  const proceedsVal = byId<HTMLInputElement>("proceedsVal");
-  commitOnEnter(proceedsVal);
-  proceedsVal.addEventListener("focus", () => proceedsVal.select());
-
-  proceedsVal.addEventListener("blur", () => {
-    const entered = Math.round(parseNum(proceedsVal.value));
-    const n = Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, entered));
-    const warn = byId("proceedsWarn");
-    warn.textContent = entered < PROCEEDS_MIN
-      ? `Sale proceeds must be at least ${usd(PROCEEDS_MIN)}. The value has been set to ${usd(PROCEEDS_MIN)}.`
-      : "";
-    warn.style.display = entered < PROCEEDS_MIN ? "block" : "none";
-    proceeds.value = String(n);
-    proceedsVal.value = usd(n);
-    render();
-  });
+  const slider = byId<HTMLInputElement>("proceedsSlider");
+  slider.addEventListener("input", () => { proceedsPos = +slider.value / 1000; render(); });
 
   byId("btnCons").addEventListener("click", () => setScenario(false));
   byId("btnAgg").addEventListener("click", () => setScenario(true));
@@ -293,6 +320,7 @@ function buildInputs(): void {
   document.querySelectorAll<HTMLInputElement>('input[name="feeMode"]').forEach((r) =>
     r.addEventListener("change", () => { feeByUsd = r.value === "usd"; render(); }));
   byId("tlhAggMatch").addEventListener("change", render);
+  byId("feeAuto").addEventListener("change", render);
 }
 
 /** Pressing Enter in a field moves focus out of it, which commits the value. */
@@ -307,7 +335,7 @@ function readInputs(): Inputs {
   const p = (k: string): number => v(k) / 100;
   const matched = (k: string): boolean => byId<HTMLInputElement>(k + "Match").checked;
   const proceedsAmt = v("proceeds");
-  const feeAmt = feeByUsd ? v("feeUsd") : p("feePct") * proceedsAmt;
+  const feeAmt = byId<HTMLInputElement>("feeAuto").checked ? lehmanFee(proceedsAmt) : feeByUsd ? v("feeUsd") : p("feePct") * proceedsAmt;
 
   return {
     saleYear: parseInt(byId<HTMLInputElement>("saleYear").value, 10) || 2027,
@@ -345,6 +373,9 @@ function setDefaults(): void {
   byId<HTMLInputElement>("tlhConsMatch").checked = true;
   feeByUsd = false;
   byId<HTMLInputElement>("tlhAggMatch").checked = true;
+  byId<HTMLInputElement>("feeAuto").checked = true;
+  proceedsPos = 0.5;
+  compOpen = { costs: true };
   setScenario(false);
 }
 
@@ -592,6 +623,7 @@ function render(): void {
   const cg = chartGrowth;
   if (!cb || !cg) return;
 
+  syncProceeds();
   const i = readInputs();
   const r = calc(i);
   const c = r.cons;
@@ -600,14 +632,18 @@ function render(): void {
   const years = Array.from({ length: YEARS }, (_, k) => String(sy + k));
 
   // Keep the proceeds box formatted unless the user is typing in it
-  const pv = byId<HTMLInputElement>("proceedsVal");
-  if (document.activeElement !== pv) pv.value = usd(i.proceeds);
+  byId("proceedsDisplay").textContent = usd(i.proceeds);
+  byId<HTMLInputElement>("proceedsSlider").value = String(Math.round(proceedsPos * 1000));
   const fu = byId<HTMLInputElement>("feeUsd");
   const fp = byId<HTMLInputElement>("feePct");
   if (document.activeElement !== fu) fu.value = usd(i.feeUsd);
   if (document.activeElement !== fp) fmtInput(fp, i.proceeds ? (i.feeUsd / i.proceeds) * 100 : 0);
   fp.style.display = feeByUsd ? "none" : "";
   fu.style.display = feeByUsd ? "" : "none";
+  const autoFee = byId<HTMLInputElement>("feeAuto").checked;
+  fp.disabled = autoFee;
+  fu.disabled = autoFee;
+  document.querySelectorAll<HTMLInputElement>('input[name="feeMode"]').forEach((r) => (r.disabled = autoFee));
   const modeUsd = document.querySelector<HTMLInputElement>('input[name="feeMode"][value="usd"]');
   const modePct = document.querySelector<HTMLInputElement>('input[name="feeMode"][value="pct"]');
   if (modeUsd) modeUsd.checked = feeByUsd;
@@ -665,6 +701,11 @@ function render(): void {
   document.querySelectorAll<HTMLInputElement>("#inputs input[data-t]").forEach((el) => fitInput(el));
   renderComp(r, c, a, i);
   renderPlan(r, c, a, i);
+
+  // Assumption footers under the charts and tables
+  const pc = (x: number): string => String(+(x * 100).toFixed(2)) + "%";
+  const foot = `Tax rate ${pc(i.fed + i.state + i.niit)} (federal ${pc(i.fed)}, state ${pc(i.state)}, NIIT ${pc(i.niit)}). Annual growth, net of fees: OZ ${pc(i.ozGrowth)}, tax-loss harvesting ${pc(i.tlhGrowth)}, private portfolio ${pc(i.privGrowth)}.`;
+  for (const id of ["assumpBen", "assumpGrowthChart", "assumpComp", "assumpPlan"]) setText(id, foot);
 
   // Benefit chart
   cb.data.datasets[0].data = [c.incomeTotal, a.incomeTotal];

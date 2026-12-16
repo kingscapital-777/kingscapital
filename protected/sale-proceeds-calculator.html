@@ -243,6 +243,13 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 @media (max-width:380px){
   .kpis{grid-template-columns:1fr}
 }
+.assump{font-size:11.5px;color:#6b7a8a;margin:10px 0 0;line-height:1.45}
+.range-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:end;margin-top:4px}
+.range-end .unit{margin:0}
+.rng-lbl{display:block;font-size:11px;color:#6b7a8a;margin:0 0 4px}
+#proceedsSlider{width:100%;margin:0 0 12px;accent-color:#8a6d3b}
+.range-caption{font-size:12.5px;color:#34495e;margin-top:6px;text-align:center}
+.range-caption strong{font-size:15px;color:#16283a}
 </style>
 </head>
 <body>
@@ -295,6 +302,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
       <h3>Strategy Comparison</h3>
       <div class="comp-ctl"><button type="button" class="ctl" id="compToggle" onclick="toggleAllComp()">Expand</button></div>
       <div class="scroll"><table id="compTable"></table></div>
+      <p class="assump" id="assumpComp"></p>
     </section>
 
     <section class="grid2">
@@ -308,6 +316,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
           <span><i style="background:#3f6f96"></i>Capital gain exclusion</span>
         </div>
         <div class="chart"><canvas id="chartBenefit"></canvas></div>
+        <p class="assump" id="assumpBen"></p>
       </div>
       <div class="panel">
         <h3 id="growthTitle">Portfolio value</h3>
@@ -321,6 +330,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
           <span><i style="background:#2d6a53"></i>Prior years&rsquo; cumulative losses (bar)</span>
           <span><i style="background:#8dc0a6"></i>New harvested losses (bar)</span>
         </div>
+        <p class="assump" id="assumpGrowthChart"></p>
       </div>
     </section>
 
@@ -328,6 +338,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
       <h3>The Value of Planning Ahead</h3>
 
       <div class="scroll"><table id="planTable"></table></div>
+      <p class="assump" id="assumpPlan"></p>
     </section>
 
 
