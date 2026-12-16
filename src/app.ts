@@ -273,9 +273,9 @@ function buildInputs(): void {
       <label for="proceedsLow" style="grid-column:1 / -1">Sale proceed range</label>
       <div class="range-row" style="grid-column:1 / -1">
         <div class="range-end"><span class="rng-lbl">Low</span><div class="unit"><input id="proceedsLow" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
-        <input type="range" id="proceedsSlider" min="0" max="1000" step="1" value="500" aria-label="Sale proceeds between Low and High">
         <div class="range-end"><span class="rng-lbl">High</span><div class="unit"><input id="proceedsHigh" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
       </div>
+      <input type="range" id="proceedsSlider" min="0" max="1000" step="1" value="500" aria-label="Sale proceeds between Low and High" style="grid-column:1 / -1">
       <div class="range-caption" style="grid-column:1 / -1">Sale proceeds: <strong id="proceedsDisplay"></strong></div>
       <input type="hidden" id="proceeds">
       <div id="proceedsWarn" style="display:none;grid-column:1 / -1;color:#b42318;font-size:12.5px;margin-top:4px"></div>
