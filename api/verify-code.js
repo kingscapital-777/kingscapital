@@ -3,6 +3,7 @@
 import { cors, clientIp, overLimit, isBlocked } from "../lib/guard.js";
 import { checkChallenge, sessionCookie } from "../lib/auth.js";
 import { sendEmail } from "../lib/mail.js";
+import { logSignIn } from "../lib/log.js";
 
 const OWNER_EMAIL = "jesse.paul.reyes@gmail.com";
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -30,10 +31,10 @@ export default async function handler(req, res) {
   if (isBlocked(p.e)) return res.status(403).json({ ok: false, error: "This email address cannot be used to access this page." });
 
   res.setHeader("Set-Cookie", sessionCookie(p.e));
-  await sendEmail({
+  await Promise.all([logSignIn({ name: p.n, email: p.e }), sendEmail({
     to: OWNER_EMAIL,
     subject: "Investment Example",
     html: `<p><strong>Name:</strong> ${esc(p.n)}</p><p><strong>Email:</strong> ${esc(p.e)}</p>`,
-  });
+  })]);
   return res.status(200).json({ ok: true });
 }
