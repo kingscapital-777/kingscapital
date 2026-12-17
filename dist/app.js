@@ -120,6 +120,12 @@ function basisRaw() {
     return raw !== undefined && el.value === mil(+raw) ? +raw : parseNum(el.value);
 }
 /* ---------- Inputs ---------- */
+/** Sends a custom event to Vercel Web Analytics. Does nothing if the analytics script is not loaded. */
+function track(name, data = {}) {
+    const w = window;
+    if (typeof w.va === "function")
+        w.va("event", { name, data });
+}
 /** Lehman schedule (Double Lehman at $5M and above), applied in $1M tiers. */
 function lehmanFee(proceeds) {
     const rates = proceeds >= 5_000_000
@@ -229,6 +235,10 @@ function buildInputs() {
     saleYear.addEventListener("blur", render);
     const slider = byId("proceedsSlider");
     slider.addEventListener("input", () => { proceedsPos = +slider.value / 1000; render(); });
+    slider.addEventListener("change", () => track("proceeds_slider", { proceeds: Number(byId("proceeds").value) }));
+    for (const id of ["proceedsLow", "proceedsHigh"]) {
+        byId(id).addEventListener("change", () => track("proceeds_range", { field: id }));
+    }
     byId("btnCons").addEventListener("click", () => setScenario(false));
     byId("btnAgg").addEventListener("click", () => setScenario(true));
     byId("tlhConsMatch").addEventListener("change", render);
@@ -292,6 +302,7 @@ function setDefaults() {
     setScenario(false);
 }
 function setScenario(agg) {
+    track("scenario", { scenario: agg ? "aggressive" : "conservative" });
     aggSelected = agg;
     const bc = byId("btnCons");
     const ba = byId("btnAgg");
@@ -304,9 +315,11 @@ function setScenario(agg) {
 /* ---------- Comparison table ---------- */
 function toggleComp(id) {
     compOpen[id] = !compOpen[id];
+    track("comparison_row", { row: id, open: compOpen[id] ? "yes" : "no" });
     render();
 }
 function setAllComp(open) {
+    track("comparison_expand_all", { open: open ? "yes" : "no" });
     compOpen = {};
     COMP_IDS.forEach((id) => (compOpen[id] = open));
     render();
@@ -605,6 +618,7 @@ window.toggleComp = toggleComp;
 window.setAllComp = setAllComp;
 window.toggleAllComp = toggleAllComp;
 byId("resetBtn").addEventListener("click", setDefaults);
+byId("detailBox").addEventListener("toggle", () => track("detailed_assumptions", { open: byId("detailBox").open ? "yes" : "no" }));
 buildInputs();
 makeCharts();
 setDefaults();
