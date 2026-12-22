@@ -89,3 +89,8 @@ a{color:#1c364f}
 .subscribe-form button:disabled{opacity:.6;cursor:default}
 .subscribe-status{min-height:1.4em;margin:12px 0 0;font-size:15px;color:#34495e}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Small logo strip in the footer */
+.foot-logo{display:flex;justify-content:center;margin:0 0 14px}
+.foot-logo span{display:inline-block;background:#1c364f;padding:10px 18px;border-radius:8px}
+.foot-logo img{display:block;height:34px;width:auto}
