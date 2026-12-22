@@ -33,6 +33,39 @@
     <a class="btn ghost" style="color:#1c364f;border-color:#1c364f" href="resources/index.html">Open resources</a>
   </div>
 </section>
+<section class="band alt reveal subscribe">
+  <div class="band-inner">
+    <h2>Subscribe to The Wealth Orienteer Newsletter</h2>
+    <form id="subscribeForm" class="subscribe-form" novalidate>
+      <label for="subEmail" class="sr-only">Email address</label>
+      <input id="subEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <button type="submit" id="subBtn">Subscribe</button>
+    </form>
+    <p id="subStatus" class="subscribe-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<script>
+(function(){
+  var form = document.getElementById("subscribeForm");
+  var input = document.getElementById("subEmail");
+  var btn = document.getElementById("subBtn");
+  var status = document.getElementById("subStatus");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = "Enter a valid email address."; input.focus(); return; }
+    btn.disabled = true; status.textContent = "Submitting...";
+    fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email }) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        if (x.ok) { status.textContent = "Thanks for subscribing!"; form.reset(); }
+        else { status.textContent = x.d.error || "Something went wrong. Please try again."; }
+      })
+      .catch(function(){ status.textContent = "Something went wrong. Please try again."; })
+      .finally(function(){ btn.disabled = false; });
+  });
+})();
+</script>
 </main>
 <footer class="site-foot">
 <p>Charts are conceptual and do not reflect any actual returns or represent any specific asset classification. Wells Fargo Advisors Financial Network does not provide legal or tax advice. Investment products and services are offered through Wells Fargo Advisor Financial Network (WFAFN), Member SIPC. The Wealth Orienteer is a separate entity from WFAN.</p>

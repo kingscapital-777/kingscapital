@@ -77,3 +77,15 @@ a{color:#1c364f}
 .svc-groups h3{color:#1c364f;margin:14px 0 4px;font-size:16px}
 .svc-groups ul{margin:0 0 6px;padding-left:20px;font-size:14.5px}
 .svc-groups li{margin:2px 0}
+
+/* Newsletter sign-up on the home page */
+.subscribe .band-inner{text-align:center}
+.subscribe h2{margin-bottom:16px}
+.subscribe-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px auto 0;max-width:560px}
+.subscribe-form input{flex:1 1 280px;min-width:0;padding:12px 14px;border:1px solid #c5d1de;border-radius:8px;font:inherit;font-size:16px;color:#132638;background:#fff}
+.subscribe-form input:focus{outline:2px solid #6f8fae;border-color:#2f5275}
+.subscribe-form button{padding:12px 24px;border:0;border-radius:8px;background:#1c364f;color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.subscribe-form button:hover{background:#132638}
+.subscribe-form button:disabled{opacity:.6;cursor:default}
+.subscribe-status{min-height:1.4em;margin:12px 0 0;font-size:15px;color:#34495e}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
