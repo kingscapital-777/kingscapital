@@ -36,7 +36,7 @@ a{color:#1c364f}
 
 /* Home page: hero, reveal sections, icon cards */
 .hero{position:relative;overflow:hidden;color:#fff;padding:72px 28px;background:#132638}
-.hero-media{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,38,56,.92) 0%,rgba(19,38,56,.7) 45%,rgba(19,38,56,.35) 100%),url("hero.jpg") center 40%/cover no-repeat;opacity:1}
+.hero-media{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,38,56,.92) 0%,rgba(19,38,56,.7) 45%,rgba(19,38,56,.35) 100%),url("hero.jpg") 70% 0%/cover no-repeat;opacity:1}
 @keyframes drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero-copy{position:relative;max-width:880px;margin:0 auto}
 .hero h1{font-family:Archivo,system-ui,sans-serif;font-weight:400;font-size:52px;line-height:1.15;margin:0 0 16px;color:#fff}
