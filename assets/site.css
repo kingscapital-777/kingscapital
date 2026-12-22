@@ -39,7 +39,7 @@ a{color:#1c364f}
 .hero-media{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,38,56,.92) 0%,rgba(19,38,56,.7) 45%,rgba(19,38,56,.35) 100%),url("hero.jpg") center 40%/cover no-repeat;opacity:1}
 @keyframes drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .hero-copy{position:relative;max-width:880px;margin:0 auto}
-.hero h1{font-family:"Roboto Slab",Georgia,serif;font-weight:700;font-size:44px;line-height:1.15;margin:0 0 16px;color:#fff;letter-spacing:-.01em}
+.hero h1{font-size:44px;line-height:1.15;margin:0 0 16px;color:#fff}
 .hero h1 .hero-l1{display:block}
 .hero h1 .hero-l2{display:block;margin-top:22px}
 .hero .eyebrow{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#d9c9a6;margin:0 0 10px}
