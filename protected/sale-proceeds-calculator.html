@@ -344,7 +344,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
   }
   var changes = 0, pausedUntil = 0;
   function pause() { pausedUntil = changes + 5; }
-  document.addEventListener("rotword", function () { changes++; if (changes < pausedUntil) return; if (changes % 2 === 0) go(i + 1); });
+  document.addEventListener("rotword", function () { changes++; if (changes < pausedUntil) return; if (changes % 3 === 0) go(i + 1); });
   document.getElementById("fcPrev").addEventListener("click", function () { pause(); go(i - 1); });
   document.getElementById("fcNext").addEventListener("click", function () { pause(); go(i + 1); });
   var stage = document.getElementById("fcStage"), sx = null, sy = null;
