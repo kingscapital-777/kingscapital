@@ -5,10 +5,10 @@
   <text x="210" y="178" font-size="22" fill="#16283a" text-anchor="middle">Sell</text>
   <!-- connectors from Sell to each asset, stopping short of the icons -->
   <g stroke="#b89355" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.85">
-  <path d="M183 184 Q162.6 162.1 138 160"/>
-  <path d="M237 184 Q261.5 162.0 290 160"/>
-  <path d="M200 184 Q188.6 178.6 176 177"/>
-  <path d="M220 184 Q230.7 186.1 240 192"/>
+  <path d="M187 172 L136 156"/>
+  <path d="M233 172 L290 156"/>
+  <path d="M200 183 L170 179"/>
+  <path d="M220 183 L240 192"/>
   </g>
   <g transform="translate(104.8,150.3)" stroke="#1c364f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <rect x="-22" y="-27" width="44" height="5" fill="#1c364f"/>
