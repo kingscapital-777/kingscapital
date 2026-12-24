@@ -68,6 +68,9 @@ details.detail .inner{margin-top:6px;padding:0 12px 8px}
 .reset{margin:12px 0 0;width:100%;padding:9px;border-radius:8px;border:1px solid #c5d1de;background:#f7f9fb;color:var(--core);font:inherit;font-weight:600;cursor:pointer}
 .reset:hover{background:var(--core-xl)}
 .results{display:flex;flex-direction:column;gap:20px;min-width:0}
+.range-prompt{display:none;border:1px dashed #b89355;border-radius:14px;padding:36px 28px;text-align:center;color:#34495e;font-size:16px;background:#fbf8f1;margin-top:8px}
+.results.needs-range>:not(.range-prompt){display:none}
+.results.needs-range .range-prompt{display:block}
 .warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:12px 14px;font-size:13px}
 .warn:empty{display:none}
 .warn strong{display:block;margin-bottom:4px}
@@ -290,6 +293,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
   </aside>
 
   <main id="main" class="results">
+    <div class="range-prompt" id="rangePrompt"><strong style="display:block;font-size:18px;color:#16283a;margin-bottom:8px">Enter your sale proceed range</strong>Type a Low and a High amount in the Sale proceed range fields on the left to generate your results.</div>
     <div class="warn" id="warnings"></div>
 
     <section class="panel">

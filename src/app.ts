@@ -219,8 +219,14 @@ function lehmanFee(proceeds: number): number {
   return fee + left * rates[4];
 }
 
+/** True once both Low and High have been typed in. Until then the results stay hidden. */
+function rangeReady(): boolean {
+  return byId<HTMLInputElement>("proceedsLow").value.trim() !== "" && byId<HTMLInputElement>("proceedsHigh").value.trim() !== "";
+}
+
 /** Sale proceeds sit between Low and High at the slider's position. Writes the hidden proceeds value. */
 function syncProceeds(): void {
+  if (!rangeReady()) return;
   const lowEl = byId<HTMLInputElement>("proceedsLow");
   const highEl = byId<HTMLInputElement>("proceedsHigh");
   const clamp = (n: number): number => Math.min(PROCEEDS_MAX, Math.max(PROCEEDS_MIN, Math.round(n)));
@@ -280,8 +286,8 @@ function buildInputs(): void {
     <div class="field">
       <label for="proceedsLow" style="grid-column:1 / -1">Sale proceed range</label>
       <div class="range-row" style="grid-column:1 / -1">
-        <div class="range-end"><span class="rng-lbl">Low</span><div class="unit"><input id="proceedsLow" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
-        <div class="range-end"><span class="rng-lbl">High</span><div class="unit"><input id="proceedsHigh" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
+        <div class="range-end"><span class="rng-lbl">Low</span><div class="unit"><input id="proceedsLow" placeholder="e.g. 10,000,000" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
+        <div class="range-end"><span class="rng-lbl">High</span><div class="unit"><input id="proceedsHigh" placeholder="e.g. 14,000,000" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
       </div>
       <input type="range" id="proceedsSlider" min="0" max="1000" step="1" value="500" aria-label="Sale proceeds between Low and High" style="grid-column:1 / -1">
       <div class="range-caption" style="grid-column:1 / -1">Sale proceeds: <strong id="proceedsDisplay"></strong></div>
@@ -309,6 +315,7 @@ function buildInputs(): void {
     commitOnEnter(el);
     el.addEventListener("focus", () => el.select());
     el.addEventListener("blur", () => {
+      if ((el.id === "proceedsLow" || el.id === "proceedsHigh") && el.value.trim() === "") { render(); return; }
       fmtInput(el);
       render();
     });
@@ -379,7 +386,8 @@ function readInputs(): Inputs {
 function setDefaults(): void {
   for (const k of Object.keys(DEFAULTS)) {
     const el = byId<HTMLInputElement>(k);
-    if (k === "proceeds" || k === "saleYear") el.value = String(DEFAULTS[k]);
+    if (k === "proceedsLow" || k === "proceedsHigh") el.value = "";
+    else if (k === "proceeds" || k === "saleYear") el.value = String(DEFAULTS[k]);
     else fmtInput(el, DEFAULTS[k]);
   }
   byId<HTMLInputElement>("tlhConsMatch").checked = true;
@@ -637,6 +645,11 @@ function render(): void {
   const cb = chartBenefit;
   const cg = chartGrowth;
   if (!cb || !cg) return;
+
+  const main = byId("main");
+  const ready = rangeReady();
+  main.classList.toggle("needs-range", !ready);
+  if (!ready) return;
 
   syncProceeds();
   const i = readInputs();
