@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" font-family="Archivo, Helvetica, Arial, sans-serif">
   <text x="210" y="24" font-size="22" fill="#16283a" text-anchor="middle">Owners</text>
-  <g stroke="#1c364f" stroke-width="2.6" stroke-linecap="round" fill="none" transform="translate(40,0)">
+  <g stroke="#1c364f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(40,0)">
     <circle cx="149" cy="62" r="13"/>
     <path d="M125 118 Q127 84 149 82 Q171 84 173 118"/>
-    <circle cx="191" cy="60" r="13"/>
-    <path d="M167 118 Q169 82 191 80 Q213 82 215 118"/>
+    <circle cx="191" cy="61" r="12"/>
+    <path d="M179 62 Q177 46 191 46 Q205 46 203 62"/>
+    <path d="M179 62 Q177 72 180 82"/>
+    <path d="M203 62 Q205 72 202 82"/>
+    <path d="M167 118 Q169 84 191 81 Q213 84 215 118"/>
   </g>
   <text x="210" y="178" font-size="22" fill="#16283a" text-anchor="middle">Sell</text>
   <g transform="translate(104.8,150.3)" stroke="#1c364f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
