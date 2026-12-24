@@ -1,40 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" font-family="Archivo, Helvetica, Arial, sans-serif" fill="none" stroke="#1c364f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Owners -->
-  <text x="150" y="26" font-size="17" fill="#16283a" stroke="none" text-anchor="middle">Owners</text>
-  <circle cx="128" cy="62" r="13"/>
-  <path d="M104 118 Q106 84 128 82 Q150 84 152 118"/>
-  <circle cx="170" cy="60" r="13"/>
-  <path d="M146 118 Q148 82 170 80 Q192 82 194 118"/>
-  <text x="150" y="144" font-size="17" fill="#16283a" stroke="none" text-anchor="middle">of</text>
-
-  <!-- Business: low commercial building with roof and windows -->
-  <path d="M18 162 H88"/>
-  <rect x="24" y="162" width="58" height="24"/>
-  <path d="M32 170 h8 M32 176 h8 M68 170 h8 M68 176 h8 M48 180 v6"/>
-  <text x="58" y="212" font-size="14" fill="#16283a" stroke="none" text-anchor="middle">Business</text>
-
-  <!-- Real estate: two towers with windows -->
-  <rect x="110" y="152" width="26" height="36"/>
-  <rect x="138" y="164" width="22" height="24"/>
-  <path d="M116 160 h4 M124 160 h4 M116 168 h4 M124 168 h4 M116 176 h4 M124 176 h4 M116 184 h4 M124 184 h4"/>
-  <path d="M143 170 h4 M151 170 h4 M143 178 h4 M151 178 h4 M143 186 h4 M151 186 h4"/>
-  <text x="138" y="212" font-size="14" fill="#16283a" stroke="none" text-anchor="middle">Real Estate</text>
-
-  <!-- Land: hills with sun and trees -->
-  <path d="M184 190 Q200 172 216 184 Q228 176 244 190"/>
-  <path d="M186 198 Q202 186 218 196 Q232 188 246 198"/>
-  <circle cx="226" cy="156" r="5"/>
-  <path d="M226 146 v-3 M226 166 v3 M216 156 h-3 M236 156 h3"/>
-  <text x="215" y="212" font-size="14" fill="#16283a" stroke="none" text-anchor="middle">Land</text>
-
-  <!-- Stock: document with lines -->
-  <path d="M280 150 L300 150 L312 162 L312 192 L280 192 Z"/>
-  <path d="M300 150 L300 162 L312 162"/>
-  <path d="M287 170 h18 M287 177 h18 M287 184 h14"/>
-  <text x="296" y="212" font-size="14" fill="#16283a" stroke="none" text-anchor="middle">Stock</text>
-
-  <!-- Sell arrow -->
-  <text x="352" y="128" font-size="16" fill="#16283a" stroke="none" text-anchor="middle">Sell</text>
-  <path d="M332 142 L372 142"/>
-  <path d="M364 134 L374 142 L364 150" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" font-family="Archivo, Helvetica, Arial, sans-serif">
+  <text x="170" y="24" font-size="17" fill="#16283a" text-anchor="middle">Owners</text>
+  <g stroke="#1c364f" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <circle cx="149" cy="62" r="13"/>
+    <path d="M125 118 Q127 84 149 82 Q171 84 173 118"/>
+    <circle cx="191" cy="60" r="13"/>
+    <path d="M167 118 Q169 82 191 80 Q213 82 215 118"/>
+  </g>
+  <text x="170" y="146" font-size="17" fill="#16283a" text-anchor="middle">of</text>
+  <g transform="translate(64.8,150.3)" stroke="#1c364f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="-22" y="-27" width="44" height="5" fill="#1c364f"/>
+<rect x="-18" y="-22" width="36" height="44"/>
+<path d="M-12 -15 h6 M-3 -15 h6 M6 -15 h6 M-12 -6 h6 M-3 -6 h6 M6 -6 h6 M-12 3 h6 M-3 3 h6 M6 3 h6"/>
+<path d="M-4 22 V13 H4 V22"/>
+  </g>
+  <text x="64.8" y="188.3" font-size="14" fill="#16283a" text-anchor="middle">Business</text>
+  <g transform="translate(114.0,209.0)" stroke="#1c364f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="-18" y="-22" width="20" height="44"/>
+<path d="M-13 -15 h4 M-6 -15 h4 M-13 -6 h4 M-6 -6 h4 M-13 3 h4 M-6 3 h4 M-13 12 h4 M-6 12 h4"/>
+<rect x="6" y="-6" width="14" height="28"/>
+<path d="M10 0 h6 M10 8 h6 M10 15 h6"/>
+  </g>
+  <text x="114.0" y="247.0" font-size="14" fill="#16283a" text-anchor="middle">Real Estate</text>
+  <g transform="translate(226.0,209.0)" stroke="#1c364f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-22 8 Q-10 -2 2 6 Q12 0 22 8"/>
+<path d="M-22 16 Q-10 8 2 14 Q12 9 22 16"/>
+<circle cx="10" cy="-12" r="4.5"/>
+<path d="M10 -22 v3 M0 -12 h3 M17 -12 h3 M3 -19 l2 2 M17 -19 l-2 2"/>
+  </g>
+  <text x="226.0" y="247.0" font-size="14" fill="#16283a" text-anchor="middle">Land</text>
+  <g transform="translate(275.2,150.3)" stroke="#1c364f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-14 -22 H6 L14 -14 V22 H-14 Z"/>
+<path d="M6 -22 V-14 H14"/>
+<path d="M-7 -4 h14 M-7 3 h14 M-7 10 h10"/>
+  </g>
+  <text x="275.2" y="188.3" font-size="14" fill="#16283a" text-anchor="middle">Stock</text>
+  <text x="366" y="112" font-size="16" fill="#16283a" text-anchor="middle">Sell</text>
+  <path d="M344 126 H392" stroke="#1c364f" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M382 118 L392 126 L382 134" stroke="#1c364f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>
