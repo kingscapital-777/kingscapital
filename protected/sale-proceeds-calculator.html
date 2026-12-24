@@ -70,7 +70,9 @@ details.detail .inner{margin-top:6px;padding:0 12px 8px}
 .results{display:flex;flex-direction:column;gap:20px;min-width:0}
 @media (max-width:640px){body:has(.results.needs-range) #bookBtn{display:none}}
 #inputs.needs-range .gated{display:none}
-.range-prompt{display:none;border:1px dashed #b89355;border-radius:14px;padding:36px 28px;text-align:center;color:#34495e;font-size:16px;background:#fbf8f1;margin-top:8px}
+#inputs.needs-range #proceedsLow,#inputs.needs-range #proceedsHigh{border:2px solid #b89355;box-shadow:0 0 0 3px rgba(184,147,85,.22);background:#fffdf7}
+#inputs.needs-range #proceedsLow:focus,#inputs.needs-range #proceedsHigh:focus{outline:none;border-color:#8a6d3b}
+.range-prompt{display:none;border:1px dashed #b89355;border-radius:10px;padding:10px 14px;text-align:center;color:#34495e;font-size:15px;background:#fbf8f1;margin:0 0 10px}
 .results.needs-range>:not(.range-prompt){display:none}
 .results.needs-range .range-prompt{display:block}
 .warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:12px 14px;font-size:13px}
@@ -295,7 +297,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
   </aside>
 
   <main id="main" class="results">
-    <div class="range-prompt" id="rangePrompt"><strong style="display:block;font-size:18px;color:#16283a;margin-bottom:8px">Enter your sale proceed range</strong>Type a low and high amount to activate projected benefits</div>
+    <div class="range-prompt" id="rangePrompt"><strong style="display:block;font-size:16px;color:#16283a;margin-bottom:4px">Enter your sale proceed range</strong>Type a low and high amount to activate projected benefits</div>
     <div class="warn" id="warnings"></div>
 
     <section class="panel">
