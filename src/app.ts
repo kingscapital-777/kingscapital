@@ -279,7 +279,7 @@ function fieldHTML(f: FieldDef): string {
 function buildInputs(): void {
   byId("core").innerHTML = `
     <h2>Core Assumptions</h2>
-    <div class="field">
+    <div class="field gated">
       <label for="saleYear">Year of sale</label>
       <div class="unit"><input id="saleYear" type="number" step="1" min="2000" max="2100"></div>
     </div>
@@ -294,8 +294,8 @@ function buildInputs(): void {
       <input type="hidden" id="proceeds">
       <div id="proceedsWarn" style="display:none;grid-column:1 / -1;color:#b42318;font-size:12.5px;margin-top:4px"></div>
     </div>
-    ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis", tip: "Find in tax return or confirm with CPA" })}
-    <div class="stack">
+    ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis", tip: "Find in tax return or confirm with CPA" }).replace('class="field"', 'class="field gated"')}
+    <div class="stack gated">
       <label>Select an allocation strategy:</label>
       <div class="seg" role="group" aria-label="Allocation strategy">
         <button type="button" class="seg-btn cons on" id="btnCons" aria-pressed="true">Conservative</button>
@@ -649,6 +649,7 @@ function render(): void {
   const main = byId("main");
   const ready = rangeReady();
   main.classList.toggle("needs-range", !ready);
+  byId("inputs").classList.toggle("needs-range", !ready);
   if (!ready) return;
 
   syncProceeds();
