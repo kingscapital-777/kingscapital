@@ -5,8 +5,8 @@
   <!-- connectors from the centre of Sell to each icon centre -->
   <g stroke="#b89355" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.85">
     <path d="M176 157.6 L137 150.3"/>
-    <path d="M210 164 L172 212"/>
-    <path d="M210 164 L248 212"/>
+    <path d="M198 180 L170 180"/>
+    <path d="M222 180 L258 180"/>
     <path d="M244 157.6 L291 148.9"/>
   </g>
   <circle cx="104.8" cy="150.3" r="28" fill="#ffffff" stroke="none"/>
