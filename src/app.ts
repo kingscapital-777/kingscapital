@@ -713,7 +713,7 @@ function render(): void {
   const w: string[] = [];
   if (a.priv0 < 0) {
     w.push(
-      `<strong>Aggressive allocation exceeds available capital.</strong>The Aggressive OZ and loss-harvesting sleeves plus existing portfolio total ${usd(a.oz0 + a.tlh0 + i.preLNW)}, against post-sale liquid net worth of ${usd(r.postLNW)}. The private capital sleeve therefore starts at ${usd(a.priv0)}. Reduce the Aggressive percentage to keep it positive.`,
+      `<strong>Aggressive allocation exceeds available capital.</strong>The Aggressive deferral strategy and loss-harvesting sleeves plus existing portfolio total ${usd(a.oz0 + a.tlh0 + i.preLNW)}, against post-sale liquid net worth of ${usd(r.postLNW)}. The private capital sleeve therefore starts at ${usd(a.priv0)}. Reduce the Aggressive percentage to keep it positive.`,
     );
   }
   if (c.priv0 < 0) {
@@ -732,7 +732,7 @@ function render(): void {
 
   // Assumption footers under the charts and tables
   const pc = (x: number): string => String(+(x * 100).toFixed(2)) + "%";
-  const foot = `Tax rate ${pc(i.fed + i.state + i.niit)} (federal ${pc(i.fed)}, state ${pc(i.state)}, NIIT ${pc(i.niit)}). Annual growth, net of fees: OZ ${pc(i.ozGrowth)}, tax-loss harvesting ${pc(i.tlhGrowth)}, public and private market investments ${pc(i.privGrowth)}.<br>Adjust in Detailed Assumptions.`;
+  const foot = `Tax rate ${pc(i.fed + i.state + i.niit)} (federal ${pc(i.fed)}, state ${pc(i.state)}, NIIT ${pc(i.niit)}). Annual growth, net of fees: deferral strategy ${pc(i.ozGrowth)}, tax-loss harvesting ${pc(i.tlhGrowth)}, public and private market investments ${pc(i.privGrowth)}.<br>Adjust in Detailed Assumptions.`;
   for (const id of ["assumpBen", "assumpGrowthChart", "assumpComp", "assumpPlan"]) setText(id, foot);
 
   // Benefit chart
