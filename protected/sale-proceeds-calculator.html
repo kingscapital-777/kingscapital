@@ -70,8 +70,9 @@ details.detail .inner{margin-top:6px;padding:0 12px 8px}
 .results{display:flex;flex-direction:column;gap:20px;min-width:0}
 .flow-carousel{max-width:1380px;margin:24px auto 0;padding:0 56px;position:relative}
 .fc-stage{position:relative;min-height:230px;background:#fff;border:1px solid #e1e8f0;border-radius:18px;box-shadow:0 8px 26px rgba(19,38,56,.06);overflow:hidden}
-.fc-slide{display:none;padding:28px 84px;text-align:center;transition:opacity .35s ease}
-.fc-slide.fade{opacity:0}
+.fc-slide{display:none;padding:28px 84px;text-align:center;transition:opacity .35s ease,transform .35s ease}
+.fc-slide.fade{opacity:0;transform:translateY(-28px)}
+.fc-slide.enter-below{transform:translateY(28px)}
 .fc-slide.active{display:block}
 .fc-kicker{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#8a6d3b;margin:0 0 8px;font-weight:700}
 .fc-title{font-family:"Archivo",sans-serif;font-weight:500;font-size:28px;color:var(--ink);margin:0 0 14px;line-height:1.2}
@@ -334,25 +335,25 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
       cur.classList.remove("active", "fade");
       i = (n + slides.length) % slides.length;
       var nx = slides[i];
-      nx.classList.add("active", "fade");
+      nx.classList.add("active", "fade", "enter-below");
       nx.offsetWidth; /* restart so the fade-in runs */
-      nx.classList.remove("fade");
+      nx.classList.remove("fade", "enter-below");
       busy = false;
     }, 350);
   }
   var changes = 0, pausedUntil = 0;
   function pause() { pausedUntil = changes + 5; }
-  document.addEventListener("rotword", function () { changes++; if (changes < pausedUntil) return; if (changes % 2 === 0) go(i - 1); });
+  document.addEventListener("rotword", function () { changes++; if (changes < pausedUntil) return; if (changes % 2 === 0) go(i + 1); });
   document.getElementById("fcPrev").addEventListener("click", function () { pause(); go(i - 1); });
   document.getElementById("fcNext").addEventListener("click", function () { pause(); go(i + 1); });
   var stage = document.getElementById("fcStage"), sx = null, sy = null;
-  stage.style.touchAction = "pan-y";
+  stage.style.touchAction = "pan-x";
   stage.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; });
   stage.addEventListener("pointerup", function (e) {
     if (sx === null) return;
     var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
-    pause(); go(dx < 0 ? i + 1 : i - 1);
+    if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
+    pause(); go(dy < 0 ? i + 1 : i - 1);
   });
   stage.addEventListener("pointercancel", function () { sx = null; });
 })();
