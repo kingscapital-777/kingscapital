@@ -1,6 +1,41 @@
 {
   "redirects": [
     {
+      "source": "/resources/wealth-orienteer-newsletter.html",
+      "destination": "/resources/sale-proceeds-calculator.html",
+      "permanent": false
+    },
+    {
+      "source": "/resources/donor-advised-fund.html",
+      "destination": "/resources/sale-proceeds-calculator.html",
+      "permanent": false
+    },
+    {
+      "source": "/resources/index.html",
+      "destination": "/resources/sale-proceeds-calculator.html",
+      "permanent": false
+    },
+    {
+      "source": "/resources/",
+      "destination": "/resources/sale-proceeds-calculator.html",
+      "permanent": false
+    },
+    {
+      "source": "/resources",
+      "destination": "/resources/sale-proceeds-calculator.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/resources/sale-proceeds-calculator.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/resources/sale-proceeds-calculator.html",
+      "permanent": false
+    },
+    {
       "source": "/team",
       "destination": "/resources/sale-proceeds-calculator.html",
       "permanent": false
