@@ -289,7 +289,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
   <h1>Preserving and Growing Your Sale Proceeds</h1>
-  <p class="tagline" style="font-style:italic;font-size:28px;margin:0 0 10px">Keeping more enables you to <span class="rot" id="rotWord">do</span> more.</p>
+  <p class="tagline" style="font-style:italic;font-size:28px;margin:0 0 10px">Keeping more enables you to <span class="rot" id="rotWord">doing</span> more.</p>
   <p style="font-size:14px"><strong>How to use this resource:</strong><br>Edit the Core and Detailed Assumptions below to see how this strategy could benefit you.</p>
 </header>
 
@@ -449,7 +449,7 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 (function(){
   var el = document.getElementById("rotWord");
   if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var words = ["do", "give", "leave", "adventure", "create", "enjoy", "develop", "share"], i = 0;
+  var words = ["doing", "giving", "leaving", "adventuring", "creating", "enjoying", "developing", "sharing"], i = 0;
   setInterval(function(){
     el.classList.add("fade");
     setTimeout(function(){ i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("fade"); document.dispatchEvent(new CustomEvent("rotword", { detail: i })); }, 350);
