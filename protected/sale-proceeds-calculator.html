@@ -68,17 +68,24 @@ details.detail .inner{margin-top:6px;padding:0 12px 8px}
 .reset{margin:12px 0 0;width:100%;padding:9px;border-radius:8px;border:1px solid #c5d1de;background:#f7f9fb;color:var(--core);font:inherit;font-weight:600;cursor:pointer}
 .reset:hover{background:var(--core-xl)}
 .results{display:flex;flex-direction:column;gap:20px;min-width:0}
-.flow-carousel{max-width:1380px;margin:24px auto 0;padding:0 56px}
-.fc-slide{display:none;margin:0;background:#fff;border-radius:18px;border:1px solid #e1e8f0;padding:18px 22px 14px;text-align:center}
+.flow-carousel{max-width:1380px;margin:24px auto 0;padding:0 56px;position:relative}
+.fc-stage{position:relative;min-height:230px;background:#fff;border:1px solid #e1e8f0;border-radius:18px;box-shadow:0 8px 26px rgba(19,38,56,.06);overflow:hidden}
+.fc-slide{display:none;padding:28px 84px;text-align:center;animation:fcIn .6s ease}
 .fc-slide.active{display:block}
-.fc-slide img{max-width:100%;height:auto;max-height:260px;display:block;margin:0 auto}
-.fc-slide figcaption{font-size:15px;color:var(--ink-2);margin-top:8px;font-weight:600}
-.fc-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
-.fc-controls button{background:#1c364f;color:#fff;border:0;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}
-.fc-dots{display:flex;gap:8px}
-.fc-dot{width:10px;height:10px;border-radius:50%;background:#c5d1de;border:0;padding:0;cursor:pointer}
-.fc-dot.on{background:#b89355}
-@media (max-width:640px){.flow-carousel{padding:0 8px}}
+@keyframes fcIn{from{opacity:0}to{opacity:1}}
+.fc-kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8a6d3b;margin:0 0 6px;font-weight:600}
+.fc-title{font-family:"Archivo",sans-serif;font-weight:500;font-size:28px;color:var(--ink);margin:0 0 14px;line-height:1.2}
+.fc-text{font-size:19px;color:var(--ink-2);line-height:1.5;margin:0}
+.fc-row{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;font-size:19px;color:var(--ink-2)}
+.fc-chip{border:1px solid #c5d1de;border-radius:12px;padding:10px 16px;background:#f7f9fb}
+.fc-arrow-s{color:#b89355;font-size:26px}
+.fc-list{list-style:none;margin:0;padding:0;text-align:left;display:inline-block;font-size:19px;color:var(--ink-2);line-height:1.6}
+.fc-list li{margin-bottom:8px;padding-left:18px;position:relative}
+.fc-list li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:#b89355}
+.fc-nav{position:absolute;top:50%;transform:translateY(-50%);background:#1c364f;color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:22px;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(19,38,56,.25)}
+.fc-nav.prev{left:12px}
+.fc-nav.next{right:12px}
+@media (max-width:640px){.flow-carousel{padding:0 8px}.fc-slide{padding:22px 48px}.fc-title{font-size:22px}.fc-text,.fc-list,.fc-row{font-size:16px}}
 @media (max-width:640px){body:has(.results.needs-range) #bookBtn{display:none}}
 #inputs.needs-range .gated{display:none}
 #inputs.needs-range #proceedsLow,#inputs.needs-range #proceedsHigh{border:2px solid #b89355;box-shadow:0 0 0 3px rgba(184,147,85,.22);background:#fffdf7}
@@ -283,26 +290,45 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
 </header>
 
 <section class="flow-carousel" aria-label="How sale proceeds flow">
-  <figure class="fc-slide active" data-i="0"><img src="../assets/flow-1-sell.jpg" alt="Owners of a business, real estate, land or stock sell, creating sale proceeds"><figcaption>1. Owners sell</figcaption></figure>
-  <figure class="fc-slide" data-i="1"><img src="../assets/flow-2-invest.jpg" alt="Proceeds are invested into Strategy #1, Strategy #2 and Strategy #3"><figcaption>2. Proceeds invested across three strategies</figcaption></figure>
-  <figure class="fc-slide" data-i="2"><img src="../assets/flow-3-outcomes.jpg" alt="Target outcomes: build and preserve wealth, mitigate tax liability, achieve financial goals"><figcaption>3. Target outcomes</figcaption></figure>
-  <div class="fc-controls">
-    <button type="button" id="fcPrev" aria-label="Previous">&#8249;</button>
-    <div class="fc-dots"><button type="button" class="fc-dot on" aria-label="Step 1"></button><button type="button" class="fc-dot" aria-label="Step 2"></button><button type="button" class="fc-dot" aria-label="Step 3"></button></div>
-    <button type="button" id="fcNext" aria-label="Next">&#8250;</button>
+  <div class="fc-stage" id="fcStage">
+    <div class="fc-slide active">
+      <p class="fc-kicker">Step 1</p>
+      <h3 class="fc-title">Owners sell</h3>
+      <div class="fc-row"><span class="fc-chip">Business</span><span class="fc-chip">Real estate</span><span class="fc-chip">Land</span><span class="fc-chip">Stock</span><span class="fc-arrow-s">&rarr;</span><span class="fc-chip">Sale proceeds</span></div>
+    </div>
+    <div class="fc-slide">
+      <p class="fc-kicker">Step 2</p>
+      <h3 class="fc-title">Proceeds are invested across three strategies</h3>
+      <ul class="fc-list">
+        <li>Strategy #1: Defer, reduce, and potentially eliminate tax liability</li>
+        <li>Strategy #2: Tax-loss harvesting while tracking an index</li>
+        <li>Strategy #3: Tailored allocation for income, appreciation or both</li>
+      </ul>
+    </div>
+    <div class="fc-slide">
+      <p class="fc-kicker">Step 3</p>
+      <h3 class="fc-title">Target outcomes</h3>
+      <ul class="fc-list">
+        <li>Build and preserve wealth</li>
+        <li>Mitigate tax liability</li>
+        <li>Achieve financial goals</li>
+      </ul>
+    </div>
+    <button type="button" class="fc-nav prev" id="fcPrev" aria-label="Previous step">&#8249;</button>
+    <button type="button" class="fc-nav next" id="fcNext" aria-label="Next step">&#8250;</button>
   </div>
 </section>
 <script>
 (function () {
-  var slides = document.querySelectorAll(".fc-slide"), dots = document.querySelectorAll(".fc-dot"), i = 0;
+  var slides = document.querySelectorAll(".fc-slide"), i = 0, timer = null;
   function show(n) {
     i = (n + slides.length) % slides.length;
     slides.forEach(function (s, k) { s.classList.toggle("active", k === i); });
-    dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
   }
-  document.getElementById("fcPrev").addEventListener("click", function () { show(i - 1); });
-  document.getElementById("fcNext").addEventListener("click", function () { show(i + 1); });
-  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); }); });
+  function start() { clearInterval(timer); timer = setInterval(function () { show(i + 1); }, 2000); }
+  document.getElementById("fcPrev").addEventListener("click", function () { show(i - 1); start(); });
+  document.getElementById("fcNext").addEventListener("click", function () { show(i + 1); start(); });
+  start();
 })();
 </script>
 
