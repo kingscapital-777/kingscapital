@@ -732,7 +732,7 @@ function render(): void {
 
   // Assumption footers under the charts and tables
   const pc = (x: number): string => String(+(x * 100).toFixed(2)) + "%";
-  const foot = `Tax rate ${pc(i.fed + i.state + i.niit)} (federal ${pc(i.fed)}, state ${pc(i.state)}, NIIT ${pc(i.niit)}). Annual growth, net of fees: OZ ${pc(i.ozGrowth)}, tax-loss harvesting ${pc(i.tlhGrowth)}, private portfolio ${pc(i.privGrowth)}.<br>Adjust in Detailed Assumptions.`;
+  const foot = `Tax rate ${pc(i.fed + i.state + i.niit)} (federal ${pc(i.fed)}, state ${pc(i.state)}, NIIT ${pc(i.niit)}). Annual growth, net of fees: OZ ${pc(i.ozGrowth)}, tax-loss harvesting ${pc(i.tlhGrowth)}, public and private market investments ${pc(i.privGrowth)}.<br>Adjust in Detailed Assumptions.`;
   for (const id of ["assumpBen", "assumpGrowthChart", "assumpComp", "assumpPlan"]) setText(id, foot);
 
   // Benefit chart
