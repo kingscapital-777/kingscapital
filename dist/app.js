@@ -199,10 +199,6 @@ function fieldHTML(f) {
 function buildInputs() {
     byId("core").innerHTML = `
     <h2>Core Assumptions</h2>
-    <div class="field gated">
-      <label for="saleYear">Year of sale</label>
-      <div class="unit"><input id="saleYear" type="number" step="1" min="2000" max="2100"></div>
-    </div>
     <div class="field">
       <label for="proceedsLow" style="grid-column:1 / -1">Sale proceed range</label>
       <div class="range-row" style="grid-column:1 / -1">
@@ -213,6 +209,10 @@ function buildInputs() {
       <div class="range-caption" style="grid-column:1 / -1">Sale proceeds: <strong id="proceedsDisplay"></strong></div>
       <input type="hidden" id="proceeds">
       <div id="proceedsWarn" style="display:none;grid-column:1 / -1;color:#b42318;font-size:12.5px;margin-top:4px"></div>
+    </div>
+    <div class="field gated">
+      <label for="saleYear">Year of sale</label>
+      <div class="unit"><input id="saleYear" type="number" step="1" min="2000" max="2100"></div>
     </div>
     ${fieldHTML({ k: "basis", t: "usd", l: "Cost basis", tip: "Find in tax return or confirm with CPA" }).replace('class="field"', 'class="field gated"')}
     <div class="stack gated">
