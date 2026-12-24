@@ -345,6 +345,16 @@ table.sel-a th:nth-child(4){box-shadow:inset 0 3px 0 0 var(--agg)}
   document.addEventListener("rotword", function () { changes++; if (changes < pausedUntil) return; if (changes % 2 === 0) go(i - 1); });
   document.getElementById("fcPrev").addEventListener("click", function () { pause(); go(i - 1); });
   document.getElementById("fcNext").addEventListener("click", function () { pause(); go(i + 1); });
+  var stage = document.getElementById("fcStage"), sx = null, sy = null;
+  stage.style.touchAction = "pan-y";
+  stage.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener("pointerup", function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    pause(); go(dx < 0 ? i + 1 : i - 1);
+  });
+  stage.addEventListener("pointercancel", function () { sx = null; });
 })();
 </script>
 
