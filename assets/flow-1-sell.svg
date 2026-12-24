@@ -13,8 +13,8 @@
   <circle cx="172" cy="212" r="28" fill="#ffffff" stroke="none"/>
   <circle cx="248" cy="212" r="28" fill="#ffffff" stroke="none"/>
   <circle cx="315.2" cy="150.3" r="28" fill="#ffffff" stroke="none"/>
-  <rect x="186" y="156" width="48" height="28" rx="6" fill="#ffffff"/>
-  <text x="210" y="178" font-size="22" fill="#16283a" text-anchor="middle">Sell</text>
+  <rect x="186" y="148" width="48" height="28" rx="6" fill="#ffffff"/>
+  <text x="210" y="170" font-size="22" fill="#16283a" text-anchor="middle">Sell</text>
   <g transform="translate(104.8,150.3)" stroke="#1c364f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <rect x="-22" y="-27" width="44" height="5" fill="#1c364f"/>
 <rect x="-18" y="-22" width="36" height="44"/>
