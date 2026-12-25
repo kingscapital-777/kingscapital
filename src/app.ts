@@ -106,8 +106,8 @@ const DETAIL: Section[] = [
 const DEFAULTS: Record<string, number> = {
   saleYear: 2027,
   proceeds: 12000000,
-  proceedsLow: 10000000,
-  proceedsHigh: 14000000,
+  proceedsLow: 12000000,
+  proceedsHigh: 15000000,
   basis: 125000,
   preLNW: 2000000,
   feePct: 4,
@@ -282,8 +282,8 @@ function buildInputs(): void {
     <div class="field">
       <label for="proceedsLow" style="grid-column:1 / -1">Sale proceed range</label>
       <div class="range-row" style="grid-column:1 / -1">
-        <div class="range-end"><span class="rng-lbl">Low</span><div class="unit"><input id="proceedsLow" placeholder="e.g. 10,000,000" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
-        <div class="range-end"><span class="rng-lbl">High</span><div class="unit"><input id="proceedsHigh" placeholder="e.g. 14,000,000" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
+        <div class="range-end"><span class="rng-lbl">Low</span><div class="unit"><input id="proceedsLow" placeholder="e.g. 12,000,000" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
+        <div class="range-end"><span class="rng-lbl">High</span><div class="unit"><input id="proceedsHigh" placeholder="e.g. 15,000,000" type="text" inputmode="numeric" autocomplete="off" data-t="usd"></div></div>
       </div>
       <input type="range" class="gated" id="proceedsSlider" min="0" max="1000" step="1" value="500" aria-label="Sale proceeds between Low and High" style="grid-column:1 / -1">
       <div class="range-caption gated" style="grid-column:1 / -1">Sale proceeds: <strong id="proceedsDisplay"></strong></div>
